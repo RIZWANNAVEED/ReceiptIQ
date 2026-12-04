@@ -1,0 +1,138 @@
+"""Session-only editor for the active OCR extraction."""
+
+import streamlit as st
+
+from receiptiq.receipt_data import FIELD_NAMES, ITEM_FIELDS
+from receiptiq.receipt_parser import parse_receipt
+from receiptiq.receipt_review import review_receipt
+from receiptiq.recognition import OCRResult
+
+STATE = "receipt_structured_review"
+REVISION = "receipt_review_revision"
+
+
+def clear_review():
+    st.session_state.pop(STATE, None)
+
+
+def show_value(field):
+    return "" if field.value is None else str(field.value)
+
+
+def render_review(result: OCRResult):
+    st.divider()
+    st.subheader("Review Extracted Receipt")
+    if STATE not in st.session_state:
+        st.session_state[STATE] = (parse_receipt(result), None)
+        st.session_state[REVISION] = st.session_state.get(REVISION, 0) + 1
+    if st.button("Reset extracted receipt"):
+        clear_review()
+        st.rerun()
+    automatic, saved = st.session_state[STATE]
+    key = f"receipt_review_{st.session_state[REVISION]}"
+    editor, evidence = st.columns([3, 2])
+    with evidence:
+        st.markdown("**Original OCR text**")
+        st.code(automatic.raw_ocr_text, language=None, wrap_lines=True)
+    with editor:
+        with st.form(f"{key}_form"):
+            values = {}
+            columns = st.columns(2)
+            for i, name in enumerate(FIELD_NAMES):
+                field = automatic.fields[name]
+                values[name] = columns[i % 2].text_input(
+                    name.replace("_", " ").capitalize(),
+                    show_value(field),
+                    placeholder="Missing",
+                    key=f"{key}_{name}",
+                    help=" · ".join((field.status, *field.warnings)),
+                )
+            st.markdown("**Itemized purchases**")
+            st.caption(
+                "Add rows with the table controls. Check Remove to omit a row. Dates use YYYY-MM-DD."
+            )
+            rows = [
+                {
+                    "original": str(i),
+                    "remove": False,
+                    **{name: show_value(getattr(item, name)) for name in ITEM_FIELDS},
+                }
+                for i, item in enumerate(automatic.items)
+            ]
+            if not rows:
+                rows = [
+                    {
+                        "original": None,
+                        "remove": False,
+                        **dict.fromkeys(ITEM_FIELDS, ""),
+                    }
+                ]
+            edited = st.data_editor(
+                rows,
+                key=f"{key}_items",
+                num_rows="dynamic",
+                hide_index=True,
+                column_config={
+                    "original": None,
+                    "remove": st.column_config.CheckboxColumn("Remove", default=False),
+                    **{
+                        name: st.column_config.TextColumn(
+                            name.replace("_", " ").capitalize()
+                        )
+                        for name in ITEM_FIELDS
+                    },
+                },
+            )
+            validate = st.form_submit_button("Validate edits")
+            confirm = st.form_submit_button("Confirm reviewed receipt", type="primary")
+    if validate or confirm:
+        try:
+            saved = review_receipt(automatic, values, edited, confirmed=confirm)
+        except ValueError as exc:
+            st.session_state[STATE] = (automatic, None)
+            st.error(str(exc))
+            return
+        st.session_state[STATE] = (automatic, saved)
+    active = saved or automatic
+    if active.confirmed:
+        st.success(
+            "Reviewed receipt confirmed. Submit future changes to update the export."
+        )
+    elif saved:
+        st.info("Edits validated. Confirm reviewed receipt to enable JSON download.")
+    with st.expander("Field provenance and arithmetic validation", expanded=True):
+        st.table(
+            [
+                {
+                    "Field": name.replace("_", " "),
+                    "Value": show_value(field),
+                    "Status": field.status,
+                    "Rule": field.rule,
+                    "OCR evidence": field.evidence.raw_text if field.evidence else "",
+                    "Warnings": " ".join(field.warnings),
+                }
+                for name, field in active.fields.items()
+            ]
+        )
+        for index, item in enumerate(active.items, 1):
+            for name in ITEM_FIELDS:
+                field = getattr(item, name)
+                if field.warnings or field.status in ("missing", "manual"):
+                    st.caption(
+                        f"Item {index} · {name.replace('_', ' ')} · {field.status}. "
+                        + " ".join(field.warnings)
+                    )
+        for check in active.checks:
+            message = f"{check.name} · {check.status.replace('_', ' ')}. {check.detail}"
+            (st.warning if check.status == "inconsistent" else st.caption)(message)
+        if active.unrecognized_lines:
+            st.text("Unrecognized lines")
+            st.code("\n".join(active.unrecognized_lines), language=None)
+    if active.confirmed:
+        st.download_button(
+            "Download reviewed receipt JSON",
+            active.to_json(),
+            "receiptiq-review.json",
+            "application/json",
+            on_click="ignore",
+        )

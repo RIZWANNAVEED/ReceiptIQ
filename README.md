@@ -6,7 +6,7 @@ Rizwan Naveed · BCSF22M546 · Undergraduate Computer Vision project
 
 ReceiptIQ is a Windows local web application for turning receipt images into expense records. The planned workflow uses OpenCV for image processing, Tesseract for text recognition, and configurable rules for parsing and categorization. The default currency is Pakistani Rupees (PKR).
 
-ReceiptIQ provides image acquisition, validation, OpenCV preprocessing, receipt boundary correction, and real local Tesseract OCR in Scan Receipt. The [project roadmap](PROJECT_ROADMAP.md) tracks the remaining work. Structured receipt parsing and expense management are future phases.
+ReceiptIQ supports image acquisition, preprocessing, boundary correction, local Tesseract OCR, and structured receipt review in Scan Receipt. The [project roadmap](PROJECT_ROADMAP.md) tracks the remaining work.
 
 ## Windows setup
 
@@ -55,7 +55,7 @@ uv run --locked pytest
 
 The defaults are a maximum file size of 15 MiB (15,728,640 bytes), at most 25,000,000 decoded pixels, and at least 100 × 100 pixels. These defaults are defined in `ImageLimits` in [receiptiq/acquisition.py](receiptiq/acquisition.py). The app uses the detected format and shows a warning if the extension differs. Grayscale and transparent PNG images are converted to RGB for processing, with transparency composited on white. The original bytes stay in session memory.
 
-Supported inputs are single still JPEG and PNG images. Animated PNG, PDF, and HEIC are outside this phase's format support. Camera capture depends on browser permission and working hardware. Phase 2 validates image content; geometric correction handles planar boundaries and conservative skew. OCR recognizes text, while structured expense extraction remains future work.
+Supported inputs are single still JPEG and PNG images. Camera capture depends on browser permission and working hardware. Geometric correction handles planar boundaries and conservative skew.
 
 ### Synthetic samples
 
@@ -121,4 +121,18 @@ uv run --locked --offline python -m scripts.generate_samples
 uv run --locked --offline python -m scripts.evaluate_ocr
 ```
 
-See the [OCR concepts and viva guide](docs/ocr-recognition.md), [preliminary OCR evaluation](docs/phase5-evaluation.md), and [raw measured results](docs/phase5-results.json). The evaluation preserves poor results: preprocessing and heuristic selection can worsen OCR, and low-resolution text remains difficult. Multi-column reading order, handwriting and Urdu recognition are not validated. Physical webcam capture remains untested. Phase 6 parsing has not started.
+See the [OCR concepts and viva guide](docs/ocr-recognition.md), [preliminary OCR evaluation](docs/phase5-evaluation.md), and [raw measured results](docs/phase5-results.json). Preprocessing and heuristic selection can worsen OCR, and low-resolution text remains difficult. Multi-column reading order, handwriting, Urdu recognition and physical webcam capture remain unverified.
+
+## Review extracted receipts
+
+After running OCR, open **Review Extracted Receipt**. Compare fields and item rows with the original recognized text. Enter dates as YYYY-MM-DD and use decimal amounts such as 1250.50. Edit prices or quantities directly in the table, use its blank row to add items, and check **Remove** to omit a row.
+
+Select **Validate edits** to review arithmetic and field provenance, then **Confirm reviewed receipt** to enable the JSON download. Download includes the original OCR evidence and distinctions between extracted, inferred, missing and edited fields. **Reset extracted receipt** restores automatic values. A new receipt or OCR run clears the previous review.
+
+The review stays in session memory. To regenerate structured synthetic fixtures and evaluate clean text and real OCR locally, run:
+
+```powershell
+uv run --locked --offline python -m scripts.evaluate_extraction
+```
+
+See the [extraction and viva guide](docs/receipt-information-extraction.md), [measured field results](docs/phase6-evaluation.md), and [actual extracted JSON](docs/phase6-example.json).

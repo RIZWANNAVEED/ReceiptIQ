@@ -1,0 +1,212 @@
+{
+  "grocery.png": {
+    "fields": {
+      "merchant": "Fern Basket Grocers",
+      "transaction_date": "2026-10-03",
+      "transaction_time": null,
+      "receipt_number": null,
+      "currency": "PKR",
+      "subtotal": null,
+      "tax": null,
+      "discount": null,
+      "service_charge": null,
+      "grand_total": "1455.00",
+      "payment_method": null
+    },
+    "items": [
+      {
+        "description": "Basmati rice 2 kg",
+        "quantity": null,
+        "unit_price": null,
+        "line_total": "780.00"
+      },
+      {
+        "description": "Milk 1 L",
+        "quantity": null,
+        "unit_price": null,
+        "line_total": "295.00"
+      },
+      {
+        "description": "Apples 1 kg",
+        "quantity": null,
+        "unit_price": null,
+        "line_total": "380.00"
+      }
+    ],
+    "text": "Fern Basket Grocers\nSYNTHETIC RECEIPT\nSample 01    2026-10-03\nITEM PKR\nBasmati rice 2 kg 780.00\nMilk 1 L 295.00\nApples 1 kg 380.00\nTOTAL 1,455.00\nDevelopment fixture"
+  },
+  "restaurant.jpg": {
+    "fields": {
+      "merchant": "Cardamom Courtyard",
+      "transaction_date": "2026-10-11",
+      "transaction_time": null,
+      "receipt_number": null,
+      "currency": "PKR",
+      "subtotal": null,
+      "tax": null,
+      "discount": null,
+      "service_charge": null,
+      "grand_total": "1995.00",
+      "payment_method": null
+    },
+    "items": [
+      {
+        "description": "Chicken handi",
+        "quantity": null,
+        "unit_price": null,
+        "line_total": "1450.00"
+      },
+      {
+        "description": "Naan",
+        "quantity": "3",
+        "unit_price": null,
+        "line_total": "225.00"
+      },
+      {
+        "description": "Karak chai",
+        "quantity": "2",
+        "unit_price": null,
+        "line_total": "320.00"
+      }
+    ],
+    "text": "Cardamom Courtyard\nSYNTHETIC RECEIPT\nSample 02    2026-10-11\nITEM PKR\nChicken handi 1,450.00\nNaan x 3 225.00\nKarak chai x 2 320.00\nTOTAL 1,995.00\nDevelopment fixture"
+  },
+  "transportation.jpeg": {
+    "fields": {
+      "merchant": "Indigo Route Transit",
+      "transaction_date": "2026-10-16",
+      "transaction_time": null,
+      "receipt_number": null,
+      "currency": "PKR",
+      "subtotal": null,
+      "tax": null,
+      "discount": null,
+      "service_charge": null,
+      "grand_total": "500.00",
+      "payment_method": null
+    },
+    "items": [
+      {
+        "description": "City express fare",
+        "quantity": null,
+        "unit_price": null,
+        "line_total": "420.00"
+      },
+      {
+        "description": "Luggage fee",
+        "quantity": null,
+        "unit_price": null,
+        "line_total": "80.00"
+      }
+    ],
+    "text": "Indigo Route Transit\nSYNTHETIC RECEIPT\nSample 03    2026-10-16\nITEM PKR\nCity express fare 420.00\nLuggage fee 80.00\nTOTAL 500.00\nDevelopment fixture"
+  },
+  "education-stationery.png": {
+    "fields": {
+      "merchant": "Campus Quill Stationers",
+      "transaction_date": "2026-10-22",
+      "transaction_time": null,
+      "receipt_number": null,
+      "currency": "PKR",
+      "subtotal": null,
+      "tax": null,
+      "discount": null,
+      "service_charge": null,
+      "grand_total": "1170.00",
+      "payment_method": null
+    },
+    "items": [
+      {
+        "description": "A4 notebook",
+        "quantity": "2",
+        "unit_price": null,
+        "line_total": "560.00"
+      },
+      {
+        "description": "Graph paper pack",
+        "quantity": null,
+        "unit_price": null,
+        "line_total": "310.00"
+      },
+      {
+        "description": "Blue pens",
+        "quantity": "3",
+        "unit_price": null,
+        "line_total": "180.00"
+      },
+      {
+        "description": "Clear folder",
+        "quantity": null,
+        "unit_price": null,
+        "line_total": "120.00"
+      }
+    ],
+    "text": "Campus Quill Stationers\nSYNTHETIC RECEIPT\nSample 04    2026-10-22\nITEM PKR\nA4 notebook x 2 560.00\nGraph paper pack 310.00\nBlue pens x 3 180.00\nClear folder 120.00\nTOTAL 1,170.00\nDevelopment fixture"
+  },
+  "business-inventory.png": {
+    "fields": {
+      "merchant": "Cedar Shelf Supply",
+      "transaction_date": "2026-10-28",
+      "transaction_time": null,
+      "receipt_number": null,
+      "currency": "PKR",
+      "subtotal": null,
+      "tax": null,
+      "discount": null,
+      "service_charge": null,
+      "grand_total": "8150.00",
+      "payment_method": null
+    },
+    "items": [
+      {
+        "description": "Mailing boxes",
+        "quantity": "25",
+        "unit_price": null,
+        "line_total": "3750.00"
+      },
+      {
+        "description": "Label rolls",
+        "quantity": "4",
+        "unit_price": null,
+        "line_total": "2480.00"
+      },
+      {
+        "description": "Packing tape",
+        "quantity": "6",
+        "unit_price": null,
+        "line_total": "1920.00"
+      }
+    ],
+    "text": "Cedar Shelf Supply\nSYNTHETIC RECEIPT\nSample 05    2026-10-28\nITEM PKR\nMailing boxes x 25 3,750.00\nLabel rolls x 4 2,480.00\nPacking tape x 6 1,920.00\nTOTAL 8,150.00\nDevelopment fixture"
+  },
+  "phase6-detailed.png": {
+    "fields": {
+      "merchant": "Crescent Paper Shop",
+      "transaction_date": "2026-11-17",
+      "transaction_time": "14:35:22",
+      "receipt_number": "CP-328",
+      "currency": "PKR",
+      "subtotal": "610.00",
+      "tax": "30.50",
+      "discount": "10.00",
+      "service_charge": "5.00",
+      "grand_total": "635.50",
+      "payment_method": "Debit Card"
+    },
+    "items": [
+      {
+        "description": "Notebook",
+        "quantity": "3",
+        "unit_price": "120.00",
+        "line_total": "360.00"
+      },
+      {
+        "description": "Drawing pad",
+        "quantity": "2",
+        "unit_price": "125.00",
+        "line_total": "250.00"
+      }
+    ],
+    "text": "Crescent Paper Shop\nSYNTHETIC RECEIPT\nDate: 17/11/2026\nTime: 14:35:22\nReceipt No: CP-328\nITEM PKR\nNotebook 3 x 120.00 360.00\nDrawing pad 2 x 125.00 250.00\nSubtotal 610.00\nSales Tax 5% 30.50\nDiscount 10.00\nService Charge 5.00\nGrand Total 635.50\nPaid By: Debit Card"
+  }
+}

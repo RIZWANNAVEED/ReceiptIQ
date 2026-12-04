@@ -1,6 +1,6 @@
 # ReceiptIQ project status
 
-Stable main is at `7048448`. Phase 4 was approved at `8d51c97`. Phase 5 is implemented on dev.
+Stable main is at `7048448`. Phase 5 was approved at `c46526a`. Phase 6 is implemented on dev.
 
 ## Verified functionality
 
@@ -16,4 +16,7 @@ Stable main is at `7048448`. Phase 4 was approved at `8d51c97`. Phase 5 is imple
 - Local Phase 5 checks passed: 289 tests including all 210 approved tests, locked offline sync, Ruff, real Tesseract integration/smoke, Streamlit health and headless Chrome workflows. No physical webcam capture was performed.
 - Hosted CI stays gated under the zero-cost policy. Verification uses the local locked environment. Physical webcam capture remains unverified.
 
-Phase 6 requires explicit approval. Recognized text and geometric word records are ready for future structured parsing; no semantic receipt fields, database or expense analytics have been implemented.
+- Structured extraction uses OCR geometry, regular expressions, source evidence and Decimal reconciliation. Receipt review supports editable fields and items, reset, confirmation and JSON export.
+- Clean and OCR-input measurements are recorded separately in the [Phase 6 evaluation](docs/phase6-evaluation.md).
+
+Phase 7 requires explicit approval.

@@ -15,6 +15,7 @@ from receiptiq.ocr_candidates import (
     generate_candidates,
 )
 from receiptiq.preprocessing import Pixels, PreprocessingError, PreprocessingResult
+from receiptiq.receipt_review_view import clear_review, render_review
 from receiptiq.recognition import OCRConfig, OCRError, draw_word_boxes
 
 STATE = "receipt_ocr_result"
@@ -22,6 +23,7 @@ STATE = "receipt_ocr_result"
 
 def clear_ocr() -> None:
     st.session_state.pop(STATE, None)
+    clear_review()
 
 
 def render_ocr(
@@ -35,7 +37,7 @@ def render_ocr(
     st.divider()
     st.subheader("Text recognition")
     st.caption(
-        "Local Tesseract OCR · Review recognized text; structured receipt extraction is Phase 6."
+        "Local Tesseract OCR · Review the recognized text and extracted receipt."
     )
     try:
         languages = installed_languages()
@@ -206,3 +208,4 @@ def render_ocr(
                 ],
             }
         )
+    render_review(result)

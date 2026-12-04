@@ -155,7 +155,7 @@ def render_scan_page() -> None:
         "JPG, JPEG, or PNG · Up to 15 MiB and 25 megapixels · At least 100 × 100 px"
     )
     st.caption(
-        "Recognize text locally with Tesseract. Structured expense extraction arrives in Phase 6."
+        "Recognize text locally with Tesseract, then review the extracted receipt."
     )
 
     if RESET_KEY not in st.session_state:

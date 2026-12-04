@@ -9,7 +9,7 @@ After each phase, record the verification command or artifact, its observed resu
 | 3 | Computer Vision image preprocessing | Provide configurable resizing, grayscale, noise filtering, contrast enhancement, global and adaptive thresholding, morphology, and separate Canny edges with measured intermediate stages. | [Phase 3 verification](#phase-3-verification) |
 | 4 | Receipt boundary detection and perspective correction | Use contours to detect and order receipt corners, correct perspective, and apply fallback preprocessing when a reliable boundary is unavailable. | [Phase 4 verification](#phase-4-verification) |
 | 5 | OCR integration and text recognition | Run Tesseract on original and processed candidates and retain words, bounding boxes, confidence, and candidate comparison. | [Phase 5 verification](#phase-5-verification) |
-| 6 | Structured receipt information and line-item extraction | Extract merchant, receipt number, date, time, currency, line item fields, totals, taxes, discounts, and payment method where supported by evidence. Flag missing or uncertain fields. | Pending. Labeled receipt fixtures with expected fields, line items, and review flags. |
+| 6 | Structured receipt information and line-item extraction | Extract merchant, receipt number, date, time, currency, line item fields, totals, taxes, discounts, and payment method where supported by evidence. Flag missing or uncertain fields. | [Phase 6 verification](#phase-6-verification) |
 | 7 | Automatic expense categorization | Apply configurable rules across the twelve requested categories and allow manual category correction. | Pending. Rule tests for categories, ambiguities, and manual override. |
 | 8 | SQLite database and expense management | Persist receipts and line items, support search, filters, edits, confirmed deletion, and identify duplicates. | Pending. SQLite integration tests and user-facing CRUD and duplicate demonstration. |
 | 9 | Professional frontend development | Provide the Dashboard, Scan Receipt, Review Receipt, Expense History, Analytics, Computer Vision Lab, and Settings pages with coherent navigation. | Pending. User workflow checks and application screenshots. |
@@ -75,3 +75,13 @@ After each phase, record the verification command or artifact, its observed resu
 | Application | AppTest covers OCR, TXT availability, bounded comparison, explicit execution, language errors, timeouts and setting/source invalidation. Local Chrome verifies upload, geometric correction, preprocessing, actual OCR, box display, comparison, TXT content, resets, setting changes and image replacement. Actual screenshots are retained locally under ignored `.tools/receipt-iq-phase5-*.png`. |
 | Regression | Complete suite: 289 passing tests. Ruff lint and format checks, locked offline synchronization, Streamlit startup/HTTP 200, and existing real OCR smoke pass. Previous 210 tests remain unchanged. |
 | Scope and cost | No Phase 6 semantic parsing. Existing local CPU/dependencies only; no added model or package downloads, no paid service, no enabled billing. Hosted CI stays gated and is intentionally skipped. Private receipts/text are session-only except cleaned transient OCR files; committed artifacts use synthetic fixtures. |
+
+## Phase 6 verification
+
+| Check | Observed result |
+| --- | --- |
+| Baseline | Clean synchronized dev at `c46526a`. All 289 approved tests passed along with Ruff, Streamlit HTTP 200, and genuine Tesseract smoke. |
+| Extraction | [Measured clean and OCR-input results](docs/phase6-evaluation.md) include printed-field denominators, absence tests, errors and local timing for six synthetic receipts. |
+| Review | Local Chrome checked upload, real OCR, merchant/date, item prices, adding/removing items, summary edits, warnings, confirmation, JSON contents and provenance, reset, replacement and clearing. |
+| Local checks | 334 tests passed, including all 289 approved tests. Locked offline sync, Ruff lint and format, Tesseract smoke, and Streamlit HTTP 200 passed. |
+| Policy | Existing locked dependencies and local CPU. Hosted jobs remain gated. Only synthetic fixtures and measured synthetic evidence were added. |
