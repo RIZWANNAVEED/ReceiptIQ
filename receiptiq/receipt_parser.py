@@ -5,7 +5,7 @@ import unicodedata
 from dataclasses import dataclass, replace
 from datetime import date, datetime, time
 from decimal import Decimal
-from statistics import mean
+from statistics import mean, median
 from time import perf_counter_ns
 
 from receiptiq.receipt_data import (
@@ -25,7 +25,7 @@ TAIL = re.compile(
     rf"(?<![\w.,:/-])(?:{CURRENCY}\s*)?(?P<amount>{AMOUNT})(?:\s*{CURRENCY})?$", re.I
 )
 SUMMARY = re.compile(
-    r"^(?P<label>sub\s*total|sales tax|tax|gst|vat|discount|service charge|grand total|net total|amount due|total payable|total)\b\s*[:=]?\s*(?P<rest>.*)$",
+    r"^(?P<label>sub\s*total|sales tax|tax|gst|vat|discount|service charge|grand total|net total|amount due|total payable|total amount|total)\b\s*[:=]?\s*(?P<rest>.*)$",
     re.I,
 )
 MONTH = r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)"
@@ -55,6 +55,7 @@ MULTIPLY = re.compile(
     rf"^(.+?)\s+({QUANTITY})\s*(?:x|@)\s*(?:{CURRENCY}\s*)?({AMOUNT})$", re.I
 )
 MARKED_QTY = re.compile(rf"^(.+?)\s+(?:x|qty[: ]*)\s*({QUANTITY})$", re.I)
+GLUED_PRICE = re.compile(r"^(.+?)\s+([0-9]{7,12})$")
 
 
 @dataclass(frozen=True)
@@ -150,7 +151,7 @@ class Row:
 
 
 def rows_from_source(source: str | OCRResult) -> list[Row]:
-    """Group bounded y-overlapping word bands, allowing separated price columns."""
+    """Keep Tesseract lines intact and join aligned fragments across columns."""
     raw = source if isinstance(source, str) else source.text
     if isinstance(source, str) or not source.words or not source.image_size[0]:
         return [
@@ -159,24 +160,49 @@ def rows_from_source(source: str | OCRResult) -> list[Row]:
             if line.strip()
         ]
     original_lines = {line.key: index for index, line in enumerate(source.lines, 1)}
-    words = sorted(
-        source.words,
-        key=lambda word: (word.page_num, word.top + word.height / 2, word.left),
+    groups: dict[tuple[int, int, int, int], list[OCRWord]] = {}
+    for word in source.words:
+        groups.setdefault(word.line_key, []).append(word)
+
+    def position(words):
+        center = median(word.top + word.height / 2 for word in words)
+        left = min(word.left for word in words)
+        right = max(word.left + word.width for word in words)
+        return (
+            words[0].page_num,
+            center,
+            left,
+            right,
+            median(word.height for word in words),
+        )
+
+    fragments = sorted(
+        ((position(words), words) for words in groups.values()),
+        key=lambda part: part[0],
     )
-    bands: list[list[OCRWord]] = []
-    for word in words:
+    bands = []
+    for bounds, words in fragments:
+        page, center, left, right, height = bounds
         previous = bands[-1][0] if bands else None
         if (
             previous
-            and previous.page_num == word.page_num
-            and abs((word.top + word.height / 2) - (previous.top + previous.height / 2))
-            <= min(word.height, previous.height) * 0.55
+            and page == previous[0]
+            and center - previous[1] <= min(height, previous[4]) * 0.55
+            and (left >= previous[3] or right <= previous[2])
         ):
-            bands[-1].append(word)
+            expanded = (
+                page,
+                previous[1],
+                min(left, previous[2]),
+                max(right, previous[3]),
+                previous[4],
+            )
+            bands[-1][1].extend(words)
+            bands[-1] = expanded, bands[-1][1]
         else:
-            bands.append([word])
+            bands.append((bounds, words))
     rows = []
-    for index, band in enumerate(bands, 1):
+    for index, (_, band) in enumerate(bands, 1):
         ordered = tuple(sorted(band, key=lambda word: word.left))
         text = " ".join(word.text for word in ordered)
         lines = tuple(
@@ -307,6 +333,20 @@ def item_from_row(row, config, width):
                 rule = "aligned price columns"
     if row.words and width and rule == "rightmost amount":
         last = row.words[-1]
+        # A glued numeric cell cannot safely be split into quantity and price.
+        # Preserve the printed last amount and retain the damaged text as evidence.
+        if (
+            len(row.words) >= 3
+            and (glued := GLUED_PRICE.fullmatch(prefix))
+            and row.words[-2].text == glued[2]
+            and row.words[-2].left / width >= 0.35
+            and "." in match["amount"]
+        ):
+            description = glued[1]
+            warnings = (
+                "A numeric cell may combine quantity and price. Verify the original image.",
+            )
+            rule = "rightmost amount after unreadable numeric cell"
         if last.left / width < 0.4 and "." not in match["amount"]:
             warnings = ("Integer amount has weak right-column alignment. Verify.",)
     return ReceiptItem(

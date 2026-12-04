@@ -115,3 +115,10 @@ receiptiq-printable-report.html
 !/docs/examples/phase13-categories.png
 !/docs/examples/phase13-robustness.png
 !/docs/examples/phase13-latency.png
+
+# Phase 14 browser captures use only fictional receipt data
+!/docs/examples/phase14-quick.png
+!/docs/examples/phase14-batch.png
+!/docs/examples/phase14-budgets.png
+!/docs/examples/phase14-budgets-390.png
+!/docs/examples/phase14-demo.png

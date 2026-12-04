@@ -1,0 +1,2 @@
+# Preserve byte-level identities of frozen evaluation manifests across checkouts.
+evaluation/manifests/*.json text eol=lf

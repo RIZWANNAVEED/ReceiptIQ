@@ -6,6 +6,7 @@ ACTIVE = "scan_active_image"
 HANDOFF = "scan_lab_handoff"
 RESUME = "scan_resume_image"
 SOURCE = "scan_image_source"
+INPUT_ID = "scan_input_identity"
 
 # Streamlit cleans widgets when their page leaves the script. Preserve the
 # named Scan settings while a user is working on another page in this session.
@@ -55,6 +56,7 @@ def restore_scan_controls():
 def clear_active_image():
     st.session_state.pop(ACTIVE, None)
     st.session_state.pop(RESUME, None)
+    st.session_state.pop(INPUT_ID, None)
 
 
 def offer_to_lab():

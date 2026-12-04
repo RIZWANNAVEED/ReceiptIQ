@@ -8,7 +8,7 @@ import streamlit as st
 
 from receiptiq.categorization import CategoryMatch, Classifier, summarize_categories
 from receiptiq.category_rules import labels, load_user_rules
-from receiptiq.frontend import empty, lead
+from receiptiq.frontend import empty, lead, markdown_text
 from receiptiq.receipt_data import FIELD_NAMES, ITEM_FIELDS
 from receiptiq.receipt_parser import parse_money
 from receiptiq.receipt_review import review_receipt
@@ -35,7 +35,7 @@ def _error(error):
         )
 
 
-def render_save(data, categories, digest, revision):
+def render_save(data, categories, digest, revision, *, on_saved=None):
     st.subheader("Save to Expense History", anchor="scan-save")
     state = st.session_state.get(SAVE_STATE)
     identity = (digest, revision)
@@ -60,6 +60,8 @@ def render_save(data, categories, digest, revision):
             _error(exc)
         else:
             st.session_state[SAVE_STATE] = identity, receipt_id
+            if on_saved:
+                on_saved(receipt_id)
             st.session_state.pop("receipt_duplicate_attempt", None)
             st.rerun()
     pending = st.session_state.get("receipt_duplicate_attempt")
@@ -72,7 +74,15 @@ def render_save(data, categories, digest, revision):
     st.warning(
         "Duplicate receipt detected. Review the existing records before saving another copy."
     )
-    st.table([asdict(match) for match in matches])
+    st.table(
+        [
+            {
+                key: markdown_text(value) if isinstance(value, str) else value
+                for key, value in asdict(match).items()
+            }
+            for match in matches
+        ]
+    )
     left, right = st.columns(2)
     if left.button("Cancel duplicate save"):
         st.session_state.pop("receipt_duplicate_attempt", None)
@@ -93,6 +103,8 @@ def render_save(data, categories, digest, revision):
             _error(exc)
         else:
             st.session_state[SAVE_STATE] = identity, receipt_id
+            if on_saved:
+                on_saved(receipt_id)
             st.session_state.pop("receipt_duplicate_attempt", None)
             st.rerun()
 
@@ -232,9 +244,9 @@ def _details(repo, record):
         [
             {
                 "Field": name.replace("_", " "),
-                "Value": _shown(field.value),
+                "Value": markdown_text(_shown(field.value)),
                 "Status": field.status,
-                "Warnings": " ".join(field.warnings),
+                "Warnings": markdown_text(" ".join(field.warnings)),
             }
             for name, field in record.data.fields.items()
         ]
@@ -244,7 +256,7 @@ def _details(repo, record):
     st.table(
         [
             {
-                "Item": category.description,
+                "Item": markdown_text(category.description),
                 **{
                     field.replace("_", " "): _shown(getattr(item, field).value)
                     for field in ITEM_FIELDS
@@ -252,7 +264,7 @@ def _details(repo, record):
                 },
                 "Category": names.get(category.category, category.category),
                 "Assignment": category.status,
-                "Explanation": category.explanation,
+                "Explanation": markdown_text(category.explanation),
             }
             for category, item in zip(record.categories, record.data.items, strict=True)
         ]
@@ -282,7 +294,7 @@ def _details(repo, record):
     _edit(repo, record)
     with st.expander("Delete stored receipt"):
         confirmed = st.checkbox(
-            f"Confirm deletion of receipt #{record.id} ({record.data.fields['merchant'].value or 'Unknown merchant'})",
+            f"Confirm deletion of receipt #{record.id} ({markdown_text(record.data.fields['merchant'].value or 'Unknown merchant')})",
             key=f"history_delete_confirm_{record.id}_{record.revision}",
         )
         if st.button(

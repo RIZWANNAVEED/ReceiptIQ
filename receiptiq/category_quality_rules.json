@@ -1,0 +1,506 @@
+[
+  {
+    "id": "quality.workbook",
+    "category": "education",
+    "pattern": "workbook",
+    "match": "keyword",
+    "priority": 55
+  },
+  {
+    "id": "quality.revision-guide",
+    "category": "education",
+    "pattern": "revision guide",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.exam-registration",
+    "category": "education",
+    "pattern": "exam registration",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.school-lab-kit",
+    "category": "education",
+    "pattern": "school lab kit",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.annual-license",
+    "category": "software_subscriptions",
+    "pattern": "annual license",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.password-manager",
+    "category": "software_subscriptions",
+    "pattern": "password manager",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.design-subscription",
+    "category": "software_subscriptions",
+    "pattern": "design subscription",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.software-renewal",
+    "category": "software_subscriptions",
+    "pattern": "software renewal",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.binder-clip",
+    "category": "office_supplies",
+    "pattern": "binder clip",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.document-wallet",
+    "category": "office_supplies",
+    "pattern": "document wallet",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.sticky-note",
+    "category": "office_supplies",
+    "pattern": "sticky note",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.index-card",
+    "category": "office_supplies",
+    "pattern": "index card",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.ledger-book",
+    "category": "office_supplies",
+    "pattern": "ledger book",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.label-sheet",
+    "category": "office_supplies",
+    "pattern": "label sheet",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.desk-organizer",
+    "category": "office_supplies",
+    "pattern": "desk organizer",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.mailing-envelope",
+    "category": "office_supplies",
+    "pattern": "mailing envelope",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.binding-comb",
+    "category": "office_supplies",
+    "pattern": "binding comb",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.dried-fruit",
+    "category": "groceries",
+    "pattern": "dried fruit",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.rolled-oats",
+    "category": "groceries",
+    "pattern": "rolled oats",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.chickpeas",
+    "category": "groceries",
+    "pattern": "chickpeas",
+    "match": "keyword",
+    "priority": 55
+  },
+  {
+    "id": "quality.cooking-oil",
+    "category": "groceries",
+    "pattern": "cooking oil",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.butter",
+    "category": "groceries",
+    "pattern": "butter",
+    "match": "keyword",
+    "priority": 55
+  },
+  {
+    "id": "quality.potatoes",
+    "category": "groceries",
+    "pattern": "potatoes",
+    "match": "keyword",
+    "priority": 55
+  },
+  {
+    "id": "quality.spinach",
+    "category": "groceries",
+    "pattern": "spinach",
+    "match": "keyword",
+    "priority": 55
+  },
+  {
+    "id": "quality.tomatoes",
+    "category": "groceries",
+    "pattern": "tomatoes",
+    "match": "keyword",
+    "priority": 55
+  },
+  {
+    "id": "quality.toilet-brush",
+    "category": "household",
+    "pattern": "toilet brush",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.floor-mop",
+    "category": "household",
+    "pattern": "floor mop",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.kitchen-towel",
+    "category": "household",
+    "pattern": "kitchen towel",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.storage-basket",
+    "category": "household",
+    "pattern": "storage basket",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.dish-rack",
+    "category": "household",
+    "pattern": "dish rack",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.laundry-basket",
+    "category": "household",
+    "pattern": "laundry basket",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.sunscreen",
+    "category": "personal_care",
+    "pattern": "sunscreen",
+    "match": "keyword",
+    "priority": 55
+  },
+  {
+    "id": "quality.body-lotion",
+    "category": "personal_care",
+    "pattern": "body lotion",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.lip-balm",
+    "category": "personal_care",
+    "pattern": "lip balm",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.razor-blade",
+    "category": "personal_care",
+    "pattern": "razor blade",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.commuter-pass",
+    "category": "transportation",
+    "pattern": "commuter pass",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.metro-pass",
+    "category": "transportation",
+    "pattern": "metro pass",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.ride-fare",
+    "category": "transportation",
+    "pattern": "ride fare",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.bridge-toll",
+    "category": "transportation",
+    "pattern": "bridge toll",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.train-fare",
+    "category": "transportation",
+    "pattern": "train fare",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.guesthouse",
+    "category": "travel",
+    "pattern": "guesthouse",
+    "match": "keyword",
+    "priority": 55
+  },
+  {
+    "id": "quality.baggage-allowance",
+    "category": "travel",
+    "pattern": "baggage allowance",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.room-night",
+    "category": "travel",
+    "pattern": "room night",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.arcade",
+    "category": "entertainment",
+    "pattern": "arcade",
+    "match": "keyword",
+    "priority": 55
+  },
+  {
+    "id": "quality.museum-admission",
+    "category": "entertainment",
+    "pattern": "museum admission",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.streaming-pass",
+    "category": "entertainment",
+    "pattern": "streaming pass",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.theater-admission",
+    "category": "entertainment",
+    "pattern": "theater admission",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.theatre-admission",
+    "category": "entertainment",
+    "pattern": "theatre admission",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.gaming-credit",
+    "category": "entertainment",
+    "pattern": "gaming credit",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.medical-screening",
+    "category": "healthcare",
+    "pattern": "medical screening",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.diagnostic-fee",
+    "category": "healthcare",
+    "pattern": "diagnostic fee",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.medical-test",
+    "category": "healthcare",
+    "pattern": "medical test",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.first-aid-kit",
+    "category": "healthcare",
+    "pattern": "first aid kit",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.medical-gauze",
+    "category": "healthcare",
+    "pattern": "medical gauze",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.broadband-service",
+    "category": "utilities",
+    "pattern": "broadband service",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.meter-charge",
+    "category": "utilities",
+    "pattern": "meter charge",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.sewer-charge",
+    "category": "utilities",
+    "pattern": "sewer charge",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.utility-bill",
+    "category": "utilities",
+    "pattern": "utility bill",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.food-service-packaging",
+    "category": "inventory",
+    "pattern": "food service packaging",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.bulk-carton",
+    "category": "inventory",
+    "pattern": "bulk carton",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.wholesale-case",
+    "category": "inventory",
+    "pattern": "wholesale case",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.scarf",
+    "category": "clothing_footwear",
+    "pattern": "scarf",
+    "match": "keyword",
+    "priority": 55
+  },
+  {
+    "id": "quality.workwear",
+    "category": "clothing_footwear",
+    "pattern": "workwear",
+    "match": "keyword",
+    "priority": 55
+  },
+  {
+    "id": "quality.trousers",
+    "category": "clothing_footwear",
+    "pattern": "trousers",
+    "match": "keyword",
+    "priority": 55
+  },
+  {
+    "id": "quality.socks",
+    "category": "clothing_footwear",
+    "pattern": "socks",
+    "match": "keyword",
+    "priority": 55
+  },
+  {
+    "id": "quality.sweater",
+    "category": "clothing_footwear",
+    "pattern": "sweater",
+    "match": "keyword",
+    "priority": 55
+  },
+  {
+    "id": "quality.rain-jacket",
+    "category": "clothing_footwear",
+    "pattern": "rain jacket",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.dinner-platter",
+    "category": "food_dining",
+    "pattern": "dinner platter",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.meal-combo",
+    "category": "food_dining",
+    "pattern": "meal combo",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.buffet",
+    "category": "food_dining",
+    "pattern": "buffet",
+    "match": "keyword",
+    "priority": 55
+  },
+  {
+    "id": "quality.wrap-meal",
+    "category": "food_dining",
+    "pattern": "wrap meal",
+    "match": "phrase",
+    "priority": 55
+  },
+  {
+    "id": "quality.smoothie",
+    "category": "food_dining",
+    "pattern": "smoothie",
+    "match": "keyword",
+    "priority": 55
+  }
+]

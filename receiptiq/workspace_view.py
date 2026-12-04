@@ -12,7 +12,7 @@ from receiptiq.analytics_money import mean_money, money, ratio
 from receiptiq.category_rules import labels
 from receiptiq.category_view import render_settings
 from receiptiq.dashboard_data import snapshot
-from receiptiq.frontend import HERO, empty, lead, metrics, navigate
+from receiptiq.frontend import HERO, empty, lead, markdown_text, metrics, navigate
 from receiptiq.storage import Repository
 from receiptiq.storage_schema import SCHEMA_VERSION, StorageError, configured_path
 from receiptiq.storage_view import backup_controls
@@ -193,7 +193,7 @@ def render_dashboard():
             st.table(
                 [
                     {
-                        "Receipt": f"#{row['id']} · {row['merchant'] or 'Unknown merchant'}",
+                        "Receipt": f"#{row['id']} · {markdown_text(row['merchant'] or 'Unknown merchant')}",
                         "Check": ", ".join(label for key, label in reasons if row[key]),
                     }
                     for row in data.issues

@@ -4,6 +4,7 @@ import streamlit as st
 
 from receiptiq.categorization import categorized_json
 from receiptiq.category_view import clear_categories, render_categories
+from receiptiq.frontend import markdown_text
 from receiptiq.receipt_data import ITEM_FIELDS
 from receiptiq.receipt_parser import parse_receipt
 from receiptiq.receipt_review import review_receipt
@@ -24,12 +25,22 @@ def show_value(field):
     return "" if field.value is None else str(field.value)
 
 
-def render_review(result: OCRResult, image_sha256: str):
+def render_review(
+    result: OCRResult,
+    image_sha256: str,
+    *,
+    automatic_data=None,
+    saved_id=None,
+    on_saved=None,
+):
     st.divider()
     st.subheader("Review Extracted Receipt", anchor="scan-review")
     if STATE not in st.session_state:
         with st.spinner("Extracting receipt fields and line items…"):
-            st.session_state[STATE] = (parse_receipt(result), None)
+            st.session_state[STATE] = (
+                automatic_data if automatic_data is not None else parse_receipt(result),
+                None,
+            )
         st.session_state[REVISION] = st.session_state.get(REVISION, 0) + 1
     if st.button("Reset extracted receipt"):
         clear_review()
@@ -133,11 +144,13 @@ def render_review(result: OCRResult, image_sha256: str):
             [
                 {
                     "Field": name.replace("_", " "),
-                    "Value": show_value(field),
+                    "Value": markdown_text(show_value(field)),
                     "Status": field.status,
                     "Rule": field.rule,
-                    "OCR evidence": field.evidence.raw_text if field.evidence else "",
-                    "Warnings": " ".join(field.warnings),
+                    "OCR evidence": markdown_text(field.evidence.raw_text)
+                    if field.evidence
+                    else "",
+                    "Warnings": markdown_text(" ".join(field.warnings)),
                 }
                 for name, field in active.fields.items()
             ]
@@ -166,4 +179,19 @@ def render_review(result: OCRResult, image_sha256: str):
             "application/json",
             on_click="ignore",
         )
-        render_save(active, categories, image_sha256, st.session_state[REVISION])
+        if saved_id is None:
+            render_save(
+                active,
+                categories,
+                image_sha256,
+                st.session_state[REVISION],
+                on_saved=on_saved,
+            )
+        else:
+            st.success(
+                f"This batch receipt is saved as #{saved_id}. Open Expense History to edit it."
+            )
+    elif saved_id is not None:
+        st.success(
+            f"This batch receipt is saved as #{saved_id}. Open Expense History to edit it."
+        )

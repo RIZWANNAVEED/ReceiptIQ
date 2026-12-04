@@ -3,6 +3,8 @@
 import streamlit as st
 
 from receiptiq.analytics_view import render_analytics
+from receiptiq.budget_view import render_budgets
+from receiptiq.demo_view import DEMO, render_demo
 from receiptiq.frontend import navigation
 from receiptiq.lab_session import preserve_lab_controls
 from receiptiq.lab_view import render_lab
@@ -18,6 +20,8 @@ if page != "Scan Receipt":
     preserve_scan_controls()
 if page != "Computer Vision Lab":
     preserve_lab_controls()
+if page != "University Demonstration":
+    st.session_state.pop(DEMO, None)
 if page == "Dashboard":
     render_dashboard()
 elif page == "Scan Receipt":
@@ -30,3 +34,7 @@ elif page == "Computer Vision Lab":
     render_lab()
 elif page == "Analytics":
     render_analytics()
+elif page == "Monthly Budgets":
+    render_budgets()
+elif page == "University Demonstration":
+    render_demo()

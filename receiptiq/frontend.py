@@ -2,6 +2,7 @@
 
 from html import escape
 from pathlib import Path
+from string import punctuation
 
 import streamlit as st
 
@@ -13,10 +14,15 @@ PAGES = (
     "Scan Receipt",
     "Expense History",
     "Analytics",
+    "Monthly Budgets",
     "Computer Vision Lab",
+    "University Demonstration",
     "Settings",
 )
 NAV_KEY = "receipt_iq_page"
+MARKDOWN_ESCAPES = str.maketrans(
+    {character: "\\" + character for character in punctuation}
+)
 CSS = Path(__file__).with_name("frontend.css")
 MARK = '<span class="ri-brand-mark" aria-hidden="true"><i></i></span>'
 HERO = (
@@ -24,6 +30,11 @@ HERO = (
     '<span class="ri-illustrated-receipt"><i></i><i></i><i></i><i></i><i></i></span>'
     '<span class="ri-illustrated-chart"><i></i><i></i><i></i><i></i><i></i></span></div>'
 )
+
+
+def markdown_text(value: str) -> str:
+    """Display private text as a literal in widgets that render Markdown."""
+    return value.translate(MARKDOWN_ESCAPES)
 
 
 def navigation() -> str:

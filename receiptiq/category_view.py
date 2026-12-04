@@ -15,7 +15,7 @@ from receiptiq.category_rules import (
     save_user_rules,
     validate_rules,
 )
-from receiptiq.frontend import badge, empty, metrics
+from receiptiq.frontend import badge, empty, markdown_text, metrics
 
 STATE = "receipt_categories"
 VERSION = "receipt_category_version"
@@ -116,7 +116,9 @@ def render_settings():
                 )
             if preview:
                 result = Classifier(updated).classify(example, shop)
-                st.write(f"{names[result.category]} · {result.explanation}")
+                st.markdown(
+                    markdown_text(f"{names[result.category]} · {result.explanation}")
+                )
             else:
                 save_user_rules(updated, rules)
                 st.session_state["category_settings_revision"] = revision + 1
@@ -243,10 +245,10 @@ def render_categories(data):
         st.table(
             [
                 {
-                    "Item": match.description,
+                    "Item": markdown_text(match.description),
                     "Category": names[match.category],
                     "Status": match.status.replace("_", " "),
-                    "Explanation": match.explanation,
+                    "Explanation": markdown_text(match.explanation),
                     "Alternatives": ", ".join(
                         names[c.category] for c in match.alternatives
                     ),

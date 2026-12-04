@@ -15,14 +15,16 @@ from receiptiq.acquisition import (
     fit_preview,
     rgb_to_pillow,
 )
+from receiptiq.automatic_scan_view import clear_quick, render_batch, render_quick
 from receiptiq.detection_view import clear_detection, render_detection
-from receiptiq.frontend import empty, lead
+from receiptiq.frontend import empty, lead, markdown_text
 from receiptiq.ocr_view import render_ocr
 from receiptiq.preprocessing_view import render_preprocessing
 from receiptiq.scan_progress import current_scan_states, progress_states, show_progress
 from receiptiq.scan_session import (
     ACTIVE,
     HANDOFF,
+    INPUT_ID,
     RESUME,
     SOURCE,
     clear_active_image,
@@ -36,8 +38,14 @@ RESET_KEY = "scan_input_version"
 
 def _reset_input() -> None:
     st.session_state[RESET_KEY] += 1
+    st.session_state.pop(HANDOFF, None)
     clear_active_image()
     clear_detection()
+    clear_quick()
+
+
+def _change_mode():
+    clear_quick()
 
 
 def _read_input(source: str, widget_version: int) -> AcquiredImage | None:
@@ -78,7 +86,13 @@ def _read_input(source: str, widget_version: int) -> AcquiredImage | None:
             key=f"sample_receipt_{widget_version}",
         )
         if selection is not None:
-            return acquire_file(samples[selection], source=ImageSource.SAMPLE)
+            path = samples[selection]
+            identity = (ImageSource.SAMPLE, path, path.stat().st_mtime_ns)
+            if st.session_state.get(INPUT_ID) == identity:
+                return st.session_state.get(ACTIVE)
+            result = acquire_file(path, source=ImageSource.SAMPLE)
+            st.session_state[INPUT_ID] = identity
+            return result
         return None
 
     if source == "Upload":
@@ -100,7 +114,12 @@ def _read_input(source: str, widget_version: int) -> AcquiredImage | None:
 
     if file is None:
         return None
-    return acquire_bytes(file.getvalue(), file.name, source=image_source)
+    identity = (image_source, file.file_id)
+    if st.session_state.get(INPUT_ID) == identity:
+        return st.session_state.get(ACTIVE)
+    result = acquire_bytes(file.getvalue(), file.name, source=image_source)
+    st.session_state[INPUT_ID] = identity
+    return result
 
 
 def _show_image(result: AcquiredImage) -> None:
@@ -150,7 +169,7 @@ def _show_image(result: AcquiredImage) -> None:
                     "Source",
                 ],
                 "Value": [
-                    metadata.filename,
+                    markdown_text(metadata.filename),
                     metadata.detected_format,
                     f"{metadata.file_size:,} bytes",
                     f"{metadata.width} × {metadata.height} px",
@@ -175,6 +194,16 @@ def render_scan_page() -> None:
     lead(
         "Choose an image, check the extracted details, then save the reviewed receipt."
     )
+    mode = st.segmented_control(
+        "Scan workflow",
+        ("Advanced Scan", "Quick Scan", "Batch"),
+        default="Advanced Scan",
+        key="scan_setting_workflow",
+        on_change=_change_mode,
+    )
+    if mode == "Batch":
+        render_batch()
+        return
     progress = st.empty()
     st.subheader("Add a receipt", anchor="scan-upload")
     st.caption(
@@ -200,6 +229,7 @@ def render_scan_page() -> None:
     except ImageValidationError as exc:
         clear_active_image()
         clear_detection()
+        clear_quick()
         show_progress(progress, progress_states(invalid=True))
         st.error(str(exc))
         return
@@ -211,6 +241,7 @@ def render_scan_page() -> None:
     if result is None:
         clear_active_image()
         clear_detection()
+        clear_quick()
         show_progress(progress, progress_states())
         empty(
             "Ready for a receipt",
@@ -224,6 +255,9 @@ def render_scan_page() -> None:
     handoff = st.session_state.get(HANDOFF)
     if handoff and handoff.metadata.sha256 == result.metadata.sha256:
         st.caption("Image ready in the lab under Scan Receipt handoff.")
+    if mode == "Quick Scan":
+        render_quick(result)
+        return
     corrected, geometry_key = render_detection(result)
     processed, preprocessing_key = render_preprocessing(result, corrected, geometry_key)
     render_ocr(result, corrected, geometry_key, processed, preprocessing_key)

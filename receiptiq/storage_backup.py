@@ -3,6 +3,7 @@
 import sqlite3
 from contextlib import closing
 from datetime import datetime, timezone
+from decimal import Decimal, DecimalException
 from pathlib import Path
 from time import monotonic
 
@@ -57,16 +58,29 @@ def schema(connection):
 
 
 def validate_backup(connection):
-    if identity(connection) != (APPLICATION_ID, SCHEMA_VERSION):
+    app_id, version = identity(connection)
+    if app_id != APPLICATION_ID or not 1 <= version <= SCHEMA_VERSION:
         raise StorageError("The backup is not a supported ReceiptIQ schema version.")
     with closing(configure(sqlite3.connect(":memory:"))) as expected:
-        migrate(expected)
+        migrate(expected, target=version)
         if schema(connection) != schema(expected):
             raise StorageError("The backup schema does not match ReceiptIQ.")
     if connection.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
         raise StorageError("The backup failed SQLite integrity validation.")
     if connection.execute("PRAGMA foreign_key_check").fetchone():
         raise StorageError("The backup contains invalid receipt/item relationships.")
+    if version >= 3:
+        from receiptiq.budgets import Budget
+
+        for month, currency, category, amount, enabled in connection.execute(
+            "SELECT month,currency,category,amount,enabled FROM monthly_budgets"
+        ):
+            try:
+                Budget(month, currency, category, Decimal(amount), bool(enabled))
+            except (ValueError, DecimalException) as exc:
+                raise StorageError(
+                    "The backup contains invalid monthly budget values."
+                ) from exc
 
 
 def restore_backup(live: Path, backup: Path, *, confirmed: bool = False) -> Path:
@@ -89,6 +103,9 @@ def restore_backup(live: Path, backup: Path, *, confirmed: bool = False) -> Path
             closing(configure(sqlite3.connect(":memory:"))) as snapshot,
         ):
             _copy(source, snapshot)
+            validate_backup(snapshot)
+            # Upgrade old backups in memory before touching the destination.
+            migrate(snapshot)
             validate_backup(snapshot)
             safety = live.with_name(backup_filename("before-restore"))
             with connect(live) as target:

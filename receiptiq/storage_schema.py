@@ -8,7 +8,7 @@ from pathlib import Path
 
 DEFAULT_PATH = Path(__file__).resolve().parents[1] / "data" / "private" / "receiptiq.db"
 APPLICATION_ID = 0x52495138
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 MIGRATIONS = (
     (
         """CREATE TABLE receipts (
@@ -35,6 +35,13 @@ MIGRATIONS = (
         "CREATE INDEX items_category_idx ON receipt_items(category, receipt_id)",
     ),
     ("ALTER TABLE receipts ADD COLUMN notes TEXT NOT NULL DEFAULT ''",),
+    (
+        """CREATE TABLE monthly_budgets (
+        month TEXT NOT NULL, currency TEXT NOT NULL, category TEXT NOT NULL,
+        amount TEXT NOT NULL, enabled INTEGER NOT NULL CHECK(enabled IN (0,1)),
+        PRIMARY KEY(month, currency, category)
+        ) STRICT""",
+    ),
 )
 
 
@@ -85,10 +92,12 @@ def identity(connection):
     )
 
 
-def migrate(connection: sqlite3.Connection) -> None:
+def migrate(connection: sqlite3.Connection, *, target: int = SCHEMA_VERSION) -> None:
     """Initialize empty files and apply known upgrades atomically."""
     app_id, version = identity(connection)
-    if (app_id, version) == (APPLICATION_ID, SCHEMA_VERSION):
+    if type(target) is not int or not 1 <= target <= SCHEMA_VERSION:
+        raise StorageError("Unsupported target database version.")
+    if (app_id, version) == (APPLICATION_ID, target):
         return
     with transaction(connection, write=True):
         app_id, version = identity(connection)
@@ -98,11 +107,11 @@ def migrate(connection: sqlite3.Connection) -> None:
                     "The selected database already belongs to a different application."
                 )
             connection.execute(f"PRAGMA application_id={APPLICATION_ID}")
-        elif app_id != APPLICATION_ID or not 1 <= version <= SCHEMA_VERSION:
+        elif app_id != APPLICATION_ID or not 1 <= version <= target:
             raise StorageError(
                 "Unsupported ReceiptIQ database version. Keep a backup and choose a compatible file."
             )
-        for index in range(version, SCHEMA_VERSION):
+        for index in range(version, target):
             for statement in MIGRATIONS[index]:
                 connection.execute(statement)
             connection.execute(f"PRAGMA user_version={index + 1}")

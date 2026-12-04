@@ -10,6 +10,7 @@ from tempfile import NamedTemporaryFile
 from threading import Lock
 
 DEFAULTS = Path(__file__).with_name("category_defaults.json")
+QUALITY_RULES = Path(__file__).with_name("category_quality_rules.json")
 LOCAL_RULES = DEFAULTS.parents[1] / "data" / "category-rules.json"
 MAX_RULES = 300
 MAX_BYTES = 256_000
@@ -142,6 +143,11 @@ def defaults() -> tuple[tuple[CategoryDefinition, ...], tuple[CategoryRule, ...]
 
 def labels() -> dict[str, str]:
     return {definition.id: definition.label for definition in defaults()[0]}
+
+
+@lru_cache(maxsize=1)
+def quality_rules() -> tuple[CategoryRule, ...]:
+    return validate_rules(_read(QUALITY_RULES), labels())
 
 
 def load_user_rules(path: Path = LOCAL_RULES) -> tuple[CategoryRule, ...]:

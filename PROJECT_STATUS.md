@@ -1,6 +1,6 @@
 # ReceiptIQ project status
 
-Stable main is at `7048448`. Phase 12 was approved at `dfe085a`. Phase 13 has been verified locally on dev.
+Stable main is at `7048448`. Phase 13 was approved at `62e9c31`. Phase 14 is implemented on dev.
 
 ## Verified functionality
 
@@ -39,4 +39,7 @@ Stable main is at `7048448`. Phase 12 was approved at `dfe085a`. Phase 13 has be
 - Phase 13 evaluated 13 OCR paths across all 176 frozen images. CORD, Pakistani-style synthetic and paired robustness results are separate. The report includes geometry, clean and OCR extraction, classification, timing, failure analysis and the measured charts. [Scientific evaluation](docs/scientific-evaluation.md) · [Measured tables](docs/phase13-measured-tables.md)
 - Locked offline sync, 507 automated tests, Ruff lint and format, English Tesseract and Streamlit health HTTP 200 passed. The local browser verified the complete scan-to-report workflow on an isolated SQLite ledger. Hosted GitHub Actions remains gated by the zero-cost policy.
 
-Phase 14 requires explicit approval.
+- Quick Scan compares up to three OCR inputs and uses the shared review editor. Batch supports up to ten sequential receipts with independent status and explicit saves. Monthly budgets use SQLite schema v3 and exact Decimal calculations. University Demonstration runs on synthetic receipts and an isolated ledger. [Phase 14 guide](docs/phase14-improvements.md)
+- Phase 14 retains the original evidence and publishes [repeated and fresh synthetic measurements](docs/phase14-evaluation.md), including slower Quick Scan processing and weak CORD structured extraction. The original detector and original OCR ranking are still in use.
+
+Phase 15 requires explicit approval.

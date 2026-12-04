@@ -17,7 +17,7 @@ After each phase, record the verification command or artifact, its observed resu
 | 11 | Analytics and report generation | Provide category and merchant summaries, trends, date filters, and CSV and Excel exports that reconcile with source records. | [Phase 11 verification](#phase-11-verification) |
 | 12 | Dataset preparation | Curate documented receipt samples with usable permissions, ground truth, and reproducible evaluation splits. | [Phase 12 verification](#phase-12-verification) |
 | 13 | Automated testing, benchmarking and scientific evaluation | Measure CER, WER, merchant/date/total extraction accuracy, category accuracy, latency, and preprocessing ablations against documented ground truth. | [Phase 13 verification](#phase-13-verification) |
-| 14 | Bonus features and quality improvements | Verify the agreed enhancements such as camera capture, plus robustness improvements on representative edge cases. | Pending. Acceptance tests and before/after evidence for the agreed scope. |
+| 14 | Bonus features and quality improvements | Improve OCR, extraction and categorization using measured evidence. Verify Quick Scan, batch review, monthly budgets and an isolated demonstration. | [Phase 14 verification](#phase-14-verification) |
 | 15 | Technical report and documentation | Deliver the README, technical report, architecture diagrams, installation and user guides, algorithm explanations, evaluation results, actual screenshots, and demonstration guide. | Pending. Documentation review and a walkthrough against the running application. |
 | 16 | Final GitHub submission and stable release | Verify a clean Windows installation, passing CI, release notes, and a tagged GitHub submission. | Pending. Clean-install log, successful CI run, and release link. |
 | 17 | Viva preparation and project understanding | Prepare at least 50 project-specific questions and answers and rehearse the pipeline, algorithm choices, measured results, and limitations. | Pending. Reviewed viva guide and completed demonstration rehearsal. |
@@ -156,3 +156,13 @@ After each phase, record the verification command or artifact, its observed resu
 | Scientific measurements | The 13-path matrix, paired robustness, geometry and deskew, field and item extraction, category metrics and 36 measurements from the repeated performance panel are available in the [measured tables](docs/phase13-measured-tables.md), [public JSON](evaluation/results/phase13-v1.json) and [scientific report](docs/scientific-evaluation.md). |
 | Local verification | 507 passing tests. Ruff lint and format, locked offline sync, genuine Tesseract and Streamlit HTTP 200 passed. Local browser verified scan, automatic boundary correction, preprocessing, OCR, review, classification, SQLite save/edit/delete, Lab, Analytics and downloads on isolated synthetic records. |
 | Scope and cost | Public artifacts contain aggregates and fictional case diagnostics. Private results and real source files remain local. Hosted Actions was left gated. Phase 14 remains pending approval. |
+
+## Phase 14 verification
+
+| Area | Evidence |
+| --- | --- |
+| Approved baseline | Clean `dev` synchronized at `62e9c31`. All 507 baseline tests, locked offline sync, Ruff, real Tesseract and frozen dataset validation passed. |
+| Quality | [Measured comparisons](docs/phase14-evaluation.md) report full repeated evaluation and six fresh synthetic validation images. Original Phase 13 artifacts and dataset bytes are preserved. |
+| Product workflows | [Phase 14 guide](docs/phase14-improvements.md) covers Quick Scan, Advanced Scan, independent batch review, budgets, demonstration isolation, migration, security and privacy. |
+| Local verification | 524 tests, offline locked sync, Ruff lint and format, real Tesseract and HTTP 200. Local Chrome verified the scan-to-report path, mixed batch with one explicit save, budget persistence and isolated demonstration. Responsive checks covered 1440, 1024, 768 and 390 px. |
+| Scope | Local CPU workflows and aggregate-only results. Hosted runners remain gated. Phase 15 is pending explicit approval. |

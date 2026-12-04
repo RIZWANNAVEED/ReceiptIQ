@@ -6,7 +6,13 @@ from decimal import Decimal
 from time import perf_counter_ns
 from typing import Literal
 
-from receiptiq.category_rules import CategoryRule, defaults, labels, normalize
+from receiptiq.category_rules import (
+    CategoryRule,
+    defaults,
+    labels,
+    normalize,
+    quality_rules,
+)
 from receiptiq.ocr_evaluation import edit_distance
 from receiptiq.receipt_data import ReceiptData
 
@@ -71,6 +77,7 @@ class Classifier:
         *,
         mode: Mode = "merchant",
         max_edits: int = 1,
+        improved: bool = True,
     ):
         if mode not in ("basic", "priority", "merchant", "fuzzy") or max_edits not in (
             0,
@@ -79,6 +86,19 @@ class Classifier:
             raise ValueError("Unsupported categorization policy.")
         self.mode, self.max_edits = mode, max_edits
         self.labels = labels()
+        rules = defaults()[1]
+        if improved:
+            rules = (
+                tuple(
+                    rule
+                    for rule in rules
+                    if not (
+                        rule.match == "merchant"
+                        and rule.pattern in ("grocers", "supermarket")
+                    )
+                )
+                + quality_rules()
+            )
         self.rules = tuple(
             (
                 rule,
@@ -86,7 +106,7 @@ class Classifier:
                 normalize(rule.merchant),
                 tuple(normalize(e) for e in rule.exclusions),
             )
-            for rule in (*defaults()[1], *user_rules)
+            for rule in (*rules, *user_rules)
             if rule.enabled
         )
 

@@ -183,3 +183,9 @@ Use the project-local uv cache from the Windows setup section. The optional data
 The Phase 13 results cover 13 preprocessing and OCR paths, receipt geometry, exact field and item extraction, classification, paired robustness and local CPU latency. CORD, Pakistani-style synthetic and robustness results are reported separately. The public aggregate excludes real images, source annotations and OCR text.
 
 [Scientific report](docs/scientific-evaluation.md) · [Measured tables](docs/phase13-measured-tables.md) · [Ablation CSV](evaluation/results/phase13-ocr-ablation.csv) · [Viva guide](docs/phase13-viva.md)
+
+## Quick Scan, batch, budgets, and demonstration
+
+Choose **Quick Scan** on the Scan Receipt page for automatic preparation and OCR. Choose **Advanced Scan** for the existing CV controls or **Batch** for up to ten receipts, each reviewed and saved separately. Use **Monthly Budgets** to compare PKR or other currency budgets with dated spending. **University Demonstration** uses fictional receipts and an isolated synthetic ledger.
+
+[Phase 14 user guide](docs/phase14-improvements.md) · [Before-and-after measurements](docs/phase14-evaluation.md)
