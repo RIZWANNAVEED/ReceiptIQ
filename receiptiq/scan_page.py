@@ -16,6 +16,7 @@ from receiptiq.acquisition import (
     rgb_to_pillow,
 )
 from receiptiq.detection_view import clear_detection, render_detection
+from receiptiq.ocr_view import render_ocr
 from receiptiq.preprocessing_view import render_preprocessing
 
 SAMPLE_DIR = Path(__file__).resolve().parents[1] / "samples" / "receipts"
@@ -153,7 +154,9 @@ def render_scan_page() -> None:
     st.caption(
         "JPG, JPEG, or PNG · Up to 15 MiB and 25 megapixels · At least 100 × 100 px"
     )
-    st.caption("Receipt OCR and expense extraction arrive in later phases.")
+    st.caption(
+        "Recognize text locally with Tesseract. Structured expense extraction arrives in Phase 6."
+    )
 
     if RESET_KEY not in st.session_state:
         st.session_state[RESET_KEY] = 0
@@ -175,4 +178,5 @@ def render_scan_page() -> None:
 
     _show_image(result)
     corrected, geometry_key = render_detection(result)
-    render_preprocessing(result, corrected, geometry_key)
+    processed, preprocessing_key = render_preprocessing(result, corrected, geometry_key)
+    render_ocr(result, corrected, geometry_key, processed, preprocessing_key)

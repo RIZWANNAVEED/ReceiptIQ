@@ -6,7 +6,7 @@ Rizwan Naveed · BCSF22M546 · Undergraduate Computer Vision project
 
 ReceiptIQ is a Windows local web application for turning receipt images into expense records. The planned workflow uses OpenCV for image processing, Tesseract for text recognition, and configurable rules for parsing and categorization. The default currency is Pakistani Rupees (PKR).
 
-ReceiptIQ provides image acquisition, validation, and OpenCV preprocessing in Scan Receipt, plus an English OCR setup check on Home. The [project roadmap](PROJECT_ROADMAP.md) tracks the remaining work.
+ReceiptIQ provides image acquisition, validation, OpenCV preprocessing, receipt boundary correction, and real local Tesseract OCR in Scan Receipt. The [project roadmap](PROJECT_ROADMAP.md) tracks the remaining work. Structured receipt parsing and expense management are future phases.
 
 ## Windows setup
 
@@ -55,7 +55,7 @@ uv run --locked pytest
 
 The defaults are a maximum file size of 15 MiB (15,728,640 bytes), at most 25,000,000 decoded pixels, and at least 100 × 100 pixels. These defaults are defined in `ImageLimits` in [receiptiq/acquisition.py](receiptiq/acquisition.py). The app uses the detected format and shows a warning if the extension differs. Grayscale and transparent PNG images are converted to RGB for processing, with transparency composited on white. The original bytes stay in session memory.
 
-Supported inputs are single still JPEG and PNG images. Animated PNG, PDF, and HEIC are outside this phase's format support. Camera capture depends on browser permission and working hardware. Phase 2 can validate that a file is a supported image. The geometric correction section handles planar boundaries and conservative skew. Recognizing receipt text and extracting expenses are later phases.
+Supported inputs are single still JPEG and PNG images. Animated PNG, PDF, and HEIC are outside this phase's format support. Camera capture depends on browser permission and working hardware. Phase 2 validates image content; geometric correction handles planar boundaries and conservative skew. OCR recognizes text, while structured expense extraction remains future work.
 
 ### Synthetic samples
 
@@ -100,3 +100,25 @@ uv run --locked --offline python -m scripts.evaluate_detection
 ```
 
 See the [boundary detection guide](docs/receipt-detection.md), [synthetic evaluation](docs/phase4-evaluation.md), and [actual stage examples](docs/examples/phase4-detection.png). Weak edges, ambiguous rectangles, partial frames, and curved documents can defeat this detector. The fallback and manual controls support these cases. The fixtures represent a small synthetic development set.
+
+## Recognize receipt text
+
+1. Acquire a receipt, optionally correct its boundaries and run preprocessing.
+2. In **Text recognition**, select **Original RGB**, **Corrected RGB** when available, a preset, or **Selected preprocessing** after processing an image. Boxes will use that candidate's coordinate system.
+3. Choose the installed language and page segmentation mode. Defaults are English, PSM 4 (variable-size column), and the LSTM engine (OEM 1). PSM 3, 6 and 11 are also available.
+4. Select **Run OCR** for actual local recognition. Optional **Compare OCR candidates** evaluates a bounded set and displays individual scores. The selected source is a heuristic preference, not guaranteed to be the most accurate text.
+5. Review recognized text, word count, mean/median confidence, low-confidence count and bounding boxes. Expand the structured data for words, lines, configuration and timings. Use **Download recognized text** for a UTF-8 TXT copy.
+6. **Reset OCR result** removes recognition output. Image, geometry, preprocessing and OCR-setting changes invalidate stale results. Preview changes and TXT downloads do not rerun recognition.
+
+Defaults are a 60-point low-confidence threshold, 15 seconds per OCR candidate, four comparison candidates and a 45-second comparison budget. Controls permit at most six candidates, 60 seconds per call and a 120-second comparison budget. OCR inputs accept uint8 RGB, grayscale or binary intensity arrays, up to 25 megapixels and 10,000 pixels per side. There is no OCR on the Canny edge map by default. Confidence is not a probability of correctness.
+
+Original bytes remain in session memory. Recognition uses automatically cleaned temporary files under `.tools/tmp/ocr` on the project drive; it does not permanently save uploaded receipts or OCR text. Only synthetic development fixtures and their generated evidence belong in Git. All computation is local and CPU-based, and hosted CI remains gated by the zero-cost policy.
+
+Generate renderer-derived reference text and repeat the bounded synthetic OCR experiment:
+
+```powershell
+uv run --locked --offline python -m scripts.generate_samples
+uv run --locked --offline python -m scripts.evaluate_ocr
+```
+
+See the [OCR concepts and viva guide](docs/ocr-recognition.md), [preliminary OCR evaluation](docs/phase5-evaluation.md), and [raw measured results](docs/phase5-results.json). The evaluation preserves poor results: preprocessing and heuristic selection can worsen OCR, and low-resolution text remains difficult. Multi-column reading order, handwriting and Urdu recognition are not validated. Physical webcam capture remains untested. Phase 6 parsing has not started.

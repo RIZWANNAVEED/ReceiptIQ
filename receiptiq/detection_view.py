@@ -82,7 +82,17 @@ def render_detection(receipt: AcquiredImage):
     except ValueError as exc:
         clear_detection()
         st.error(str(exc))
-        return receipt.rgb, "original"
+        return receipt.rgb, (
+            "invalid",
+            version,
+            limit,
+            low,
+            high,
+            coverage,
+            closing,
+            deskew,
+            angle,
+        )
 
     identity = (metadata.sha256, metadata.filename, metadata.source, config)
     saved = st.session_state.get(STATE)
@@ -108,7 +118,7 @@ def render_detection(receipt: AcquiredImage):
         st.session_state[STATE] = saved
     if saved is None:
         st.caption("Run detection to inspect boundaries or enter four corners.")
-        return receipt.rgb, "original"
+        return receipt.rgb, ("original", identity, version)
 
     result = saved["result"]
     if result.success:
@@ -231,8 +241,8 @@ def render_detection(receipt: AcquiredImage):
         "Bypass boundary correction", key=f"bypass_{saved['revision']}"
     )
     if use_original:
-        return receipt.rgb, "original"
-    token = (saved["revision"], manual_identity if manual is not None else "automatic")
+        return receipt.rgb, ("original", identity, saved["revision"], manual_identity)
+    token = (identity, saved["revision"], manual_identity, manual is not None)
     st.caption(
         "The preprocessing controls below use the corrected image when correction succeeds."
     )

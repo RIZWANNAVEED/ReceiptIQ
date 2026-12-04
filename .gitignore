@@ -60,3 +60,8 @@ __pycache__/
 !/samples/detection/no-receipt.png
 !/samples/detection/ambiguous.png
 !/docs/examples/phase4-detection.png
+
+# Generated synthetic OCR comparisons only
+!/docs/examples/phase5-grocery.png
+!/docs/examples/phase5-salt-and-pepper.png
+!/docs/examples/phase5-perspective.png

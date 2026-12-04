@@ -6,6 +6,7 @@ import streamlit as st
 from PIL import Image
 
 from receiptiq.acquisition import AcquiredImage
+from receiptiq.ocr_view import clear_ocr
 from receiptiq.preprocessing import (
     PRESETS,
     Contrast,
@@ -27,6 +28,7 @@ VIEW_VERSION_KEY = "receipt_preprocessing_view_version"
 def clear_preprocessing() -> None:
     """Discard processed pixels when their receipt is no longer active."""
     st.session_state.pop(RESULT_KEY, None)
+    clear_ocr()
 
 
 def _reset_settings() -> None:
@@ -237,7 +239,7 @@ def _show_result(result: PreprocessingResult) -> None:
 
 def render_preprocessing(
     receipt: AcquiredImage, image: Pixels | None = None, geometry_key: object = None
-) -> None:
+) -> tuple[PreprocessingResult | None, object]:
     """Configure and process the current receipt without keeping stale results."""
     st.divider()
     st.subheader("Preprocessing")
@@ -257,7 +259,7 @@ def render_preprocessing(
     except PreprocessingError as exc:
         clear_preprocessing()
         st.error(str(exc))
-        return
+        return None, ("invalid", version)
 
     metadata = receipt.metadata
     identity = (
@@ -277,7 +279,7 @@ def render_preprocessing(
         except PreprocessingError as exc:
             clear_preprocessing()
             st.error(str(exc))
-            return
+            return None, ("failed", identity)
         saved = (identity, output)
         st.session_state[RESULT_KEY] = saved
         st.session_state[VIEW_VERSION_KEY] = (
@@ -285,3 +287,7 @@ def render_preprocessing(
         )
     if saved is not None:
         _show_result(saved[1])
+    return (None if saved is None else saved[1]), (
+        identity,
+        st.session_state.get(VIEW_VERSION_KEY, 0),
+    )

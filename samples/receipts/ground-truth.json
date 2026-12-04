@@ -1,0 +1,37 @@
+{
+  "synthetic_development_only": true,
+  "reading_order": "Visual rows, left-to-right cells, newline between rows; exact renderer strings.",
+  "receipts": {
+    "grocery.png": "Fern Basket Grocers\nSYNTHETIC RECEIPT\nSample 01    2026-10-03\nITEM PKR\nBasmati rice 2 kg 780.00\nMilk 1 L 295.00\nApples 1 kg 380.00\nTOTAL 1,455.00\nDevelopment fixture",
+    "restaurant.jpg": "Cardamom Courtyard\nSYNTHETIC RECEIPT\nSample 02    2026-10-11\nITEM PKR\nChicken handi 1,450.00\nNaan x 3 225.00\nKarak chai x 2 320.00\nTOTAL 1,995.00\nDevelopment fixture",
+    "transportation.jpeg": "Indigo Route Transit\nSYNTHETIC RECEIPT\nSample 03    2026-10-16\nITEM PKR\nCity express fare 420.00\nLuggage fee 80.00\nTOTAL 500.00\nDevelopment fixture",
+    "education-stationery.png": "Campus Quill Stationers\nSYNTHETIC RECEIPT\nSample 04    2026-10-22\nITEM PKR\nA4 notebook x 2 560.00\nGraph paper pack 310.00\nBlue pens x 3 180.00\nClear folder 120.00\nTOTAL 1,170.00\nDevelopment fixture",
+    "business-inventory.png": "Cedar Shelf Supply\nSYNTHETIC RECEIPT\nSample 05    2026-10-28\nITEM PKR\nMailing boxes x 25 3,750.00\nLabel rolls x 4 2,480.00\nPacking tape x 6 1,920.00\nTOTAL 8,150.00\nDevelopment fixture"
+  },
+  "variations": {
+    "uneven-lighting.png": "grocery.png",
+    "low-contrast.png": "grocery.png",
+    "gaussian-noise.png": "grocery.png",
+    "salt-and-pepper.png": "grocery.png",
+    "mild-blur.png": "grocery.png",
+    "low-resolution.png": "grocery.png",
+    "high-resolution.png": "grocery.png"
+  },
+  "geometric_scenes": {
+    "straight.png": "grocery.png",
+    "rotated.png": "grocery.png",
+    "perspective.png": "grocery.png",
+    "long-narrow.png": "grocery.png",
+    "textured.png": "grocery.png",
+    "uneven-lighting.png": "grocery.png",
+    "shadow.png": "grocery.png",
+    "weak-contrast.png": "grocery.png",
+    "distractors.png": "grocery.png",
+    "fills-frame.png": "grocery.png"
+  },
+  "excluded_scenes": {
+    "partial.png": "Clipped text is not a complete reference.",
+    "no-receipt.png": "No rendered receipt text.",
+    "ambiguous.png": "Multiple receipts require a separate reading-order reference."
+  }
+}
