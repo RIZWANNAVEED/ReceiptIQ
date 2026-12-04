@@ -106,3 +106,12 @@ receiptiq-printable-report.html
 !/docs/examples/phase11-analytics-1024.png
 !/docs/examples/phase11-analytics-768.png
 !/docs/examples/phase11-analytics-390.png
+
+# Phase 13 figures contain aggregate measurements and synthetic points only
+!/docs/examples/phase13-ablation.png
+!/docs/examples/phase13-confidence.png
+!/docs/examples/phase13-geometry.png
+!/docs/examples/phase13-extraction.png
+!/docs/examples/phase13-categories.png
+!/docs/examples/phase13-robustness.png
+!/docs/examples/phase13-latency.png

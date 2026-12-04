@@ -1,6 +1,6 @@
 # ReceiptIQ project status
 
-Stable main is at `7048448`. Phase 11 was approved at `f8f5b6d`. Phase 12 is implemented on dev.
+Stable main is at `7048448`. Phase 12 was approved at `dfe085a`. Phase 13 has been verified locally on dev.
 
 ## Verified functionality
 
@@ -36,4 +36,7 @@ Stable main is at `7048448`. Phase 11 was approved at `f8f5b6d`. Phase 12 is imp
 - The frozen Phase 12 corpus contains 176 verified images across development, held-out and controlled-robustness partitions. The 99 CORD v2 source images stay in the verified local archive. The new fictional receipts have independently specified field, item, category and geometry labels.
 - [Dataset preparation and verification](docs/dataset-preparation.md) · [Coverage and statistics](docs/dataset-card.md) · [Phase 13 protocol](docs/phase13-evaluation-protocol.md)
 
-Phase 13 requires explicit approval.
+- Phase 13 evaluated 13 OCR paths across all 176 frozen images. CORD, Pakistani-style synthetic and paired robustness results are separate. The report includes geometry, clean and OCR extraction, classification, timing, failure analysis and the measured charts. [Scientific evaluation](docs/scientific-evaluation.md) · [Measured tables](docs/phase13-measured-tables.md)
+- Locked offline sync, 507 automated tests, Ruff lint and format, English Tesseract and Streamlit health HTTP 200 passed. The local browser verified the complete scan-to-report workflow on an isolated SQLite ledger. Hosted GitHub Actions remains gated by the zero-cost policy.
+
+Phase 14 requires explicit approval.

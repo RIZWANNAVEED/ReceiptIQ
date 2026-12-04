@@ -177,3 +177,9 @@ uv run --locked --offline python -m scripts.validate_datasets
 ```
 
 Use the project-local uv cache from the Windows setup section. The optional dataset download fetches the verified public CORD test shard. The scripts use the installed dependencies. [Preparation guide](docs/dataset-preparation.md) · [Dataset card and coverage](docs/dataset-card.md) · [Source and license register](docs/dataset-sources.md) · [Phase 13 protocol](docs/phase13-evaluation-protocol.md)
+
+## Scientific evaluation
+
+The Phase 13 results cover 13 preprocessing and OCR paths, receipt geometry, exact field and item extraction, classification, paired robustness and local CPU latency. CORD, Pakistani-style synthetic and robustness results are reported separately. The public aggregate excludes real images, source annotations and OCR text.
+
+[Scientific report](docs/scientific-evaluation.md) · [Measured tables](docs/phase13-measured-tables.md) · [Ablation CSV](evaluation/results/phase13-ocr-ablation.csv) · [Viva guide](docs/phase13-viva.md)

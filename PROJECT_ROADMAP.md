@@ -16,7 +16,7 @@ After each phase, record the verification command or artifact, its observed resu
 | 10 | Computer Vision Lab | Display actual intermediate images, OCR word boxes and confidence, processing timings, and beginner-friendly explanations. | [Phase 10 verification](#phase-10-verification) |
 | 11 | Analytics and report generation | Provide category and merchant summaries, trends, date filters, and CSV and Excel exports that reconcile with source records. | [Phase 11 verification](#phase-11-verification) |
 | 12 | Dataset preparation | Curate documented receipt samples with usable permissions, ground truth, and reproducible evaluation splits. | [Phase 12 verification](#phase-12-verification) |
-| 13 | Automated testing, benchmarking and scientific evaluation | Measure CER, WER, merchant/date/total extraction accuracy, category accuracy, latency, and preprocessing ablations against documented ground truth. | Pending. Test and benchmark commands, raw results, configuration, and interpretation. |
+| 13 | Automated testing, benchmarking and scientific evaluation | Measure CER, WER, merchant/date/total extraction accuracy, category accuracy, latency, and preprocessing ablations against documented ground truth. | [Phase 13 verification](#phase-13-verification) |
 | 14 | Bonus features and quality improvements | Verify the agreed enhancements such as camera capture, plus robustness improvements on representative edge cases. | Pending. Acceptance tests and before/after evidence for the agreed scope. |
 | 15 | Technical report and documentation | Deliver the README, technical report, architecture diagrams, installation and user guides, algorithm explanations, evaluation results, actual screenshots, and demonstration guide. | Pending. Documentation review and a walkthrough against the running application. |
 | 16 | Final GitHub submission and stable release | Verify a clean Windows installation, passing CI, release notes, and a tagged GitHub submission. | Pending. Clean-install log, successful CI run, and release link. |
@@ -146,3 +146,13 @@ After each phase, record the verification command or artifact, its observed resu
 | Reproduction | Deterministic rebuild matched the frozen manifest and statistics. The source archive, labels and images were validated locally. [Preparation](docs/dataset-preparation.md) · [Terms](docs/dataset-sources.md) |
 | Local verification | 489 tests passed. Ruff lint and format checks passed. The development-only readiness smoke used genuine Tesseract and verified parsing and reference association. [Phase 13 protocol](docs/phase13-evaluation-protocol.md) |
 | Cost and privacy | Free source archive and local CPU processing. Public metadata only for the CORD source. Hosted CI remains gated. |
+
+## Phase 13 verification
+
+| Area | Evidence |
+| --- | --- |
+| Approved baseline | Clean synchronized dev at `dfe085a`; stable main `7048448`. All 489 existing tests, locked offline sync, Ruff, English OCR and live Streamlit passed before changes. |
+| Corpus | `phase12-v1` validated 176 images, with 147 evaluation images across 135 independent families. Production modules, dependencies, manifest and annotations were kept at their approved versions. |
+| Scientific measurements | The 13-path matrix, paired robustness, geometry and deskew, field and item extraction, category metrics and 36 measurements from the repeated performance panel are available in the [measured tables](docs/phase13-measured-tables.md), [public JSON](evaluation/results/phase13-v1.json) and [scientific report](docs/scientific-evaluation.md). |
+| Local verification | 507 passing tests. Ruff lint and format, locked offline sync, genuine Tesseract and Streamlit HTTP 200 passed. Local browser verified scan, automatic boundary correction, preprocessing, OCR, review, classification, SQLite save/edit/delete, Lab, Analytics and downloads on isolated synthetic records. |
+| Scope and cost | Public artifacts contain aggregates and fictional case diagnostics. Private results and real source files remain local. Hosted Actions was left gated. Phase 14 remains pending approval. |
