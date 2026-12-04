@@ -7,7 +7,7 @@ After each phase, record the verification command or artifact, its observed resu
 | 1 | Environment setup, project foundation and GitHub repository | Inspect Windows and installed tools, sync the Python 3.12 lockfile, run English OCR and app checks, push the foundation to GitHub. | [Phase 1 verification](#phase-1-verification) |
 | 2 | Image acquisition and validation | Accept JPG, JPEG, and PNG from upload, camera, or samples. Validate content and limits, apply EXIF orientation, retain original bytes and hash, and expose image metadata. | [Phase 2 verification](#phase-2-verification) |
 | 3 | Computer Vision image preprocessing | Provide configurable resizing, grayscale, noise filtering, contrast enhancement, global and adaptive thresholding, morphology, and separate Canny edges with measured intermediate stages. | [Phase 3 verification](#phase-3-verification) |
-| 4 | Receipt boundary detection and perspective correction | Use contours to detect and order receipt corners, correct perspective, and apply fallback preprocessing when a reliable boundary is unavailable. | Pending. Annotated skewed and boundary-missing fixtures with corrected outputs. |
+| 4 | Receipt boundary detection and perspective correction | Use contours to detect and order receipt corners, correct perspective, and apply fallback preprocessing when a reliable boundary is unavailable. | [Phase 4 verification](#phase-4-verification) |
 | 5 | OCR integration and text recognition | Run Tesseract on original and processed candidates and retain words, bounding boxes, confidence, and candidate comparison. | Pending. OCR fixture outputs, bounding box overlay, and candidate comparison. |
 | 6 | Structured receipt information and line-item extraction | Extract merchant, receipt number, date, time, currency, line item fields, totals, taxes, discounts, and payment method where supported by evidence. Flag missing or uncertain fields. | Pending. Labeled receipt fixtures with expected fields, line items, and review flags. |
 | 7 | Automatic expense categorization | Apply configurable rules across the twelve requested categories and allow manual category correction. | Pending. Rule tests for categories, ambiguities, and manual override. |
@@ -54,3 +54,13 @@ After each phase, record the verification command or artifact, its observed resu
 | Application | Streamlit returned HTTP 200. Headless Chrome verified upload, sample selection, preset selection, a Canny threshold adjustment, grayscale, binary and edge previews, reset, and invalidation after replacing or clearing the image. |
 | Quality and regression | Locked offline dependency sync, 100 Pytest cases, Ruff lint and format checks, and real Tesseract OCR passed. The 3.23 MP input was resized with a 1,600 px long side, and measured preset medians are in the linked report. |
 | GitHub | See [dev](https://github.com/RIZWANNAVEED/ReceiptIQ/tree/dev) and [workflow status](https://github.com/RIZWANNAVEED/ReceiptIQ/actions/workflows/ci.yml). Hosted jobs remain gated, and verification was executed locally. |
+
+## Phase 4 verification
+
+| Check | Evidence |
+| --- | --- |
+| Approved baseline | Clean dev and origin/dev matched 70ace22. Local and remote main matched 7048448. All 100 existing tests, Ruff, locked offline sync, Streamlit startup, and real OCR passed before implementation. |
+| Geometry | The detector uses Phase 3 Canny. Tests cover 72 corner permutations, coordinate ratios, pixel-preserving identity warp, perspective correspondence, output limits, fallback, scoring, and conservative deskew. |
+| Synthetic results | [Evaluation report](docs/phase4-evaluation.md) and [raw stage timings](docs/phase4-results.json) report genuine observations on 13 generated scenes. Fallback and manual correction are excluded from automatic success. |
+| Application | Streamlit AppTest covers automatic/manual correction, invalid corners, fallback, deskew controls, dependent preprocessing, reset, and stale-result invalidation. Local Chrome verified uploads, samples, contours, numbered corners, manual editing, fallback, deskew, corrected preprocessing, bypass, resets, and image replacement. All 210 tests, Ruff checks, health verification, and OCR smoke passed. |
+| Policy | Existing local dependencies and CPU execution. Hosted Actions remains gated. The permanent zero-cost policy remains in AGENTS.md. |

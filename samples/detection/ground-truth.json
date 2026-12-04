@@ -1,0 +1,297 @@
+{
+  "straight": {
+    "file": "straight.png",
+    "synthetic": true,
+    "corners": [
+      [
+        220,
+        65
+      ],
+      [
+        610,
+        65
+      ],
+      [
+        610,
+        610
+      ],
+      [
+        220,
+        610
+      ]
+    ],
+    "eligible": true,
+    "expected": "detection"
+  },
+  "rotated": {
+    "file": "rotated.png",
+    "synthetic": true,
+    "corners": [
+      [
+        300,
+        45
+      ],
+      [
+        660,
+        180
+      ],
+      [
+        460,
+        650
+      ],
+      [
+        100,
+        515
+      ]
+    ],
+    "eligible": true,
+    "expected": "detection"
+  },
+  "perspective": {
+    "file": "perspective.png",
+    "synthetic": true,
+    "corners": [
+      [
+        270,
+        60
+      ],
+      [
+        620,
+        130
+      ],
+      [
+        680,
+        610
+      ],
+      [
+        120,
+        580
+      ]
+    ],
+    "eligible": true,
+    "expected": "detection"
+  },
+  "long-narrow": {
+    "file": "long-narrow.png",
+    "synthetic": true,
+    "corners": [
+      [
+        330,
+        25
+      ],
+      [
+        500,
+        45
+      ],
+      [
+        520,
+        665
+      ],
+      [
+        290,
+        650
+      ]
+    ],
+    "eligible": true,
+    "expected": "detection"
+  },
+  "textured": {
+    "file": "textured.png",
+    "synthetic": true,
+    "corners": [
+      [
+        220,
+        65
+      ],
+      [
+        610,
+        65
+      ],
+      [
+        610,
+        610
+      ],
+      [
+        220,
+        610
+      ]
+    ],
+    "eligible": true,
+    "expected": "detection"
+  },
+  "uneven-lighting": {
+    "file": "uneven-lighting.png",
+    "synthetic": true,
+    "corners": [
+      [
+        270,
+        60
+      ],
+      [
+        620,
+        130
+      ],
+      [
+        680,
+        610
+      ],
+      [
+        120,
+        580
+      ]
+    ],
+    "eligible": true,
+    "expected": "detection"
+  },
+  "shadow": {
+    "file": "shadow.png",
+    "synthetic": true,
+    "corners": [
+      [
+        220,
+        65
+      ],
+      [
+        610,
+        65
+      ],
+      [
+        610,
+        610
+      ],
+      [
+        220,
+        610
+      ]
+    ],
+    "eligible": true,
+    "expected": "detection"
+  },
+  "partial": {
+    "file": "partial.png",
+    "synthetic": true,
+    "corners": [
+      [
+        220,
+        -60
+      ],
+      [
+        610,
+        -60
+      ],
+      [
+        610,
+        610
+      ],
+      [
+        220,
+        610
+      ]
+    ],
+    "eligible": false,
+    "expected": "fallback"
+  },
+  "weak-contrast": {
+    "file": "weak-contrast.png",
+    "synthetic": true,
+    "corners": [
+      [
+        220,
+        65
+      ],
+      [
+        610,
+        65
+      ],
+      [
+        610,
+        610
+      ],
+      [
+        220,
+        610
+      ]
+    ],
+    "eligible": true,
+    "expected": "fallback"
+  },
+  "distractors": {
+    "file": "distractors.png",
+    "synthetic": true,
+    "corners": [
+      [
+        380,
+        60
+      ],
+      [
+        745,
+        100
+      ],
+      [
+        710,
+        630
+      ],
+      [
+        360,
+        610
+      ]
+    ],
+    "eligible": true,
+    "expected": "detection"
+  },
+  "fills-frame": {
+    "file": "fills-frame.png",
+    "synthetic": true,
+    "corners": [
+      [
+        0,
+        0
+      ],
+      [
+        849,
+        0
+      ],
+      [
+        849,
+        699
+      ],
+      [
+        0,
+        699
+      ]
+    ],
+    "eligible": false,
+    "expected": "fallback"
+  },
+  "no-receipt": {
+    "file": "no-receipt.png",
+    "synthetic": true,
+    "corners": null,
+    "eligible": false,
+    "expected": "fallback"
+  },
+  "ambiguous": {
+    "file": "ambiguous.png",
+    "synthetic": true,
+    "corners": [
+      [
+        70,
+        100
+      ],
+      [
+        350,
+        100
+      ],
+      [
+        350,
+        600
+      ],
+      [
+        70,
+        600
+      ]
+    ],
+    "eligible": false,
+    "expected": "fallback"
+  }
+}

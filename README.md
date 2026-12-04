@@ -55,7 +55,7 @@ uv run --locked pytest
 
 The defaults are a maximum file size of 15 MiB (15,728,640 bytes), at most 25,000,000 decoded pixels, and at least 100 × 100 pixels. These defaults are defined in `ImageLimits` in [receiptiq/acquisition.py](receiptiq/acquisition.py). The app uses the detected format and shows a warning if the extension differs. Grayscale and transparent PNG images are converted to RGB for processing, with transparency composited on white. The original bytes stay in session memory.
 
-Supported inputs are single still JPEG and PNG images. Animated PNG, PDF, and HEIC are outside this phase's format support. Camera capture depends on browser permission and working hardware. Phase 2 can validate that a file is a supported image. Determining whether the pixels depict a receipt, processing camera skew, recognizing text, and extracting expenses are later phases.
+Supported inputs are single still JPEG and PNG images. Animated PNG, PDF, and HEIC are outside this phase's format support. Camera capture depends on browser permission and working hardware. Phase 2 can validate that a file is a supported image. The geometric correction section handles planar boundaries and conservative skew. Recognizing receipt text and extracting expenses are later phases.
 
 ### Synthetic samples
 
@@ -83,3 +83,20 @@ To regenerate the variations, educational comparison images, and measured timing
 uv run --locked --offline python -m scripts.generate_variations
 uv run --locked --offline python -m scripts.check_preprocessing
 ```
+
+## Detect and correct receipt boundaries
+
+After acquiring a receipt, select **Detect receipt**. Use **Detection visualization** to inspect Canny edges, connected edges, contours, candidates, and selected numbered corners. The geometric score describes image geometry. Fallback keeps the original normalized image and reports unsuccessful detection.
+
+Open **Manual corner correction** to edit corners in original-image coordinates and select **Apply manual corners**. **Reset to automatic corners** restores the detected values. **Bypass boundary correction** sends the original RGB image into the existing preprocessing section. **Reset boundary correction** clears correction settings and dependent results.
+
+**Detection settings** includes the detection dimension limit, Canny thresholds, minimum coverage, edge closing, and optional conservative deskew. The default detector uses a 1,000-pixel maximum dimension and warps the original RGB image. Corrected output is limited to 4,000 pixels per side and 12 million pixels. The Phase 3 controls operate on the corrected image after a successful correction.
+
+The sample selector includes 13 labeled detection fixtures with ground-truth coordinates. Regenerate and evaluate them locally with:
+
+```powershell
+uv run --locked --offline python -m scripts.generate_detection_samples
+uv run --locked --offline python -m scripts.evaluate_detection
+```
+
+See the [boundary detection guide](docs/receipt-detection.md), [synthetic evaluation](docs/phase4-evaluation.md), and [actual stage examples](docs/examples/phase4-detection.png). Weak edges, ambiguous rectangles, partial frames, and curved documents can defeat this detector. The fallback and manual controls support these cases. The fixtures represent a small synthetic development set.

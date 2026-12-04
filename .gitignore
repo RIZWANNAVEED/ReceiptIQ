@@ -44,3 +44,19 @@ __pycache__/
 !/samples/variations/high-resolution.png
 !/docs/examples/phase3-clean.png
 !/docs/examples/phase3-variations.png
+
+# Explicit synthetic detection fixtures and generated comparison
+!/samples/detection/straight.png
+!/samples/detection/rotated.png
+!/samples/detection/perspective.png
+!/samples/detection/long-narrow.png
+!/samples/detection/textured.png
+!/samples/detection/uneven-lighting.png
+!/samples/detection/shadow.png
+!/samples/detection/partial.png
+!/samples/detection/weak-contrast.png
+!/samples/detection/distractors.png
+!/samples/detection/fills-frame.png
+!/samples/detection/no-receipt.png
+!/samples/detection/ambiguous.png
+!/docs/examples/phase4-detection.png

@@ -204,7 +204,7 @@ def _show_result(result: PreprocessingResult) -> None:
     before, after = st.columns(2, gap="large")
     before.image(
         _preview(result.stages[0].image),
-        caption="Original normalized image",
+        caption="Preprocessing input",
         width="content",
         output_format="PNG",
     )
@@ -235,7 +235,9 @@ def _show_result(result: PreprocessingResult) -> None:
             st.caption("Skipped stages · " + ", ".join(result.skipped))
 
 
-def render_preprocessing(receipt: AcquiredImage) -> None:
+def render_preprocessing(
+    receipt: AcquiredImage, image: Pixels | None = None, geometry_key: object = None
+) -> None:
     """Configure and process the current receipt without keeping stale results."""
     st.divider()
     st.subheader("Preprocessing")
@@ -258,14 +260,20 @@ def render_preprocessing(receipt: AcquiredImage) -> None:
         return
 
     metadata = receipt.metadata
-    identity = (metadata.sha256, metadata.filename, metadata.source, config)
+    identity = (
+        metadata.sha256,
+        metadata.filename,
+        metadata.source,
+        config,
+        geometry_key,
+    )
     saved = st.session_state.get(RESULT_KEY)
     if saved is not None and saved[0] != identity:
         clear_preprocessing()
         saved = None
     if st.button("Process image", type="primary"):
         try:
-            output = preprocess(receipt.rgb, config)
+            output = preprocess(receipt.rgb if image is None else image, config)
         except PreprocessingError as exc:
             clear_preprocessing()
             st.error(str(exc))
