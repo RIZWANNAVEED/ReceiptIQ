@@ -1,0 +1,153 @@
+"""Render the receipt acquisition workflow in Streamlit."""
+
+from math import ceil
+from pathlib import Path
+
+import streamlit as st
+
+from receiptiq.acquisition import (
+    DEFAULT_LIMITS,
+    AcquiredImage,
+    ImageSource,
+    ImageValidationError,
+    acquire_bytes,
+    acquire_file,
+    fit_preview,
+    rgb_to_pillow,
+)
+
+SAMPLE_DIR = Path(__file__).resolve().parents[1] / "samples" / "receipts"
+RESET_KEY = "scan_input_version"
+
+
+def _reset_input() -> None:
+    st.session_state[RESET_KEY] += 1
+
+
+def _read_input(source: str, widget_version: int) -> AcquiredImage | None:
+    if source == "Sample receipts":
+        samples = {
+            path.stem.replace("-", " ").title(): path
+            for path in sorted(SAMPLE_DIR.iterdir())
+            if path.is_file() and path.suffix in (".jpg", ".jpeg", ".png")
+        }
+        selection = st.selectbox(
+            "Sample receipt",
+            list(samples),
+            index=None,
+            placeholder="Choose a synthetic receipt",
+            key=f"sample_receipt_{widget_version}",
+        )
+        if selection is not None:
+            return acquire_file(samples[selection], source=ImageSource.SAMPLE)
+        return None
+
+    if source == "Upload":
+        # Content validation belongs to the acquisition module, including renamed files.
+        file = st.file_uploader(
+            "Receipt image",
+            max_upload_size=ceil(DEFAULT_LIMITS.max_file_bytes / (1024 * 1024)),
+            key=f"receipt_upload_{widget_version}",
+        )
+        image_source = ImageSource.UPLOAD
+    else:
+        file = st.camera_input(
+            "Capture a receipt", key=f"receipt_camera_{widget_version}"
+        )
+        image_source = ImageSource.CAMERA
+
+    if file is None:
+        return None
+    return acquire_bytes(file.getvalue(), file.name, source=image_source)
+
+
+def _show_image(result: AcquiredImage) -> None:
+    metadata = result.metadata
+    st.success("Image validated")
+    if metadata.extension_mismatch:
+        st.warning(
+            f"The filename extension differs from the detected {metadata.detected_format} format."
+        )
+
+    preview, details = st.columns([3, 2], gap="large")
+    with preview:
+        if result.original_orientation_preview is not None:
+            before, after = st.columns(2)
+            before.image(
+                result.original_orientation_preview,
+                caption="Original orientation",
+                width="stretch",
+            )
+            after.image(
+                fit_preview(rgb_to_pillow(result.rgb)),
+                caption="EXIF-corrected",
+                width="stretch",
+            )
+        else:
+            st.image(
+                fit_preview(rgb_to_pillow(result.rgb)),
+                caption="Original orientation",
+                width="stretch",
+            )
+
+    with details:
+        st.subheader("Image details")
+        height, width, channels = result.rgb.shape
+        st.table(
+            {
+                "Property": [
+                    "Filename",
+                    "Detected format",
+                    "File size",
+                    "Original dimensions",
+                    "Original mode",
+                    "Original channels",
+                    "Working dimensions",
+                    "Working channels",
+                    "Orientation",
+                    "Source",
+                ],
+                "Value": [
+                    metadata.filename,
+                    metadata.detected_format,
+                    f"{metadata.file_size:,} bytes",
+                    f"{metadata.width} × {metadata.height} px",
+                    metadata.original_mode,
+                    str(metadata.original_channels),
+                    f"{width} × {height} px",
+                    f"{channels} (RGB)",
+                    "Corrected from EXIF"
+                    if metadata.orientation_corrected
+                    else "No correction needed",
+                    metadata.source.value,
+                ],
+            }
+        )
+        st.caption("SHA-256 of original bytes")
+        st.code(metadata.sha256, language=None, wrap_lines=True)
+
+
+def render_scan_page() -> None:
+    """Present uploads, camera input, and synthetic samples with a shared preview."""
+    st.header("Scan Receipt")
+    st.write("Add a receipt image to check its format, dimensions, and orientation.")
+    st.caption(
+        "JPG, JPEG, or PNG · Up to 15 MiB and 25 megapixels · At least 100 × 100 px"
+    )
+    st.caption("Receipt OCR and expense extraction arrive in later phases.")
+
+    if RESET_KEY not in st.session_state:
+        st.session_state[RESET_KEY] = 0
+    source = st.radio(
+        "Image source", ["Upload", "Camera", "Sample receipts"], horizontal=True
+    )
+    st.button("Clear image", on_click=_reset_input)
+
+    try:
+        result = _read_input(source, st.session_state[RESET_KEY])
+    except ImageValidationError as exc:
+        st.error(str(exc))
+        return
+
+    if result is not None:
+        _show_image(result)

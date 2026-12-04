@@ -23,3 +23,13 @@ __pycache__/
 *.sqlite3-shm
 *.db-wal
 *.db-shm
+
+# Keep private receipt images out of version control
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[pP][nN][gG]
+!/samples/receipts/grocery.png
+!/samples/receipts/restaurant.jpg
+!/samples/receipts/transportation.jpeg
+!/samples/receipts/education-stationery.png
+!/samples/receipts/business-inventory.png

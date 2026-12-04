@@ -6,7 +6,7 @@ Rizwan Naveed · BCSF22M546 · Undergraduate Computer Vision project
 
 ReceiptIQ is a Windows local web application for turning receipt images into expense records. The planned workflow uses OpenCV for image processing, Tesseract for text recognition, and configurable rules for parsing and categorization. The default currency is Pakistani Rupees (PKR).
 
-Phase 1 provides the Python environment, a Streamlit landing page with an OCR setup check, and a real English OCR smoke check. The [project roadmap](PROJECT_ROADMAP.md) tracks the remaining work.
+ReceiptIQ provides image acquisition and validation, a Scan Receipt page, and an English OCR setup check. The [project roadmap](PROJECT_ROADMAP.md) tracks the remaining work.
 
 ## Windows setup
 
@@ -32,7 +32,7 @@ $env:TESSERACT_CMD = 'E:\Tools\Tesseract-OCR\tesseract.exe'
 
 ## Run and verify
 
-Run the app and select **Check OCR setup** to verify that the executable and English data are available.
+Run the app and select **Check OCR setup** on **Home** to verify that the executable and English data are available.
 
 ```powershell
 uv run --locked streamlit run app.py
@@ -46,3 +46,23 @@ uv run --locked ruff check .
 uv run --locked ruff format --check .
 uv run --locked pytest
 ```
+
+## Scan a receipt
+
+1. Start the application and choose **Scan Receipt** in the sidebar.
+2. Choose **Upload** to browse for a JPG, JPEG, or PNG, or drag the image into the uploader. Choose **Camera** to grant the browser camera permission and capture an image. Choose **Sample receipts** to open a bundled fixture.
+3. Review the validation status, preview, dimensions, image mode, orientation, and SHA-256 hash. Choose **Clear image** to reset the active input.
+
+The defaults are a maximum file size of 15 MiB (15,728,640 bytes), at most 25,000,000 decoded pixels, and at least 100 × 100 pixels. These defaults are defined in `ImageLimits` in [receiptiq/acquisition.py](receiptiq/acquisition.py). The app uses the detected format and shows a warning if the extension differs. Grayscale and transparent PNG images are converted to RGB for processing, with transparency composited on white. The original bytes stay in session memory.
+
+Supported inputs are single still JPEG and PNG images. Animated PNG, PDF, and HEIC are outside this phase's format support. Camera capture depends on browser permission and working hardware. Phase 2 can validate that a file is a supported image. Determining whether the pixels depict a receipt, processing camera skew, recognizing text, and extracting expenses are later phases.
+
+### Synthetic samples
+
+The `samples/receipts` directory contains fictional grocery, restaurant, transportation, education/stationery, and inventory receipts with PKR amounts. They are generated development fixtures. Use the Transportation sample to see a source image stored sideways and corrected using its EXIF orientation. To regenerate the fixtures with the locked environment, run:
+
+```powershell
+uv run --locked python -m scripts.generate_samples
+```
+
+See the [image acquisition guide](docs/image-acquisition.md) for how validation and image representations work. The [project status](PROJECT_STATUS.md) records the current phase.

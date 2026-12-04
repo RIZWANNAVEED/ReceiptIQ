@@ -5,7 +5,7 @@ After each phase, record the verification command or artifact, its observed resu
 | Phase | Scope | Acceptance criteria | Verification evidence |
 | --- | --- | --- | --- |
 | 1 | Environment setup, project foundation and GitHub repository | Inspect Windows and installed tools, sync the Python 3.12 lockfile, run English OCR and app checks, push the foundation to GitHub. | [Phase 1 verification](#phase-1-verification) |
-| 2 | Image acquisition and validation | Accept JPG, JPEG, and PNG uploads, reject malformed or unsupported images, and preserve the original bytes. | Pending. Valid and invalid fixture tests with before/after original hashes. |
+| 2 | Image acquisition and validation | Accept JPG, JPEG, and PNG from upload, camera, or samples. Validate content and limits, apply EXIF orientation, retain original bytes and hash, and expose image metadata. | [Phase 2 verification](#phase-2-verification) |
 | 3 | Computer Vision image preprocessing | Provide resizing, grayscale, Gaussian blur, noise reduction, contrast enhancement, Canny edges, adaptive and Otsu thresholding, morphology, and deskewing, with intermediate images. | Pending. Stage outputs and fixture tests for each transform. |
 | 4 | Receipt boundary detection and perspective correction | Use contours to detect and order receipt corners, correct perspective, and apply fallback preprocessing when a reliable boundary is unavailable. | Pending. Annotated skewed and boundary-missing fixtures with corrected outputs. |
 | 5 | OCR integration and text recognition | Run Tesseract on original and processed candidates and retain words, bounding boxes, confidence, and candidate comparison. | Pending. OCR fixture outputs, bounding box overlay, and candidate comparison. |
@@ -34,3 +34,13 @@ After each phase, record the verification command or artifact, its observed resu
 | PyTesseract recognition | `uv run --locked python -m scripts.check_ocr` recognized `TOTAL 1250 PKR` using both project-local discovery and `TESSERACT_CMD`. |
 | Application and quality checks | The Streamlit localhost health endpoint returned HTTP 200. Ruff lint and format checks passed. Pytest reported 6 passing tests. |
 | GitHub | Verify the pushed foundation in the [private ReceiptIQ repository](https://github.com/RIZWANNAVEED/ReceiptIQ) and its [CI runs](https://github.com/RIZWANNAVEED/ReceiptIQ/actions/workflows/ci.yml). |
+
+## Phase 2 verification
+
+| Check | Observed result |
+| --- | --- |
+| Stable baseline | `main` and `origin/main` matched `7048448`. The clean baseline passed all 6 Phase 1 tests, Ruff checks, and real English OCR before creating `dev`. |
+| Local validation suite | Locked dependency synchronization, Ruff lint and format checks, and all 44 tests passed. Tests include actual format recognition, malformed inputs, byte and pixel limits, Pillow decompression-bomb handling, all EXIF orientations, color conversion, original bytes, SHA-256, and deterministic samples. |
+| Application | Local Streamlit returned HTTP 200. Streamlit AppTest exercised Camera widget rendering, Transportation sample selection, metadata, and clearing the selection. Headless Chrome verified all five fixture uploads, the renamed PNG warning, invalid-image rejection, clearing, and the original and corrected Transportation previews. A local screenshot was captured using a synthetic receipt. |
+| Camera | Camera widget rendering and camera-source bytes were verified. Physical webcam capture remains unverified. |
+| GitHub | See the [dev branch](https://github.com/RIZWANNAVEED/ReceiptIQ/tree/dev) and [workflow status](https://github.com/RIZWANNAVEED/ReceiptIQ/actions/workflows/ci.yml). Hosted jobs are gated by the zero-cost policy. |
