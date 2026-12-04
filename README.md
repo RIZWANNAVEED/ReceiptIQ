@@ -6,7 +6,7 @@ Rizwan Naveed · BCSF22M546 · Undergraduate Computer Vision project
 
 ReceiptIQ is a Windows local web application for turning receipt images into expense records. The planned workflow uses OpenCV for image processing, Tesseract for text recognition, and configurable rules for parsing and categorization. The default currency is Pakistani Rupees (PKR).
 
-ReceiptIQ supports image acquisition, preprocessing, boundary correction, local Tesseract OCR, structured receipt review, and rule-based expense categorization in Scan Receipt. The [project roadmap](PROJECT_ROADMAP.md) tracks the remaining work.
+ReceiptIQ supports image acquisition, preprocessing, boundary correction, local Tesseract OCR, structured receipt review, rule-based expense categorization, and local SQLite expense history. The [project roadmap](PROJECT_ROADMAP.md) tracks the remaining work.
 
 ## Windows setup
 
@@ -129,7 +129,7 @@ After running OCR, open **Review Extracted Receipt**. Compare fields and item ro
 
 Select **Validate edits** to review arithmetic and field provenance, then **Confirm reviewed receipt** to enable the JSON download. Download includes the original OCR evidence and distinctions between extracted, inferred, missing and edited fields. **Reset extracted receipt** restores automatic values. A new receipt or OCR run clears the previous review.
 
-The review stays in session memory. To regenerate structured synthetic fixtures and evaluate clean text and real OCR locally, run:
+The review stays in session memory until you explicitly save the confirmed receipt. To regenerate structured synthetic fixtures and evaluate clean text and real OCR locally, run:
 
 ```powershell
 uv run --locked --offline python -m scripts.evaluate_extraction
@@ -144,3 +144,11 @@ Confirm the receipt review to see item categories, explanations, and known categ
 In **Settings**, add, test, edit, disable or delete literal rules. Choose a category, match type and priority, then explicitly save the rule. A correction can also suggest an exact rule. Custom rules are saved locally in the ignored `data/category-rules.json` file. **Reset rules to defaults** removes the custom rules after confirmation.
 
 Use the category samples in **Scan Receipt** to try mixed receipts. To regenerate the synthetic examples and evaluate the clean-text and OCR workflows locally, run `uv run --locked --offline python -m scripts.evaluate_categories`. [Category rules and viva guide](docs/expense-categorization.md) · [Measured results](docs/phase7-evaluation.md)
+
+## Save and manage expenses
+
+Confirm a receipt review and select **Save confirmed receipt**. If an exact image or possible transaction duplicate appears, inspect the matched receipt IDs and cancel or explicitly save another copy. **Expense History** supports merchant, receipt number and item search, category/date/amount/currency/payment/status filters, sorting, and 25 receipts per page.
+
+Open a receipt to edit fields, items, categories and notes, or confirm deletion of that one record. Previous OCR evidence stays available. Browser export offers receipt and item CSV files, a two-sheet Excel workbook, and detailed JSON for the current page.
+
+The private SQLite file defaults to `data/private/receiptiq.db`. Set `RECEIPTIQ_DB_PATH` before launching to use another location. The backup download snapshots the whole configured database. For restore, stop Streamlit before running the documented offline command. It checks compatibility and creates a safety backup before replacing records. [SQLite and restore guide](docs/sqlite-expense-management.md) · [Measured database performance](docs/phase8-performance.md)

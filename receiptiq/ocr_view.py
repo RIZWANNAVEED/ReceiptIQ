@@ -208,4 +208,4 @@ def render_ocr(
                 ],
             }
         )
-    render_review(result)
+    render_review(result, receipt.metadata.sha256)

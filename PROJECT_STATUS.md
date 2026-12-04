@@ -1,6 +1,6 @@
 # ReceiptIQ project status
 
-Stable main is at `7048448`. Phase 6 was approved at `efed6fa`. Phase 7 is implemented on dev.
+Stable main is at `7048448`. Phase 7 was approved at `74ba2b6`. Phase 8 is implemented on dev.
 
 ## Verified functionality
 
@@ -22,4 +22,7 @@ Stable main is at `7048448`. Phase 6 was approved at `efed6fa`. Phase 7 is imple
 - Confirmed receipt reviews include explainable item categories, manual overrides, Decimal summaries, and augmented JSON export. Category settings persist explicitly saved literal rules in a local ignored file.
 - [Phase 7 evaluation](docs/phase7-evaluation.md) records clean and real OCR results across all 15 categories.
 
-Phase 8 requires explicit approval.
+- Confirmed reviews can be saved to SQLite with item categories and provenance. Expense History supports search, filters, sorting, paging, editing, duplicate acknowledgement and confirmed deletion.
+- Local exports include CSV, Excel and JSON. SQLite snapshots can be downloaded and restored with the tested offline command. [Database guide](docs/sqlite-expense-management.md) · [Benchmark](docs/phase8-performance.md)
+
+Phase 9 requires explicit approval.

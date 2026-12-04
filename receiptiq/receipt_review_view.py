@@ -8,6 +8,7 @@ from receiptiq.receipt_data import FIELD_NAMES, ITEM_FIELDS
 from receiptiq.receipt_parser import parse_receipt
 from receiptiq.receipt_review import review_receipt
 from receiptiq.recognition import OCRResult
+from receiptiq.storage_view import clear_save, render_save
 
 STATE = "receipt_structured_review"
 REVISION = "receipt_review_revision"
@@ -16,13 +17,14 @@ REVISION = "receipt_review_revision"
 def clear_review():
     st.session_state.pop(STATE, None)
     clear_categories()
+    clear_save()
 
 
 def show_value(field):
     return "" if field.value is None else str(field.value)
 
 
-def render_review(result: OCRResult):
+def render_review(result: OCRResult, image_sha256: str):
     st.divider()
     st.subheader("Review Extracted Receipt")
     if STATE not in st.session_state:
@@ -140,3 +142,4 @@ def render_review(result: OCRResult):
             "application/json",
             on_click="ignore",
         )
+        render_save(active, categories, image_sha256, st.session_state[REVISION])

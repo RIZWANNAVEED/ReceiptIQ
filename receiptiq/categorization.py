@@ -249,7 +249,20 @@ def categorize_receipt(
                 match.category,
             )
         results.append(match)
+    return summarize_categories(data, tuple(results), timings=timings, started=start)
+
+
+def summarize_categories(
+    data: ReceiptData,
+    results: tuple[CategoryMatch, ...],
+    *,
+    timings: dict[str, float] | None = None,
+    started: int | None = None,
+) -> CategorizationResult:
+    """Aggregate current amounts with either fresh or previously saved assignments."""
     summary_start = perf_counter_ns()
+    timings = dict(timings or {})
+    start = summary_start if started is None else started
     grouped = {}
     conflicting_items = {
         c.name.split(":")[0] for c in data.checks if c.status == "inconsistent"
@@ -269,7 +282,7 @@ def categorize_receipt(
             current[5] += amount
     totals = tuple(
         CategoryTotal(category, *grouped[category])
-        for category in classifier.labels
+        for category in labels()
         if category in grouped
     )
     incomplete = any(
