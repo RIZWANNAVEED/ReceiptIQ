@@ -1,0 +1,36 @@
+# ReceiptIQ project roadmap
+
+After each phase, record the verification command or artifact, its observed result, and any remaining issue. Start the next phase only after explicit approval.
+
+| Phase | Scope | Acceptance criteria | Verification evidence |
+| --- | --- | --- | --- |
+| 1 | Environment setup, project foundation and GitHub repository | Inspect Windows and installed tools, sync the Python 3.12 lockfile, run English OCR and app checks, push the foundation to GitHub. | [Phase 1 verification](#phase-1-verification) |
+| 2 | Image acquisition and validation | Accept JPG, JPEG, and PNG uploads, reject malformed or unsupported images, and preserve the original bytes. | Pending. Valid and invalid fixture tests with before/after original hashes. |
+| 3 | Computer Vision image preprocessing | Provide resizing, grayscale, Gaussian blur, noise reduction, contrast enhancement, Canny edges, adaptive and Otsu thresholding, morphology, and deskewing, with intermediate images. | Pending. Stage outputs and fixture tests for each transform. |
+| 4 | Receipt boundary detection and perspective correction | Use contours to detect and order receipt corners, correct perspective, and apply fallback preprocessing when a reliable boundary is unavailable. | Pending. Annotated skewed and boundary-missing fixtures with corrected outputs. |
+| 5 | OCR integration and text recognition | Run Tesseract on original and processed candidates and retain words, bounding boxes, confidence, and candidate comparison. | Pending. OCR fixture outputs, bounding box overlay, and candidate comparison. |
+| 6 | Structured receipt information and line-item extraction | Extract merchant, receipt number, date, time, currency, line item fields, totals, taxes, discounts, and payment method where supported by evidence. Flag missing or uncertain fields. | Pending. Labeled receipt fixtures with expected fields, line items, and review flags. |
+| 7 | Automatic expense categorization | Apply configurable rules across the twelve requested categories and allow manual category correction. | Pending. Rule tests for categories, ambiguities, and manual override. |
+| 8 | SQLite database and expense management | Persist receipts and line items, support search, filters, edits, confirmed deletion, and identify duplicates. | Pending. SQLite integration tests and user-facing CRUD and duplicate demonstration. |
+| 9 | Professional frontend development | Provide the Dashboard, Scan Receipt, Review Receipt, Expense History, Analytics, Computer Vision Lab, and Settings pages with coherent navigation. | Pending. User workflow checks and application screenshots. |
+| 10 | Computer Vision Lab | Display actual intermediate images, OCR word boxes and confidence, processing timings, and beginner-friendly explanations. | Pending. Recorded comparison of a receipt through the pipeline and screenshots from the lab. |
+| 11 | Analytics and report generation | Provide category and merchant summaries, trends, date filters, and CSV and Excel exports that reconcile with source records. | Pending. Export fixtures and report-to-database totals checks. |
+| 12 | Dataset preparation | Curate documented receipt samples with usable permissions, ground truth, and reproducible evaluation splits. | Pending. Dataset manifest, consent or license notes, labels, and split validation. |
+| 13 | Automated testing, benchmarking and scientific evaluation | Measure CER, WER, merchant/date/total extraction accuracy, category accuracy, latency, and preprocessing ablations against documented ground truth. | Pending. Test and benchmark commands, raw results, configuration, and interpretation. |
+| 14 | Bonus features and quality improvements | Verify the agreed enhancements such as camera capture, plus robustness improvements on representative edge cases. | Pending. Acceptance tests and before/after evidence for the agreed scope. |
+| 15 | Technical report and documentation | Deliver the README, technical report, architecture diagrams, installation and user guides, algorithm explanations, evaluation results, actual screenshots, and demonstration guide. | Pending. Documentation review and a walkthrough against the running application. |
+| 16 | Final GitHub submission and stable release | Verify a clean Windows installation, passing CI, release notes, and a tagged GitHub submission. | Pending. Clean-install log, successful CI run, and release link. |
+| 17 | Viva preparation and project understanding | Prepare at least 50 project-specific questions and answers and rehearse the pipeline, algorithm choices, measured results, and limitations. | Pending. Reviewed viva guide and completed demonstration rehearsal. |
+
+## Phase 1 verification
+
+| Check | Observed result |
+| --- | --- |
+| Workspace and OS | `E:\ComputerVision\ReceiptIQ`; Windows 11 Home, 26H2, build 26300. The workspace was empty and had no Git repository at inspection. |
+| Free disk space at inspection | C: 25.5 GiB, D: 66.2 GiB, E: 206.4 GiB. |
+| Development tools | Existing uv-managed Python 3.12.15, uv 0.12.23, Git 2.56.0.windows.1, GitHub CLI 2.106.0, VS Code 1.148.0. GitHub CLI authentication verified as `RIZWANNAVEED`. |
+| Python environment | `uv sync --locked` passed. The local virtual environment uses Python 3.12.15 and includes SQLite 3.53.1 through the Python standard library. |
+| Native OCR | The upstream Windows Tesseract executable reported 5.5.3.20260724. The language listing contained `eng` and `osd`. |
+| PyTesseract recognition | `uv run --locked python -m scripts.check_ocr` recognized `TOTAL 1250 PKR` using both project-local discovery and `TESSERACT_CMD`. |
+| Application and quality checks | The Streamlit localhost health endpoint returned HTTP 200. Ruff lint and format checks passed. Pytest reported 6 passing tests. |
+| GitHub | Verify the pushed foundation in the [private ReceiptIQ repository](https://github.com/RIZWANNAVEED/ReceiptIQ) and its [CI runs](https://github.com/RIZWANNAVEED/ReceiptIQ/actions/workflows/ci.yml). |
