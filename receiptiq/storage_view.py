@@ -8,6 +8,7 @@ import streamlit as st
 
 from receiptiq.categorization import CategoryMatch, Classifier, summarize_categories
 from receiptiq.category_rules import labels, load_user_rules
+from receiptiq.frontend import empty, lead
 from receiptiq.receipt_data import FIELD_NAMES, ITEM_FIELDS
 from receiptiq.receipt_parser import parse_money
 from receiptiq.receipt_review import review_receipt
@@ -35,7 +36,7 @@ def _error(error):
 
 
 def render_save(data, categories, digest, revision):
-    st.subheader("Save to Expense History")
+    st.subheader("Save to Expense History", anchor="scan-save")
     state = st.session_state.get(SAVE_STATE)
     identity = (digest, revision)
     if state and state[0] == identity:
@@ -49,7 +50,10 @@ def render_save(data, categories, digest, revision):
     attempt_key = (identity, data, categories.items, notes)
     if st.button("Save confirmed receipt", type="primary"):
         try:
-            receipt_id = Repository().save(data, categories.items, digest, notes=notes)
+            with st.spinner("Saving the confirmed receipt locally…"):
+                receipt_id = Repository().save(
+                    data, categories.items, digest, notes=notes
+                )
         except DuplicateError as exc:
             st.session_state["receipt_duplicate_attempt"] = (attempt_key, exc.matches)
         except (StorageError, sqlite3.Error, OSError) as exc:
@@ -291,28 +295,65 @@ def _details(repo, record):
             st.rerun()
 
 
-def _export_controls(repo, rows):
+def backup_controls(repo):
+    if st.button("Prepare database backup"):
+        with st.spinner("Preparing a local database snapshot…"):
+            snapshot = backup_bytes(repo.path)
+        st.session_state["history_backup"] = repo.path, backup_filename(), snapshot
+    if (snapshot := st.session_state.get("history_backup")) and snapshot[
+        0
+    ] == repo.path:
+        st.download_button(
+            "Download database backup",
+            snapshot[2],
+            snapshot[1],
+            "application/octet-stream",
+            on_click="ignore",
+        )
+
+
+def _export_controls(repo, rows, filters, page, count):
     with st.expander("Export current page and database backup"):
         st.caption(
-            "Exports include the receipts on this filtered page. A database backup contains all saved receipts."
+            "Choose this page or every matching receipt. Full filtered exports allow up to 250 receipts, 5,000 items and 8 MiB of stored evidence."
         )
-        identity = tuple((row["id"], row["updated_at"]) for row in rows)
-        if st.button("Prepare page exports", disabled=not rows):
-            records = [repo.get(row["id"]) for row in rows]
-            st.session_state["history_exports"] = (
-                identity,
-                (
-                    csv_export(records),
-                    csv_export(records, kind="Items"),
-                    xlsx_export(records),
-                    json_export(records),
-                ),
-            )
+        identity = (
+            repo.path,
+            filters,
+            page,
+            count,
+            tuple((row["id"], row["updated_at"]) for row in rows),
+        )
+        left, right = st.columns(2)
+        current = left.button("Prepare page exports", disabled=not rows)
+        all_matches = right.button("Prepare all matching exports", disabled=not rows)
+        if current or all_matches:
+            st.session_state.pop("history_exports", None)
+            with st.spinner("Preparing expense downloads…"):
+                records = repo.export_records(
+                    filters,
+                    limit=PAGE_SIZE,
+                    offset=page * PAGE_SIZE,
+                    all_matches=all_matches,
+                )
+                st.session_state["history_exports"] = (
+                    identity,
+                    len(records),
+                    all_matches,
+                    (
+                        csv_export(records),
+                        csv_export(records, kind="Items"),
+                        xlsx_export(records),
+                        json_export(records),
+                    ),
+                )
         if (exports := st.session_state.get("history_exports")) and exports[
             0
         ] == identity:
+            scope = "all matching receipts" if exports[2] else "current page"
+            st.success(f"Prepared {exports[1]} receipts · {scope}")
             for data, filename, mime in zip(
-                exports[1],
+                exports[3],
                 (
                     "receipts.csv",
                     "receipt-items.csv",
@@ -330,74 +371,101 @@ def _export_controls(repo, rows):
                 st.download_button(
                     f"Download {filename}", data, filename, mime, on_click="ignore"
                 )
-        if st.button("Prepare database backup"):
-            st.session_state["history_backup"] = (
-                backup_filename(),
-                backup_bytes(repo.path),
-            )
-        if snapshot := st.session_state.get("history_backup"):
-            st.download_button(
-                "Download database backup",
-                snapshot[1],
-                snapshot[0],
-                "application/octet-stream",
-                on_click="ignore",
-            )
+        st.divider()
         st.caption(
-            "To restore a validated backup, stop ReceiptIQ and use the documented offline restore command."
+            "A database backup contains all saved receipts. Restore it offline with ReceiptIQ stopped."
         )
+        backup_controls(repo)
+
+
+def _filters():
+    names = labels()
+    control = st.session_state.get("history_controls", {})
+    version = st.session_state.get("history_filter_version", 0)
+    values = {}
+
+    def tracked(widget, name, label, **kwargs):
+        key = f"history_filter_{version}_{name}"
+        if key not in st.session_state and name in control:
+            st.session_state[key] = control[name]
+        values[name] = widget(label, key=key, **kwargs)
+        return values[name]
+
+    def reset():
+        st.session_state.pop("history_controls", None)
+        st.session_state["history_filter_version"] = version + 1
+
+    search = tracked(
+        st.text_input,
+        "search",
+        "Search receipts",
+        placeholder="Merchant, receipt number or item",
+        max_chars=250,
+    )
+    with st.expander("History filters and sorting"):
+        left, middle, right = st.columns(3)
+        category = tracked(
+            left.selectbox,
+            "category",
+            "Category filter",
+            options=[None, *names],
+            format_func=lambda key: names.get(key, "All"),
+        )
+        start = tracked(
+            left.text_input, "start", "Transaction date from", placeholder="YYYY-MM-DD"
+        )
+        low = tracked(left.text_input, "low", "Minimum amount", max_chars=32)
+        currency = (
+            tracked(middle.text_input, "currency", "Currency filter", max_chars=3)
+            .strip()
+            .upper()
+        )
+        end = tracked(
+            middle.text_input, "end", "Transaction date to", placeholder="YYYY-MM-DD"
+        )
+        high = tracked(middle.text_input, "high", "Maximum amount", max_chars=32)
+        payment = tracked(
+            right.text_input, "payment", "Payment method filter", max_chars=100
+        )
+        status = tracked(
+            right.selectbox,
+            "status",
+            "Review status filter",
+            options=["All", "Confirmed", "Unconfirmed"],
+        )
+        sort = tracked(
+            right.selectbox,
+            "sort",
+            "Sort receipts by",
+            options=["Created", "Date", "Merchant", "Amount"],
+        )
+        descending = tracked(st.checkbox, "descending", "Descending order", value=True)
+        st.button("Reset history filters", on_click=reset)
+    st.session_state["history_controls"] = values
+    return Filters(
+        search,
+        category,
+        date.fromisoformat(start) if start else None,
+        date.fromisoformat(end) if end else None,
+        parse_money(low) if low else None,
+        parse_money(high) if high else None,
+        currency or None,
+        payment,
+        None if status == "All" else status == "Confirmed",
+        sort.lower(),
+        descending,
+    )
 
 
 def render_history():
     st.header("Expense History")
+    lead("Find receipts, review saved details, and export your expense records.")
     if notice := st.session_state.pop("history_notice", None):
         st.session_state.pop("history_exports", None)
         st.success(notice)
     try:
         repo = Repository()
-        names = labels()
-        search = st.text_input(
-            "Search receipts",
-            placeholder="Merchant, receipt number or item",
-            max_chars=250,
-        )
-        with st.expander("History filters and sorting"):
-            cols = st.columns(3)
-            category = cols[0].selectbox(
-                "Category filter",
-                [None, *names],
-                format_func=lambda key: names.get(key, "All"),
-            )
-            currency = (
-                cols[1].text_input("Currency filter", max_chars=3).strip().upper()
-            )
-            payment = cols[2].text_input("Payment method filter", max_chars=100)
-            start = cols[0].text_input(
-                "Transaction date from", placeholder="YYYY-MM-DD"
-            )
-            end = cols[1].text_input("Transaction date to", placeholder="YYYY-MM-DD")
-            status = cols[2].selectbox(
-                "Review status filter", ["All", "Confirmed", "Unconfirmed"]
-            )
-            low = cols[0].text_input("Minimum amount", max_chars=32)
-            high = cols[1].text_input("Maximum amount", max_chars=32)
-            sort = cols[2].selectbox(
-                "Sort receipts by", ["Created", "Date", "Merchant", "Amount"]
-            )
-            descending = st.checkbox("Descending order", value=True)
-        filters = Filters(
-            search,
-            category,
-            date.fromisoformat(start) if start else None,
-            date.fromisoformat(end) if end else None,
-            parse_money(low) if low else None,
-            parse_money(high) if high else None,
-            currency or None,
-            payment,
-            None if status == "All" else status == "Confirmed",
-            sort.lower(),
-            descending,
-        )
+        filters = _filters()
         if st.session_state.get("history_filters") != filters:
             st.session_state["history_filters"] = filters
             st.session_state["history_page"] = 0
@@ -407,7 +475,26 @@ def render_history():
             st.session_state["history_page"] = max(0, (count - 1) // PAGE_SIZE)
             st.rerun()
         if rows:
-            st.dataframe(rows, hide_index=True)
+            names = labels()
+            st.caption(f"{count:,} matching receipts")
+            st.dataframe(
+                [
+                    {
+                        "ID": row["id"],
+                        "Merchant": row["merchant"] or "Unknown merchant",
+                        "Date": row["transaction_date"] or "—",
+                        "Total": row["grand_total"] or "—",
+                        "Currency": row["currency"] or "—",
+                        "Category": names.get(row["dominant"], "—"),
+                        "Items": row["item_count"],
+                        "Review": "Confirmed" if row["confirmed"] else "Unconfirmed",
+                        "Saved (UTC)": row["created_at"][:10],
+                    }
+                    for row in rows
+                ],
+                hide_index=True,
+                width="stretch",
+            )
             left, middle, right = st.columns(3)
             if left.button("Previous page", disabled=page == 0):
                 st.session_state["history_page"] = page - 1
@@ -429,9 +516,10 @@ def render_history():
             if selected is not None:
                 _details(repo, repo.get(selected))
         else:
-            st.info(
-                "No receipts match. Save a confirmed receipt in Scan Receipt or adjust the filters."
+            empty(
+                "No matching receipts",
+                "Adjust your filters or save a confirmed receipt in Scan Receipt.",
             )
-        _export_controls(repo, rows)
+        _export_controls(repo, rows, filters, page, count)
     except (ValueError, OSError, sqlite3.Error) as exc:
         _error(exc)

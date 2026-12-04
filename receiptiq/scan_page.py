@@ -16,8 +16,10 @@ from receiptiq.acquisition import (
     rgb_to_pillow,
 )
 from receiptiq.detection_view import clear_detection, render_detection
+from receiptiq.frontend import empty, lead
 from receiptiq.ocr_view import render_ocr
 from receiptiq.preprocessing_view import render_preprocessing
+from receiptiq.scan_progress import current_scan_states, progress_states, show_progress
 
 SAMPLE_DIR = Path(__file__).resolve().parents[1] / "samples" / "receipts"
 VARIATION_DIR = SAMPLE_DIR.parent / "variations"
@@ -118,7 +120,7 @@ def _show_image(result: AcquiredImage) -> None:
                 width="stretch",
             )
 
-    with details:
+    with details.container(border=True):
         st.subheader("Image details")
         height, width, channels = result.rgb.shape
         st.table(
@@ -158,12 +160,16 @@ def _show_image(result: AcquiredImage) -> None:
 def render_scan_page() -> None:
     """Present uploads, camera input, and synthetic samples with a shared preview."""
     st.header("Scan Receipt")
-    st.write("Add a receipt image to check its format, dimensions, and orientation.")
+    lead(
+        "Choose an image, check the extracted details, then save the reviewed receipt."
+    )
+    progress = st.empty()
+    st.subheader("Add a receipt", anchor="scan-upload")
     st.caption(
         "JPG, JPEG, or PNG · Up to 15 MiB and 25 megapixels · At least 100 × 100 px"
     )
     st.caption(
-        "Recognize text locally with Tesseract, then review the extracted receipt."
+        "Use a photo, the camera, or a labeled synthetic sample. Processing stays on this computer."
     )
 
     if RESET_KEY not in st.session_state:
@@ -177,14 +183,31 @@ def render_scan_page() -> None:
         result = _read_input(source, st.session_state[RESET_KEY])
     except ImageValidationError as exc:
         clear_detection()
+        show_progress(progress, progress_states(invalid=True))
         st.error(str(exc))
         return
 
     if result is None:
         clear_detection()
+        show_progress(progress, progress_states())
+        empty(
+            "Ready for a receipt",
+            "Choose a supported image or switch to Sample receipts to try the workflow.",
+        )
         return
 
     _show_image(result)
     corrected, geometry_key = render_detection(result)
     processed, preprocessing_key = render_preprocessing(result, corrected, geometry_key)
     render_ocr(result, corrected, geometry_key, processed, preprocessing_key)
+    show_progress(
+        progress,
+        current_scan_states(
+            corrected=corrected,
+            receipt=result,
+            geometry_key=geometry_key,
+            processed=processed,
+            preprocess_key=preprocessing_key,
+        ),
+        uploaded=True,
+    )

@@ -2,32 +2,21 @@
 
 import streamlit as st
 
-from receiptiq.category_view import render_settings
-from receiptiq.ocr import OCRSetupError, check_tesseract
+from receiptiq.frontend import navigation
 from receiptiq.scan_page import render_scan_page
 from receiptiq.storage_view import render_history
+from receiptiq.workspace_view import render_dashboard, settings_page, upcoming
 
-st.set_page_config(page_title="ReceiptIQ", layout="wide")
-st.title("ReceiptIQ")
+st.set_page_config(page_title="ReceiptIQ", layout="wide", initial_sidebar_state="auto")
 
-page = st.sidebar.radio(
-    "Navigation", ["Home", "Scan Receipt", "Expense History", "Settings"]
-)
-if page == "Scan Receipt":
+page = navigation()
+if page == "Dashboard":
+    render_dashboard()
+elif page == "Scan Receipt":
     render_scan_page()
-elif page == "Settings":
-    render_settings()
 elif page == "Expense History":
     render_history()
+elif page == "Settings":
+    settings_page()
 else:
-    st.write("Smart Receipt & Expense Categorizer")
-    st.write("Default currency · Pakistani Rupee (PKR)")
-
-    if st.button("Check OCR setup"):
-        try:
-            executable, version = check_tesseract()
-        except OCRSetupError as exc:
-            st.error(str(exc))
-        else:
-            st.success(f"Tesseract {version} is ready with English language data.")
-            st.caption(executable)
+    upcoming(page)

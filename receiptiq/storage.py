@@ -1,5 +1,7 @@
 """Transactional repository for confirmed expenses and their categorized items."""
 
+from __future__ import annotations
+
 import json
 import re
 import unicodedata
@@ -44,6 +46,9 @@ SORT = {
     "amount": "grand_total COLLATE DECIMAL_AMOUNT",
 }
 MAX_PAGE = 100
+EXPORT_RECORD_LIMIT = 250
+EXPORT_ITEM_LIMIT = 5000
+EXPORT_BYTES_LIMIT = 8 * 1024 * 1024
 
 
 @dataclass(frozen=True)
@@ -310,18 +315,22 @@ class Repository:
 
     def get(self, receipt_id: int) -> StoredReceipt:
         with connect(self.path) as connection, transaction(connection):
-            record = connection.execute(
-                "SELECT * FROM receipts WHERE id=?", (receipt_id,)
-            ).fetchone()
-            if record is None:
-                raise StorageError("This receipt is no longer available.")
-            items = [
-                json.loads(row[0])
-                for row in connection.execute(
-                    "SELECT item_json FROM receipt_items WHERE receipt_id=? ORDER BY position",
-                    (receipt_id,),
-                )
-            ]
+            return self._get(connection, receipt_id)
+
+    @staticmethod
+    def _get(connection, receipt_id: int) -> StoredReceipt:
+        record = connection.execute(
+            "SELECT * FROM receipts WHERE id=?", (receipt_id,)
+        ).fetchone()
+        if record is None:
+            raise StorageError("This receipt is no longer available.")
+        items = [
+            json.loads(row[0])
+            for row in connection.execute(
+                "SELECT item_json FROM receipt_items WHERE receipt_id=? ORDER BY position",
+                (receipt_id,),
+            )
+        ]
         return StoredReceipt(
             receipt_id,
             record["revision"],
@@ -385,6 +394,22 @@ class Repository:
     ) -> tuple[list[dict], int]:
         if not 1 <= limit <= MAX_PAGE or offset < 0 or filters.sort not in SORT:
             raise StorageError("Invalid history page or sort.")
+        base, params, sort = self._history_query(filters)
+        order = sort + " LIMIT ? OFFSET ?"
+        with connect(self.path) as connection, transaction(connection):
+            count = connection.execute("SELECT COUNT(*)" + base, params).fetchone()[0]
+            rows = connection.execute(
+                """SELECT r.id,r.merchant,r.transaction_date,r.receipt_number,r.grand_total,r.currency,
+                r.dominant,r.confirmed,r.created_at,r.updated_at,r.payment_method,
+                (SELECT COUNT(*) FROM receipt_items i WHERE i.receipt_id=r.id) AS item_count"""
+                + base
+                + order,
+                (*params, limit, offset),
+            )
+            return [dict(row) for row in rows], count
+
+    @staticmethod
+    def _history_query(filters):
         if (
             filters.date_from
             and filters.date_to
@@ -430,18 +455,58 @@ class Repository:
             params.append(filters.payment.strip())
         base = " FROM receipts r" + (" WHERE " + " AND ".join(where) if where else "")
         direction = "DESC" if filters.descending else "ASC"
-        order = f" ORDER BY {SORT[filters.sort]} {direction} NULLS LAST,r.id {direction} LIMIT ? OFFSET ?"
+        order = (
+            f" ORDER BY {SORT[filters.sort]} {direction} NULLS LAST,r.id {direction}"
+        )
+        return base, params, order
+
+    def export_records(
+        self,
+        filters: Filters,
+        *,
+        limit: int = 25,
+        offset: int = 0,
+        all_matches: bool = False,
+    ) -> list[StoredReceipt]:
+        """Read one bounded export snapshot, with an upfront serialized-size check."""
+        if filters.sort not in SORT or not 1 <= limit <= MAX_PAGE or offset < 0:
+            raise StorageError("Invalid export page or sort.")
+        base, params, order = self._history_query(filters)
         with connect(self.path) as connection, transaction(connection):
-            count = connection.execute("SELECT COUNT(*)" + base, params).fetchone()[0]
-            rows = connection.execute(
-                """SELECT r.id,r.merchant,r.transaction_date,r.receipt_number,r.grand_total,r.currency,
-                r.dominant,r.confirmed,r.created_at,r.updated_at,r.payment_method,
-                (SELECT COUNT(*) FROM receipt_items i WHERE i.receipt_id=r.id) AS item_count"""
-                + base
-                + order,
-                (*params, limit, offset),
-            )
-            return [dict(row) for row in rows], count
+            ids = [
+                row[0]
+                for row in connection.execute(
+                    "SELECT r.id" + base + order + " LIMIT ? OFFSET ?",
+                    (
+                        *params,
+                        EXPORT_RECORD_LIMIT + 1 if all_matches else limit,
+                        0 if all_matches else offset,
+                    ),
+                )
+            ]
+            if len(ids) > EXPORT_RECORD_LIMIT:
+                raise StorageError(
+                    "More than 250 receipts match. Narrow the filters or export the current page."
+                )
+            if not ids:
+                return []
+            slots = ",".join("?" for _ in ids)
+            receipts_size = connection.execute(
+                f"SELECT coalesce(sum(length(CAST(review_json AS BLOB))+length(CAST(notes AS BLOB))),0) FROM receipts WHERE id IN ({slots})",
+                ids,
+            ).fetchone()[0]
+            items_size, items_count = connection.execute(
+                f"SELECT coalesce(sum(length(CAST(item_json AS BLOB))),0),count(*) FROM receipt_items WHERE receipt_id IN ({slots})",
+                ids,
+            ).fetchone()
+            if (
+                receipts_size + items_size > EXPORT_BYTES_LIMIT
+                or items_count > EXPORT_ITEM_LIMIT
+            ):
+                raise StorageError(
+                    "This selection exceeds the export size limit. Narrow the filters or use the database backup."
+                )
+            return [self._get(connection, receipt_id) for receipt_id in ids]
 
     def integrity(self) -> bool:
         with connect(self.path) as connection:

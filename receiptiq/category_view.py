@@ -15,6 +15,7 @@ from receiptiq.category_rules import (
     save_user_rules,
     validate_rules,
 )
+from receiptiq.frontend import badge, empty, metrics
 
 STATE = "receipt_categories"
 VERSION = "receipt_category_version"
@@ -41,6 +42,11 @@ def render_settings():
     rules = _rules()
     if rules is None:
         return
+    if not rules:
+        empty(
+            "No custom category rules",
+            "Use New rule to test and save a category rule for future receipts.",
+        )
     names = labels()
     with st.expander("Default category taxonomy and rules"):
         st.table([vars(record) for record in defaults()[0]])
@@ -147,7 +153,7 @@ def item_keys(data):
 
 
 def render_categories(data):
-    st.subheader("Expense categories")
+    st.subheader("Expense categories", anchor="scan-categories")
     names = labels()
     local = _rules()
     if STATE not in st.session_state:
@@ -192,33 +198,62 @@ def render_categories(data):
     identity = (data, state["rules"], fuzzy, indexed)
     cache = state.get("cache")
     if cache is None or cache[0] != identity:
-        result = categorize_receipt(
-            data,
-            Classifier(state["rules"], mode="fuzzy" if fuzzy else "merchant"),
-            indexed,
-        )
+        with st.spinner("Classifying reviewed items…"):
+            result = categorize_receipt(
+                data,
+                Classifier(state["rules"], mode="fuzzy" if fuzzy else "merchant"),
+                indexed,
+            )
         state["cache"] = identity, result
     else:
         result = cache[1]
 
-    st.table(
+    if not result.items:
+        empty(
+            "No items to categorize",
+            "Add item rows in the receipt review if you want category totals.",
+        )
+    else:
+        assigned = [names[total.category] for total in result.totals]
+        st.html(
+            '<div class="ri-category-chips">'
+            + " ".join(map(badge, assigned))
+            + "</div>"
+        )
+    metrics(
         [
-            {
-                "Item": match.description,
-                "Category": names[match.category],
-                "Status": match.status.replace("_", " "),
-                "Explanation": match.explanation,
-                "Alternatives": ", ".join(
-                    names[c.category] for c in match.alternatives
-                ),
-            }
-            for match in result.items
+            (
+                "Dominant category",
+                names.get(result.dominant, "Undetermined"),
+                "Based on known item totals",
+            ),
+            (
+                "Mixed categories",
+                "Yes" if result.mixed else "No",
+                f"{len(result.totals)} assigned categories",
+            ),
+            (
+                "Uncategorized items",
+                str(result.uncategorized_count),
+                "Assigned to Other",
+            ),
         ]
     )
-    st.write(
-        f"Dominant category · {names.get(result.dominant, 'Undetermined')} | Mixed categories · "
-        f"{'Yes' if result.mixed else 'No'} | Uncategorized items · {result.uncategorized_count}"
-    )
+    if result.items:
+        st.table(
+            [
+                {
+                    "Item": match.description,
+                    "Category": names[match.category],
+                    "Status": match.status.replace("_", " "),
+                    "Explanation": match.explanation,
+                    "Alternatives": ", ".join(
+                        names[c.category] for c in match.alternatives
+                    ),
+                }
+                for match in result.items
+            ]
+        )
     if result.totals:
         st.table(
             [

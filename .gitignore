@@ -69,3 +69,13 @@ __pycache__/
 !/samples/categories/grocer.png
 !/samples/categories/cafe.png
 !/samples/categories/outlet.png
+
+# Documented Phase 9 captures using only synthetic receipts
+!/docs/examples/phase9-dashboard.png
+!/docs/examples/phase9-scan.png
+!/docs/examples/phase9-ocr.png
+!/docs/examples/phase9-review.png
+!/docs/examples/phase9-history.png
+!/docs/examples/phase9-settings.png
+!/docs/examples/phase9-dashboard-390.png
+!/docs/examples/phase9-mobile-review.png

@@ -12,7 +12,7 @@ After each phase, record the verification command or artifact, its observed resu
 | 6 | Structured receipt information and line-item extraction | Extract merchant, receipt number, date, time, currency, line item fields, totals, taxes, discounts, and payment method where supported by evidence. Flag missing or uncertain fields. | [Phase 6 verification](#phase-6-verification) |
 | 7 | Automatic expense categorization | Apply configurable rules across the original twelve categories plus Household, Personal Care and Travel. Support overrides and category totals. | [Phase 7 verification](#phase-7-verification) |
 | 8 | SQLite database and expense management | Persist receipts and line items, support search, filters, edits, confirmed deletion, and identify duplicates. | [Phase 8 verification](#phase-8-verification) |
-| 9 | Professional frontend development | Provide the Dashboard, Scan Receipt, Review Receipt, Expense History, Analytics, Computer Vision Lab, and Settings pages with coherent navigation. | Pending. User workflow checks and application screenshots. |
+| 9 | Professional frontend development | Provide a working dashboard, guided scan and review, expense history and settings, with navigation for planned Analytics and Computer Vision Lab. | [Phase 9 verification](#phase-9-verification) |
 | 10 | Computer Vision Lab | Display actual intermediate images, OCR word boxes and confidence, processing timings, and beginner-friendly explanations. | Pending. Recorded comparison of a receipt through the pipeline and screenshots from the lab. |
 | 11 | Analytics and report generation | Provide category and merchant summaries, trends, date filters, and CSV and Excel exports that reconcile with source records. | Pending. Export fixtures and report-to-database totals checks. |
 | 12 | Dataset preparation | Curate documented receipt samples with usable permissions, ground truth, and reproducible evaluation splits. | Pending. Dataset manifest, consent or license notes, labels, and split validation. |
@@ -106,3 +106,12 @@ After each phase, record the verification command or artifact, its observed resu
 | Local checks | 389 tests passed, including all 371 approved tests. Ruff lint and format, locked offline sync, Tesseract smoke and Streamlit HTTP 200 passed. The offline restore command restored two synthetic records and preserved a safety snapshot. |
 | Evaluation | [Measured timings](docs/phase8-performance.md) for 100, 1,000 and 5,000 synthetic receipts. |
 | Privacy and cost | Files and backups stay local. No image bytes are persisted in the database. The existing zero-cost gate and locked dependencies remain in place. |
+
+## Phase 9 verification
+
+| Check | Evidence |
+| --- | --- |
+| Baseline | Clean synchronized dev at `cdae129`. All 389 Phase 8 tests, Ruff, genuine OCR, SQLite connectivity, and HTTP 200 passed. |
+| Design | [Frontend guide](docs/frontend-design.md) documents shared styling, live currency-aware metrics, guided workflow, accessibility, and state. |
+| Verification | 394 tests, Ruff and genuine OCR passed. Local Chrome verified end-to-end receipt saving, 30-record filtered export, keyboard navigation and four viewport widths. [Measurements and screenshots](docs/phase9-ui-verification.md). |
+| Cost | Existing locked dependencies and local browser/CPU execution. Hosted CI remains gated. |

@@ -34,7 +34,10 @@ def _preview(pixels):
 def render_detection(receipt: AcquiredImage):
     """Return the selected RGB image and a revision token for dependent preprocessing."""
     st.divider()
-    st.subheader("Receipt boundary correction")
+    st.subheader("Receipt boundary correction", anchor="scan-correct")
+    st.caption(
+        "Use this optional step to straighten receipts photographed at an angle."
+    )
     version = st.session_state.get(VERSION, 0)
     with st.expander("Detection settings"):
         left, right = st.columns(2)
@@ -105,7 +108,8 @@ def render_detection(receipt: AcquiredImage):
     second.button("Reset boundary correction", on_click=_reset_detection)
     if detect:
         clear_preprocessing()
-        result = detect_receipt(receipt.rgb, config)
+        with st.spinner("Detecting and correcting the receipt boundary…"):
+            result = detect_receipt(receipt.rgb, config)
         revision = st.session_state.get("geometry_revision", 0) + 1
         st.session_state["geometry_revision"] = revision
         saved = {

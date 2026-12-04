@@ -23,6 +23,7 @@ STATE = "receipt_ocr_result"
 
 def clear_ocr() -> None:
     st.session_state.pop(STATE, None)
+    st.session_state.pop("scan_ocr_failed", None)
     clear_review()
 
 
@@ -35,7 +36,7 @@ def render_ocr(
 ) -> None:
     """Display exact submitted pixels and genuine output without semantic extraction."""
     st.divider()
-    st.subheader("Text recognition")
+    st.subheader("Text recognition", anchor="scan-ocr")
     st.caption(
         "Local Tesseract OCR · Review the recognized text and extracted receipt."
     )
@@ -43,10 +44,12 @@ def render_ocr(
         languages = installed_languages()
     except OCRSetupError as exc:
         clear_ocr()
+        st.session_state["scan_ocr_failed"] = True
         st.error(str(exc))
         return
     if not languages:
         clear_ocr()
+        st.session_state["scan_ocr_failed"] = True
         st.error(
             "No text-recognition language is installed. Install English data locally."
         )
@@ -116,14 +119,20 @@ def render_ocr(
                 selected=processed_input,
                 names=names,
             )
-            with st.spinner("Recognizing receipt text locally…"):
+            with st.spinner(
+                "Comparing OCR candidates locally…"
+                if compare
+                else "Recognizing receipt text locally…"
+            ):
                 comparison = compare_candidates(candidates, config)
             saved = (identity, comparison)
             st.session_state[STATE] = saved
         except (OCRError, PreprocessingError) as exc:
+            st.session_state["scan_ocr_failed"] = True
             st.error(str(exc))
             return
     if saved is None:
+        st.caption("Run OCR to see the recognized text and word locations.")
         return
     comparison = saved[1]
     for warning in comparison.warnings:
@@ -180,21 +189,28 @@ def render_ocr(
     st.caption(
         "Confidence is an engine score, not a probability or measured accuracy. Unknown confidence is excluded from statistics."
     )
-    st.code(result.text, language=None, wrap_lines=True)
-    st.download_button(
-        "Download recognized text",
-        result.text.encode("utf-8"),
-        file_name="receiptiq-ocr.txt",
-        mime="text/plain; charset=utf-8",
-        on_click="ignore",
-    )
-    labels = st.checkbox("Show word confidence labels")
-    overlay = Image.fromarray(draw_word_boxes(candidate.image, result, labels=labels))
-    overlay.thumbnail((1100, 900))
-    st.image(
-        overlay,
-        caption=f"Word bounding boxes — {candidate.name} (green: higher confidence; red: low or unavailable)",
-    )
+    recognized, boxes = st.columns([6, 5], gap="large")
+    with recognized.container(border=True):
+        st.markdown("**Recognized text**")
+        st.code(result.text, language=None, wrap_lines=True)
+        st.download_button(
+            "Download recognized text",
+            result.text.encode("utf-8"),
+            file_name="receiptiq-ocr.txt",
+            mime="text/plain; charset=utf-8",
+            on_click="ignore",
+        )
+    with boxes.container(border=True):
+        st.markdown("**Word locations**")
+        labels = st.checkbox("Show word confidence labels")
+        overlay = Image.fromarray(
+            draw_word_boxes(candidate.image, result, labels=labels)
+        )
+        overlay.thumbnail((1100, 900))
+        st.image(
+            overlay,
+            caption=f"Word bounding boxes — {candidate.name} (green: higher confidence; red: low or unavailable)",
+        )
     with st.expander("Structured words, lines and OCR timings"):
         st.dataframe([asdict(word) for word in result.words], hide_index=True)
         st.json(

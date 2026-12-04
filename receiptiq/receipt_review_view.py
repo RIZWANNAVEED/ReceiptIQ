@@ -4,7 +4,7 @@ import streamlit as st
 
 from receiptiq.categorization import categorized_json
 from receiptiq.category_view import clear_categories, render_categories
-from receiptiq.receipt_data import FIELD_NAMES, ITEM_FIELDS
+from receiptiq.receipt_data import ITEM_FIELDS
 from receiptiq.receipt_parser import parse_receipt
 from receiptiq.receipt_review import review_receipt
 from receiptiq.recognition import OCRResult
@@ -26,9 +26,10 @@ def show_value(field):
 
 def render_review(result: OCRResult, image_sha256: str):
     st.divider()
-    st.subheader("Review Extracted Receipt")
+    st.subheader("Review Extracted Receipt", anchor="scan-review")
     if STATE not in st.session_state:
-        st.session_state[STATE] = (parse_receipt(result), None)
+        with st.spinner("Extracting receipt fields and line items…"):
+            st.session_state[STATE] = (parse_receipt(result), None)
         st.session_state[REVISION] = st.session_state.get(REVISION, 0) + 1
     if st.button("Reset extracted receipt"):
         clear_review()
@@ -36,25 +37,44 @@ def render_review(result: OCRResult, image_sha256: str):
     automatic, saved = st.session_state[STATE]
     key = f"receipt_review_{st.session_state[REVISION]}"
     editor, evidence = st.columns([3, 2])
-    with evidence:
+    with evidence.container(border=True):
         st.markdown("**Original OCR text**")
         st.code(automatic.raw_ocr_text, language=None, wrap_lines=True)
     with editor:
         with st.form(f"{key}_form"):
             values = {}
-            columns = st.columns(2)
-            for i, name in enumerate(FIELD_NAMES):
-                field = automatic.fields[name]
-                values[name] = columns[i % 2].text_input(
-                    name.replace("_", " ").capitalize(),
-                    show_value(field),
-                    placeholder="Missing",
-                    key=f"{key}_{name}",
-                    help=" · ".join((field.status, *field.warnings)),
-                )
+            for heading, pairs in (
+                (
+                    "Receipt details",
+                    (
+                        ("merchant", "receipt_number"),
+                        ("transaction_date", "transaction_time"),
+                        ("currency", "payment_method"),
+                    ),
+                ),
+                (
+                    "Amounts",
+                    (
+                        ("subtotal", "tax"),
+                        ("discount", "service_charge"),
+                        ("grand_total",),
+                    ),
+                ),
+            ):
+                st.markdown(f"**{heading}**")
+                for pair in pairs:
+                    for column, name in zip(st.columns(2), pair):
+                        field = automatic.fields[name]
+                        values[name] = column.text_input(
+                            name.replace("_", " ").capitalize(),
+                            show_value(field),
+                            placeholder="Missing",
+                            key=f"{key}_{name}",
+                            help=" · ".join((field.status, *field.warnings)),
+                        )
             st.markdown("**Itemized purchases**")
             st.caption(
-                "Add rows with the table controls. Check Remove to omit a row. Dates use YYYY-MM-DD."
+                "Add rows with the table controls. Check Remove to omit a row. On small screens, scroll inside the table for prices and totals."
             )
             rows = [
                 {
@@ -105,7 +125,10 @@ def render_review(result: OCRResult, image_sha256: str):
         )
     elif saved:
         st.info("Edits validated. Confirm reviewed receipt to enable JSON download.")
-    with st.expander("Field provenance and arithmetic validation", expanded=True):
+    for check in active.checks:
+        if check.status == "inconsistent":
+            st.warning(f"{check.name} · inconsistent. {check.detail}")
+    with st.expander("Field provenance and arithmetic validation"):
         st.table(
             [
                 {
@@ -129,7 +152,8 @@ def render_review(result: OCRResult, image_sha256: str):
                     )
         for check in active.checks:
             message = f"{check.name} · {check.status.replace('_', ' ')}. {check.detail}"
-            (st.warning if check.status == "inconsistent" else st.caption)(message)
+            if check.status != "inconsistent":
+                st.caption(message)
         if active.unrecognized_lines:
             st.text("Unrecognized lines")
             st.code("\n".join(active.unrecognized_lines), language=None)

@@ -3,3 +3,25 @@ address = "127.0.0.1"
 
 [browser]
 gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"
+
+[theme]
+base = "light"
+primaryColor = "#2448c5"
+backgroundColor = "#f4f6fb"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#182842"
+linkColor = "#2448c5"
+borderColor = "#dce4f0"
+baseRadius = "medium"
+buttonRadius = "medium"
+showWidgetBorder = true
+font = "sans-serif"
+
+[theme.sidebar]
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#edf2ff"
+textColor = "#182842"

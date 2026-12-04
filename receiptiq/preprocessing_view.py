@@ -242,7 +242,8 @@ def render_preprocessing(
 ) -> tuple[PreprocessingResult | None, object]:
     """Configure and process the current receipt without keeping stale results."""
     st.divider()
-    st.subheader("Preprocessing")
+    st.subheader("Preprocessing", anchor="scan-enhance")
+    st.caption("Try a preset to improve contrast or remove noise before OCR.")
     preset_column, reset_column = st.columns([3, 2], vertical_alignment="bottom")
     with preset_column:
         preset = st.selectbox(
@@ -275,7 +276,8 @@ def render_preprocessing(
         saved = None
     if st.button("Process image", type="primary"):
         try:
-            output = preprocess(receipt.rgb if image is None else image, config)
+            with st.spinner("Enhancing the receipt image…"):
+                output = preprocess(receipt.rgb if image is None else image, config)
         except PreprocessingError as exc:
             clear_preprocessing()
             st.error(str(exc))

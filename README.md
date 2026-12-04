@@ -6,7 +6,7 @@ Rizwan Naveed · BCSF22M546 · Undergraduate Computer Vision project
 
 ReceiptIQ is a Windows local web application for turning receipt images into expense records. The planned workflow uses OpenCV for image processing, Tesseract for text recognition, and configurable rules for parsing and categorization. The default currency is Pakistani Rupees (PKR).
 
-ReceiptIQ supports image acquisition, preprocessing, boundary correction, local Tesseract OCR, structured receipt review, rule-based expense categorization, and local SQLite expense history. The [project roadmap](PROJECT_ROADMAP.md) tracks the remaining work.
+ReceiptIQ opens to a currency-aware dashboard. It supports guided image acquisition, preprocessing, boundary correction, local Tesseract OCR, structured review, categorization, and SQLite expense history. The [project roadmap](PROJECT_ROADMAP.md) tracks the remaining work.
 
 ## Windows setup
 
@@ -149,6 +149,8 @@ Use the category samples in **Scan Receipt** to try mixed receipts. To regenerat
 
 Confirm a receipt review and select **Save confirmed receipt**. If an exact image or possible transaction duplicate appears, inspect the matched receipt IDs and cancel or explicitly save another copy. **Expense History** supports merchant, receipt number and item search, category/date/amount/currency/payment/status filters, sorting, and 25 receipts per page.
 
-Open a receipt to edit fields, items, categories and notes, or confirm deletion of that one record. Previous OCR evidence stays available. Browser export offers receipt and item CSV files, a two-sheet Excel workbook, and detailed JSON for the current page.
+Open a receipt to edit fields, items, categories and notes, or confirm deletion of that one record. Previous OCR evidence stays available. Browser export offers receipt and item CSV files, a two-sheet Excel workbook, and detailed JSON for the current page or all matching records within 250 receipts, 5,000 items and 8 MiB of stored evidence.
 
 The private SQLite file defaults to `data/private/receiptiq.db`. Set `RECEIPTIQ_DB_PATH` before launching to use another location. The backup download snapshots the whole configured database. For restore, stop Streamlit before running the documented offline command. It checks compatibility and creates a safety backup before replacing records. [SQLite and restore guide](docs/sqlite-expense-management.md) · [Measured database performance](docs/phase8-performance.md)
+
+The Dashboard reports saved spending per selected currency, lists recent receipts, and highlights receipts that need review. Scan Receipt displays optional correction and enhancement steps alongside review and save progress. Settings provides OCR diagnostics, category rules and backup access. [Frontend design and usage](docs/frontend-design.md)
