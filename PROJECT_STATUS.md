@@ -1,6 +1,6 @@
 # ReceiptIQ project status
 
-Stable main is at `7048448`. Phase 8 was approved at `cdae129`. Phase 9 is implemented on dev.
+Stable main is at `7048448`. Phase 9 was approved at `d234db7`. Phase 10 is implemented on dev.
 
 ## Verified functionality
 
@@ -27,4 +27,7 @@ Stable main is at `7048448`. Phase 8 was approved at `cdae129`. Phase 9 is imple
 
 - The dashboard uses saved SQLite data and separates currencies. The guided scan, history and Settings pages share a responsive light theme. Filtered export supports a bounded all-matching option.
 
-Phase 10 requires explicit approval.
+- The interactive Computer Vision Lab reuses the production algorithms for pixel and histogram inspection, preprocessing, geometry, OCR and pipeline visualization. It adds guided viva demonstrations, stage timings and evidence exports. Lab sessions are independent of Scan Receipt and do not write database records.
+- [Phase 10 lab guide](docs/computer-vision-lab.md) · [Viva walkthrough](docs/computer-vision-viva.md) · [Measured experiments](docs/phase10-experiments.md)
+
+Phase 11 requires explicit approval.

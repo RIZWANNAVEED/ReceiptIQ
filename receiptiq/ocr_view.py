@@ -61,20 +61,42 @@ def render_ocr(
     )
     # Default to the active corrected image, or the original when geometry is bypassed.
     default = CORRECTED if corrected_input is not None else ORIGINAL
-    source = st.selectbox("OCR source", options, index=options.index(default))
+    source = st.selectbox(
+        "OCR source",
+        options,
+        index=options.index(default),
+        key=f"scan_setting_ocr_source_{corrected_input is not None}_{processed_input is not None}",
+    )
     first, second = st.columns(2)
-    psm = first.selectbox("OCR page segmentation", [3, 4, 6, 11], index=1)
+    psm = first.selectbox(
+        "OCR page segmentation", [3, 4, 6, 11], index=1, key="scan_setting_psm"
+    )
     language = second.selectbox(
         "OCR language",
         languages,
         index=languages.index("eng") if "eng" in languages else 0,
+        key="scan_setting_ocr_language",
     )
-    compare = st.checkbox("Compare OCR candidates", value=False)
+    compare = st.checkbox(
+        "Compare OCR candidates", value=False, key="scan_setting_ocr_compare"
+    )
     with st.expander("OCR settings"):
-        low = st.slider("Low-confidence threshold", 0, 100, 60)
-        timeout = st.number_input("OCR timeout per candidate (seconds)", 1, 60, 15)
-        count = st.number_input("Maximum OCR candidates", 1, 6, 4)
-        overall = st.number_input("OCR comparison budget (seconds)", 1, 120, 45)
+        low = st.slider(
+            "Low-confidence threshold", 0, 100, 60, key="scan_setting_ocr_low"
+        )
+        timeout = st.number_input(
+            "OCR timeout per candidate (seconds)",
+            1,
+            60,
+            15,
+            key="scan_setting_ocr_timeout",
+        )
+        count = st.number_input(
+            "Maximum OCR candidates", 1, 6, 4, key="scan_setting_ocr_count"
+        )
+        overall = st.number_input(
+            "OCR comparison budget (seconds)", 1, 120, 45, key="scan_setting_ocr_budget"
+        )
         st.caption(
             "PSM 3: automatic · 4: column · 6: block · 11: sparse text. Engine: LSTM (OEM 1)."
         )

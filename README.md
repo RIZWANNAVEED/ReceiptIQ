@@ -154,3 +154,9 @@ Open a receipt to edit fields, items, categories and notes, or confirm deletion 
 The private SQLite file defaults to `data/private/receiptiq.db`. Set `RECEIPTIQ_DB_PATH` before launching to use another location. The backup download snapshots the whole configured database. For restore, stop Streamlit before running the documented offline command. It checks compatibility and creates a safety backup before replacing records. [SQLite and restore guide](docs/sqlite-expense-management.md) · [Measured database performance](docs/phase8-performance.md)
 
 The Dashboard reports saved spending per selected currency, lists recent receipts, and highlights receipts that need review. Scan Receipt displays optional correction and enhancement steps alongside review and save progress. Settings provides OCR diagnostics, category rules and backup access. [Frontend design and usage](docs/frontend-design.md)
+
+## Explore the Computer Vision Lab
+
+Open **Computer Vision Lab** in the sidebar. Choose a synthetic sample, upload a local JPEG or PNG, or explicitly offer your current image from **Scan Receipt**. Inspect pixels and histograms, change preprocessing and geometric parameters, compare actual results, and run local Tesseract on up to two profiles. **Complete Pipeline** shows the actual stages, failures and fallbacks. It offers optional OCR, extraction and category previews without saving records.
+
+Use **Guided viva demonstrations** for suggested samples and settings. The lab can export processed and comparison PNGs, histogram and timing CSVs, evidence JSON and recognized text. CER and WER require independently verified reference text. Lab state stays separate from Scan Receipt and the database. [Lab user guide and screenshots](docs/computer-vision-lab.md) · [Viva guide](docs/computer-vision-viva.md) · [Measured examples](docs/phase10-experiments.md)

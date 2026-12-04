@@ -20,6 +20,14 @@ from receiptiq.frontend import empty, lead
 from receiptiq.ocr_view import render_ocr
 from receiptiq.preprocessing_view import render_preprocessing
 from receiptiq.scan_progress import current_scan_states, progress_states, show_progress
+from receiptiq.scan_session import (
+    ACTIVE,
+    HANDOFF,
+    RESUME,
+    SOURCE,
+    clear_active_image,
+    offer_to_lab,
+)
 
 SAMPLE_DIR = Path(__file__).resolve().parents[1] / "samples" / "receipts"
 VARIATION_DIR = SAMPLE_DIR.parent / "variations"
@@ -28,6 +36,7 @@ RESET_KEY = "scan_input_version"
 
 def _reset_input() -> None:
     st.session_state[RESET_KEY] += 1
+    clear_active_image()
     clear_detection()
 
 
@@ -78,11 +87,14 @@ def _read_input(source: str, widget_version: int) -> AcquiredImage | None:
             "Receipt image",
             max_upload_size=ceil(DEFAULT_LIMITS.max_file_bytes / (1024 * 1024)),
             key=f"receipt_upload_{widget_version}",
+            on_change=clear_active_image,
         )
         image_source = ImageSource.UPLOAD
     else:
         file = st.camera_input(
-            "Capture a receipt", key=f"receipt_camera_{widget_version}"
+            "Capture a receipt",
+            key=f"receipt_camera_{widget_version}",
+            on_change=clear_active_image,
         )
         image_source = ImageSource.CAMERA
 
@@ -175,19 +187,29 @@ def render_scan_page() -> None:
     if RESET_KEY not in st.session_state:
         st.session_state[RESET_KEY] = 0
     source = st.radio(
-        "Image source", ["Upload", "Camera", "Sample receipts"], horizontal=True
+        "Image source",
+        ["Upload", "Camera", "Sample receipts"],
+        horizontal=True,
+        key=SOURCE,
+        on_change=clear_active_image,
     )
     st.button("Clear image", on_click=_reset_input)
 
     try:
         result = _read_input(source, st.session_state[RESET_KEY])
     except ImageValidationError as exc:
+        clear_active_image()
         clear_detection()
         show_progress(progress, progress_states(invalid=True))
         st.error(str(exc))
         return
 
+    if result is None and source != "Sample receipts" and st.session_state.get(RESUME):
+        result = st.session_state.get(ACTIVE)
+        if result is not None:
+            st.caption("The previous scan image is still available in this session.")
     if result is None:
+        clear_active_image()
         clear_detection()
         show_progress(progress, progress_states())
         empty(
@@ -196,7 +218,12 @@ def render_scan_page() -> None:
         )
         return
 
+    st.session_state[ACTIVE] = result
     _show_image(result)
+    st.button("Make image available in Computer Vision Lab", on_click=offer_to_lab)
+    handoff = st.session_state.get(HANDOFF)
+    if handoff and handoff.metadata.sha256 == result.metadata.sha256:
+        st.caption("Image ready in the lab under Scan Receipt handoff.")
     corrected, geometry_key = render_detection(result)
     processed, preprocessing_key = render_preprocessing(result, corrected, geometry_key)
     render_ocr(result, corrected, geometry_key, processed, preprocessing_key)

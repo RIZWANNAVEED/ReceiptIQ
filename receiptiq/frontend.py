@@ -5,6 +5,8 @@ from pathlib import Path
 
 import streamlit as st
 
+from receiptiq.scan_session import restore_scan_controls
+
 PAGES = (
     "Dashboard",
     "Scan Receipt",
@@ -29,13 +31,19 @@ def navigation() -> str:
         st.html(
             f'<div class="ri-brand">{MARK}<div><strong>ReceiptIQ</strong><small>Expense workspace</small></div></div>'
         )
-        page = st.radio("Navigation", PAGES, key=NAV_KEY)
+        page = st.radio("Navigation", PAGES, key=NAV_KEY, on_change=_restore_scan)
         st.html('<div class="ri-sidebar-note">Local workspace</div>')
     return page
 
 
 def navigate(page: str) -> None:
     st.session_state[NAV_KEY] = page
+    _restore_scan()
+
+
+def _restore_scan() -> None:
+    if st.session_state[NAV_KEY] == "Scan Receipt":
+        restore_scan_controls()
 
 
 def lead(message: str) -> None:

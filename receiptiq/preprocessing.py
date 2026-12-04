@@ -257,7 +257,17 @@ def resize_image(image: Pixels, max_dimension: int) -> Pixels:
         return image
     scale = max_dimension / max(height, width)
     size = (max(1, round(width * scale)), max(1, round(height * scale)))
-    return cv2.resize(image, size, interpolation=cv2.INTER_AREA)
+    return resize_pixels(image, size)
+
+
+def resize_pixels(
+    image: Pixels, size: tuple[int, int], interpolation: int = cv2.INTER_AREA
+) -> Pixels:
+    """Resize to explicit (width, height); production downscaling defaults to area."""
+    _validate_image(image)
+    if any(type(n) is not int or not 1 <= n <= 10_000 for n in size):
+        raise PreprocessingError("Invalid target image dimensions.")
+    return cv2.resize(image, size, interpolation=interpolation)
 
 
 def to_grayscale(image: Pixels) -> Pixels:
@@ -332,13 +342,7 @@ def apply_morphology(binary: Pixels, config: PreprocessingConfig) -> Pixels:
         Morphology.OPEN: cv2.MORPH_OPEN,
         Morphology.CLOSE: cv2.MORPH_CLOSE,
     }[config.morphology]
-    shape = {
-        KernelShape.RECTANGLE: cv2.MORPH_RECT,
-        KernelShape.CROSS: cv2.MORPH_CROSS,
-        KernelShape.ELLIPSE: cv2.MORPH_ELLIPSE,
-    }[config.morphology_shape]
-    size = config.morphology_kernel
-    kernel = cv2.getStructuringElement(shape, (size, size))
+    kernel = morphology_kernel(config)
     dark_text = config.polarity is Polarity.DARK_TEXT
     foreground = cv2.bitwise_not(binary) if dark_text else binary
     result = cv2.morphologyEx(
@@ -348,6 +352,17 @@ def apply_morphology(binary: Pixels, config: PreprocessingConfig) -> Pixels:
     if dark_text:
         cv2.bitwise_not(result, dst=result)
     return result
+
+
+def morphology_kernel(config: PreprocessingConfig) -> Pixels:
+    """Return the actual structuring element used by production morphology."""
+    shape = {
+        KernelShape.RECTANGLE: cv2.MORPH_RECT,
+        KernelShape.CROSS: cv2.MORPH_CROSS,
+        KernelShape.ELLIPSE: cv2.MORPH_ELLIPSE,
+    }[config.morphology_shape]
+    size = config.morphology_kernel
+    return cv2.getStructuringElement(shape, (size, size))
 
 
 def canny_edges(gray: Pixels, config: PreprocessingConfig) -> Pixels:

@@ -13,7 +13,7 @@ After each phase, record the verification command or artifact, its observed resu
 | 7 | Automatic expense categorization | Apply configurable rules across the original twelve categories plus Household, Personal Care and Travel. Support overrides and category totals. | [Phase 7 verification](#phase-7-verification) |
 | 8 | SQLite database and expense management | Persist receipts and line items, support search, filters, edits, confirmed deletion, and identify duplicates. | [Phase 8 verification](#phase-8-verification) |
 | 9 | Professional frontend development | Provide a working dashboard, guided scan and review, expense history and settings, with navigation for planned Analytics and Computer Vision Lab. | [Phase 9 verification](#phase-9-verification) |
-| 10 | Computer Vision Lab | Display actual intermediate images, OCR word boxes and confidence, processing timings, and beginner-friendly explanations. | Pending. Recorded comparison of a receipt through the pipeline and screenshots from the lab. |
+| 10 | Computer Vision Lab | Display actual intermediate images, OCR word boxes and confidence, processing timings, and beginner-friendly explanations. | [Phase 10 verification](#phase-10-verification) |
 | 11 | Analytics and report generation | Provide category and merchant summaries, trends, date filters, and CSV and Excel exports that reconcile with source records. | Pending. Export fixtures and report-to-database totals checks. |
 | 12 | Dataset preparation | Curate documented receipt samples with usable permissions, ground truth, and reproducible evaluation splits. | Pending. Dataset manifest, consent or license notes, labels, and split validation. |
 | 13 | Automated testing, benchmarking and scientific evaluation | Measure CER, WER, merchant/date/total extraction accuracy, category accuracy, latency, and preprocessing ablations against documented ground truth. | Pending. Test and benchmark commands, raw results, configuration, and interpretation. |
@@ -115,3 +115,14 @@ After each phase, record the verification command or artifact, its observed resu
 | Design | [Frontend guide](docs/frontend-design.md) documents shared styling, live currency-aware metrics, guided workflow, accessibility, and state. |
 | Verification | 394 tests, Ruff and genuine OCR passed. Local Chrome verified end-to-end receipt saving, 30-record filtered export, keyboard navigation and four viewport widths. [Measurements and screenshots](docs/phase9-ui-verification.md). |
 | Cost | Existing locked dependencies and local browser/CPU execution. Hosted CI remains gated. |
+
+## Phase 10 verification
+
+| Check | Evidence |
+| --- | --- |
+| Baseline | Clean synchronized dev at `d234db7`. The 394 approved tests, Ruff, real English Tesseract, SQLite integrity and Streamlit health passed. |
+| Lab | Actual pixels, preprocessing and geometry stages, local OCR comparison, read-only pipeline preview, guided viva exercises and evidence exports. [Lab guide](docs/computer-vision-lab.md) |
+| Verification | 417 tests passed, including all 394 approved tests. Locked offline sync, Ruff lint and formatting, Tesseract smoke and HTTP 200 passed. |
+| Browser | Local Chrome verified lab acquisition, image controls, histograms, geometry and deskew, OCR, the pipeline, evidence downloads, guided demonstrations, reset and production handoff. The production workflow continued through OCR, review, categorization, an isolated SQLite save and Expense History. Checked at 1440, 1024, 768 and 390 px. |
+| Evaluation | [Ten measured synthetic comparisons](docs/phase10-experiments.md) include worse OCR results, rejected geometry and measured Hough deskew. They support development and viva demonstrations. |
+| Cost | The existing locked dependencies, local CPU and local browser were used. Hosted CI remains gated. |

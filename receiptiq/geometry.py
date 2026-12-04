@@ -161,6 +161,8 @@ class DeskewResult:
     applied: bool
     reason: str
     matrix: NDArray[np.float64] | None = None
+    evidence: tuple[tuple[int, int, int, int], ...] = ()
+    evidence_count: int = 0
 
 
 def deskew_receipt(
@@ -169,6 +171,7 @@ def deskew_receipt(
     *,
     max_dimension: int = 4000,
     max_pixels: int = 12_000_000,
+    trace: bool = False,
 ) -> DeskewResult:
     """Use agreement among interior near-horizontal Hough lines to estimate small skew."""
     if not 0 < max_angle <= 15:
@@ -187,29 +190,36 @@ def deskew_receipt(
         maxLineGap=10,
     )
     samples = []
+    evidence = []
     if lines is not None:
         for x1, y1, x2, y2 in lines.reshape(-1, 4):
             angle = (np.degrees(np.arctan2(y2 - y1, x2 - x1)) + 90) % 180 - 90
             mid_y = (y1 + y2) / 2
             if abs(angle) <= 20 and height * 0.08 < mid_y < height * 0.92:
                 samples.append((angle, mid_y))
+                if trace and len(evidence) < 300:
+                    evidence.append(tuple(map(int, (x1, y1, x2, y2))))
+
+    def report(image, angle, applied, reason, matrix=None):
+        return DeskewResult(
+            image, angle, applied, reason, matrix, tuple(evidence), len(samples)
+        )
+
     if len(samples) < 5:
-        return DeskewResult(rgb, 0, False, "Insufficient interior line evidence.")
+        return report(rgb, 0, False, "Insufficient interior line evidence.")
     angles, rows = np.array(samples).T
     angle = float(np.median(angles))
     spread = float(np.median(np.abs(angles - angle)))
     if spread > 1.5 or np.ptp(rows) < height * 0.2:
-        return DeskewResult(
+        return report(
             rgb, angle, False, "Line directions or locations are inconsistent."
         )
     if abs(angle) > max_angle:
-        return DeskewResult(
+        return report(
             rgb, angle, False, "Estimated angle exceeds the configured limit."
         )
     if abs(angle) < 0.4:
-        return DeskewResult(
-            rgb, angle, False, "The estimated rotation is already small."
-        )
+        return report(rgb, angle, False, "The estimated rotation is already small.")
     matrix = cv2.getRotationMatrix2D(((width - 1) / 2, (height - 1) / 2), angle, 1)
     cosine, sine = abs(matrix[0, 0]), abs(matrix[0, 1])
     out_width, out_height = (
@@ -220,9 +230,7 @@ def deskew_receipt(
         out_width, out_height, max_dimension, max_pixels
     )
     if scale < 1:
-        return DeskewResult(
-            rgb, angle, False, "Expanded deskew image exceeds output limits."
-        )
+        return report(rgb, angle, False, "Expanded deskew image exceeds output limits.")
     matrix[:, 2] += [(bounded_w - width) / 2, (bounded_h - height) / 2]
     image = cv2.warpAffine(
         rgb,
@@ -232,6 +240,4 @@ def deskew_receipt(
         borderMode=cv2.BORDER_CONSTANT,
         borderValue=(255, 255, 255),
     )
-    return DeskewResult(
-        image, angle, True, "Consistent interior line directions.", matrix
-    )
+    return report(image, angle, True, "Consistent interior line directions.", matrix)

@@ -117,13 +117,17 @@ class DetectionResult:
     visualizations: dict[str, Pixels] = field(default_factory=dict)
     warp: WarpResult | None = None
     deskew: DeskewResult | None = None
+    contour_count: int = 0
+    eligible_contour_count: int = 0
 
     @property
     def corrected_size(self) -> tuple[int, int]:
         return self.corrected.shape[1], self.corrected.shape[0]
 
 
-def prepare_detection(rgb: Pixels, config: DetectionConfig) -> tuple[Pixels, Pixels]:
+def prepare_detection(
+    rgb: Pixels, config: DetectionConfig, *, trace: dict[str, Pixels] | None = None
+) -> tuple[Pixels, Pixels]:
     """Reuse the Phase 3 pipeline to produce a resized RGB image and denoised Canny."""
     if (
         not isinstance(rgb, np.ndarray)
@@ -148,6 +152,14 @@ def prepare_detection(rgb: Pixels, config: DetectionConfig) -> tuple[Pixels, Pix
         (stage.image for stage in result.stages if stage.name == "Resized"), rgb
     )
     assert result.edges is not None
+    if trace is not None:
+        trace.update(
+            {
+                "Detection " + stage.name.value.lower(): stage.image
+                for stage in result.stages[1:]
+                if stage.name != "Canny edges"
+            }
+        )
     return resized, result.edges.image
 
 
@@ -284,11 +296,12 @@ def corner_overlay(rgb: Pixels, corners: Points) -> Pixels:
 
 
 def detect_receipt(
-    rgb: Pixels, config: DetectionConfig = DetectionConfig()
+    rgb: Pixels, config: DetectionConfig = DetectionConfig(), *, trace: bool = False
 ) -> DetectionResult:
     """Detect a boundary, warp full-resolution pixels, or explicitly return the input."""
     start = perf_counter_ns()
-    resized, edges = prepare_detection(rgb, config)
+    preparation = {} if trace else None
+    resized, edges = prepare_detection(rgb, config, trace=preparation)
     timings = {"preparation": (perf_counter_ns() - start) / 1e6}
     result = DetectionResult(
         False,
@@ -301,6 +314,7 @@ def detect_receipt(
     began = perf_counter_ns()
     contours, connected = extract_contours(edges, config.close_kernel)
     eligible = filter_contours(contours, config)
+    result.contour_count, result.eligible_contour_count = len(contours), len(eligible)
     timings["contours"] = (perf_counter_ns() - began) / 1e6
     began = perf_counter_ns()
     for index, contour in enumerate(eligible):
@@ -328,6 +342,7 @@ def detect_receipt(
             1,
         )
     result.visualizations = {
+        **(preparation or {}),
         "Canny edges": edges,
         "Connected edges": connected,
         "Contours": contour_image,

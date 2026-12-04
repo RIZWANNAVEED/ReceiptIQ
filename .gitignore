@@ -79,3 +79,12 @@ __pycache__/
 !/docs/examples/phase9-settings.png
 !/docs/examples/phase9-dashboard-390.png
 !/docs/examples/phase9-mobile-review.png
+
+# Phase 10 evidence captured with bundled synthetic receipts only
+!/docs/examples/phase10-comparisons.png
+!/docs/examples/phase10-threshold.png
+!/docs/examples/phase10-perspective.png
+!/docs/examples/phase10-ocr.png
+!/docs/examples/phase10-lab-1024.png
+!/docs/examples/phase10-lab-768.png
+!/docs/examples/phase10-lab-390.png
