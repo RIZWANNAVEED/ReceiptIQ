@@ -51,6 +51,14 @@ def _read_input(source: str, widget_version: int) -> AcquiredImage | None:
                     for path in sorted(detection_dir.glob("*.png"))
                 }
             )
+        category_dir = SAMPLE_DIR.parent / "categories"
+        if category_dir.is_dir():
+            samples.update(
+                {
+                    f"{path.stem.title()} (category sample)": path
+                    for path in sorted(category_dir.glob("*.png"))
+                }
+            )
         selection = st.selectbox(
             "Sample receipt",
             list(samples),

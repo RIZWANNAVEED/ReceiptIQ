@@ -1,6 +1,6 @@
 # ReceiptIQ project status
 
-Stable main is at `7048448`. Phase 5 was approved at `c46526a`. Phase 6 is implemented on dev.
+Stable main is at `7048448`. Phase 6 was approved at `efed6fa`. Phase 7 is implemented on dev.
 
 ## Verified functionality
 
@@ -19,4 +19,7 @@ Stable main is at `7048448`. Phase 5 was approved at `c46526a`. Phase 6 is imple
 - Structured extraction uses OCR geometry, regular expressions, source evidence and Decimal reconciliation. Receipt review supports editable fields and items, reset, confirmation and JSON export.
 - Clean and OCR-input measurements are recorded separately in the [Phase 6 evaluation](docs/phase6-evaluation.md).
 
-Phase 7 requires explicit approval.
+- Confirmed receipt reviews include explainable item categories, manual overrides, Decimal summaries, and augmented JSON export. Category settings persist explicitly saved literal rules in a local ignored file.
+- [Phase 7 evaluation](docs/phase7-evaluation.md) records clean and real OCR results across all 15 categories.
+
+Phase 8 requires explicit approval.

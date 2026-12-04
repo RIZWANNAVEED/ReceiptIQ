@@ -2,6 +2,8 @@
 
 import streamlit as st
 
+from receiptiq.categorization import categorized_json
+from receiptiq.category_view import clear_categories, render_categories
 from receiptiq.receipt_data import FIELD_NAMES, ITEM_FIELDS
 from receiptiq.receipt_parser import parse_receipt
 from receiptiq.receipt_review import review_receipt
@@ -13,6 +15,7 @@ REVISION = "receipt_review_revision"
 
 def clear_review():
     st.session_state.pop(STATE, None)
+    clear_categories()
 
 
 def show_value(field):
@@ -129,9 +132,10 @@ def render_review(result: OCRResult):
             st.text("Unrecognized lines")
             st.code("\n".join(active.unrecognized_lines), language=None)
     if active.confirmed:
+        categories = render_categories(active)
         st.download_button(
             "Download reviewed receipt JSON",
-            active.to_json(),
+            categorized_json(active, categories),
             "receiptiq-review.json",
             "application/json",
             on_click="ignore",

@@ -1,0 +1,156 @@
+{
+  "grocer.png": {
+    "merchant": "Meadow Supermarket",
+    "text": "Meadow Supermarket\nSYNTHETIC RECEIPT\nDate: 2026-11-22\nITEM PKR\nYogurt tub  100.00\nNOTE BOOK pack  110.00\nPrinter-Paper ream  120.00\nCleaning spray  130.00\nShampoo bottle  140.00\nSneakers  150.00\nSneakers for resale  160.00\nAtlas X9  170.00\nCinema ticket  180.00\nElectricity bill  190.00\nGrand Total 1450.00",
+    "items": [
+      {
+        "description": "Yogurt tub",
+        "category": "groceries"
+      },
+      {
+        "description": "NOTE BOOK pack",
+        "category": "education"
+      },
+      {
+        "description": "Printer-Paper ream",
+        "category": "office_supplies"
+      },
+      {
+        "description": "Cleaning spray",
+        "category": "household"
+      },
+      {
+        "description": "Shampoo bottle",
+        "category": "personal_care"
+      },
+      {
+        "description": "Sneakers",
+        "category": "clothing_footwear"
+      },
+      {
+        "description": "Sneakers for resale",
+        "category": "inventory"
+      },
+      {
+        "description": "Atlas X9",
+        "category": "other"
+      },
+      {
+        "description": "Cinema ticket",
+        "category": "entertainment"
+      },
+      {
+        "description": "Electricity bill",
+        "category": "utilities"
+      }
+    ]
+  },
+  "cafe.png": {
+    "merchant": "Juniper Cafe",
+    "text": "Juniper Cafe\nSYNTHETIC RECEIPT\nDate: 2026-11-22\nITEM PKR\nChef special  100.00\nPizza slice  110.00\nBandage roll  120.00\nHotel stay  130.00\nSoftware license  140.00\nTaxi fare  150.00\nCarpet runner  160.00\nTextbook  170.00\nPetrol  180.00\nMogul X2  190.00\nGrand Total 1450.00",
+    "items": [
+      {
+        "description": "Chef special",
+        "category": "food_dining"
+      },
+      {
+        "description": "Pizza slice",
+        "category": "food_dining"
+      },
+      {
+        "description": "Bandage roll",
+        "category": "healthcare"
+      },
+      {
+        "description": "Hotel stay",
+        "category": "travel"
+      },
+      {
+        "description": "Software license",
+        "category": "software_subscriptions"
+      },
+      {
+        "description": "Taxi fare",
+        "category": "transportation"
+      },
+      {
+        "description": "Carpet runner",
+        "category": "household"
+      },
+      {
+        "description": "Textbook",
+        "category": "education"
+      },
+      {
+        "description": "Petrol",
+        "category": "transportation"
+      },
+      {
+        "description": "Mogul X2",
+        "category": "food_dining"
+      }
+    ]
+  },
+  "outlet.png": {
+    "merchant": "North Window Outlet",
+    "text": "North Window Outlet\nSYNTHETIC RECEIPT\nDate: 2026-11-22\nITEM PKR\nBasmatirice bag  100.00\nDetergemt refill  110.00\nAirfare voucher  120.00\nMovie ticket  130.00\nWholesale stock labels  140.00\nInk cartridge  150.00\nCloud storage  160.00\nInternet bill  170.00\nToothpaste  180.00\nMedicine pack  190.00\nT shirt  200.00\nMilk and bread  210.00\nBurger and notebook  220.00\nBlue carton Q7  230.00\nGrand Total 2310.00",
+    "items": [
+      {
+        "description": "Basmatirice bag",
+        "category": "groceries"
+      },
+      {
+        "description": "Detergemt refill",
+        "category": "household"
+      },
+      {
+        "description": "Airfare voucher",
+        "category": "travel"
+      },
+      {
+        "description": "Movie ticket",
+        "category": "entertainment"
+      },
+      {
+        "description": "Wholesale stock labels",
+        "category": "inventory"
+      },
+      {
+        "description": "Ink cartridge",
+        "category": "office_supplies"
+      },
+      {
+        "description": "Cloud storage",
+        "category": "software_subscriptions"
+      },
+      {
+        "description": "Internet bill",
+        "category": "utilities"
+      },
+      {
+        "description": "Toothpaste",
+        "category": "personal_care"
+      },
+      {
+        "description": "Medicine pack",
+        "category": "healthcare"
+      },
+      {
+        "description": "T shirt",
+        "category": "clothing_footwear"
+      },
+      {
+        "description": "Milk and bread",
+        "category": "groceries"
+      },
+      {
+        "description": "Burger and notebook",
+        "category": "other"
+      },
+      {
+        "description": "Blue carton Q7",
+        "category": "other"
+      }
+    ]
+  }
+}

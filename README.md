@@ -6,7 +6,7 @@ Rizwan Naveed · BCSF22M546 · Undergraduate Computer Vision project
 
 ReceiptIQ is a Windows local web application for turning receipt images into expense records. The planned workflow uses OpenCV for image processing, Tesseract for text recognition, and configurable rules for parsing and categorization. The default currency is Pakistani Rupees (PKR).
 
-ReceiptIQ supports image acquisition, preprocessing, boundary correction, local Tesseract OCR, and structured receipt review in Scan Receipt. The [project roadmap](PROJECT_ROADMAP.md) tracks the remaining work.
+ReceiptIQ supports image acquisition, preprocessing, boundary correction, local Tesseract OCR, structured receipt review, and rule-based expense categorization in Scan Receipt. The [project roadmap](PROJECT_ROADMAP.md) tracks the remaining work.
 
 ## Windows setup
 
@@ -136,3 +136,11 @@ uv run --locked --offline python -m scripts.evaluate_extraction
 ```
 
 See the [extraction and viva guide](docs/receipt-information-extraction.md), [measured field results](docs/phase6-evaluation.md), and [actual extracted JSON](docs/phase6-example.json).
+
+## Categorize items and manage rules
+
+Confirm the receipt review to see item categories, explanations, and known category totals. Use an item's selector to override its category or return it to **Automatic**. **Reapply category rules** loads the latest local rules. **Reset manual category overrides** restores all automatic assignments for that receipt. The reviewed JSON download includes categories and the unallocated difference from the grand total.
+
+In **Settings**, add, test, edit, disable or delete literal rules. Choose a category, match type and priority, then explicitly save the rule. A correction can also suggest an exact rule. Custom rules are saved locally in the ignored `data/category-rules.json` file. **Reset rules to defaults** removes the custom rules after confirmation.
+
+Use the category samples in **Scan Receipt** to try mixed receipts. To regenerate the synthetic examples and evaluate the clean-text and OCR workflows locally, run `uv run --locked --offline python -m scripts.evaluate_categories`. [Category rules and viva guide](docs/expense-categorization.md) · [Measured results](docs/phase7-evaluation.md)

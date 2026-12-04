@@ -10,7 +10,7 @@ After each phase, record the verification command or artifact, its observed resu
 | 4 | Receipt boundary detection and perspective correction | Use contours to detect and order receipt corners, correct perspective, and apply fallback preprocessing when a reliable boundary is unavailable. | [Phase 4 verification](#phase-4-verification) |
 | 5 | OCR integration and text recognition | Run Tesseract on original and processed candidates and retain words, bounding boxes, confidence, and candidate comparison. | [Phase 5 verification](#phase-5-verification) |
 | 6 | Structured receipt information and line-item extraction | Extract merchant, receipt number, date, time, currency, line item fields, totals, taxes, discounts, and payment method where supported by evidence. Flag missing or uncertain fields. | [Phase 6 verification](#phase-6-verification) |
-| 7 | Automatic expense categorization | Apply configurable rules across the twelve requested categories and allow manual category correction. | Pending. Rule tests for categories, ambiguities, and manual override. |
+| 7 | Automatic expense categorization | Apply configurable rules across the original twelve categories plus Household, Personal Care and Travel. Support overrides and category totals. | [Phase 7 verification](#phase-7-verification) |
 | 8 | SQLite database and expense management | Persist receipts and line items, support search, filters, edits, confirmed deletion, and identify duplicates. | Pending. SQLite integration tests and user-facing CRUD and duplicate demonstration. |
 | 9 | Professional frontend development | Provide the Dashboard, Scan Receipt, Review Receipt, Expense History, Analytics, Computer Vision Lab, and Settings pages with coherent navigation. | Pending. User workflow checks and application screenshots. |
 | 10 | Computer Vision Lab | Display actual intermediate images, OCR word boxes and confidence, processing timings, and beginner-friendly explanations. | Pending. Recorded comparison of a receipt through the pipeline and screenshots from the lab. |
@@ -85,3 +85,13 @@ After each phase, record the verification command or artifact, its observed resu
 | Review | Local Chrome checked upload, real OCR, merchant/date, item prices, adding/removing items, summary edits, warnings, confirmation, JSON contents and provenance, reset, replacement and clearing. |
 | Local checks | 334 tests passed, including all 289 approved tests. Locked offline sync, Ruff lint and format, Tesseract smoke, and Streamlit HTTP 200 passed. |
 | Policy | Existing locked dependencies and local CPU. Hosted jobs remain gated. Only synthetic fixtures and measured synthetic evidence were added. |
+
+## Phase 7 verification
+
+| Check | Observed result |
+| --- | --- |
+| Approved baseline | Clean synchronized dev at `efed6fa`. All 334 existing tests passed, with Ruff and genuine Tesseract smoke. |
+| Category evaluation | [Measured results](docs/phase7-evaluation.md) include 34 synthetic item labels across 15 categories and four policies in both clean-text and local OCR arms. |
+| Application | Local Chrome verified real OCR, item edits, automatic and manual categories, reclassification, reset, stale-state clearing, JSON export and isolated local rule management. |
+| Local checks | 371 tests passed, including all 334 approved tests. Locked offline sync, Ruff lint and format, real Tesseract smoke, and Streamlit HTTP 200 passed. |
+| Cost | Locked dependencies and CPU execution. Hosted jobs remain gated under the permanent zero-cost policy. |

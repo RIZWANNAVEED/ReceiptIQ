@@ -1,0 +1,866 @@
+{
+  "categories": [
+    {
+      "id": "groceries",
+      "label": "Groceries",
+      "description": "Ingredients and food staples",
+      "examples": "milk, basmati rice, bread"
+    },
+    {
+      "id": "food_dining",
+      "label": "Food & Dining",
+      "description": "Prepared meals and beverages",
+      "examples": "burger, karak chai"
+    },
+    {
+      "id": "transportation",
+      "label": "Transportation",
+      "description": "Local transport and vehicle fuel",
+      "examples": "petrol, city express fare"
+    },
+    {
+      "id": "education",
+      "label": "Education",
+      "description": "Learning materials and tuition",
+      "examples": "notebook, tuition fee"
+    },
+    {
+      "id": "inventory",
+      "label": "Inventory",
+      "description": "Goods or supplies explicitly bought as business stock",
+      "examples": "for resale, wholesale stock"
+    },
+    {
+      "id": "utilities",
+      "label": "Utilities",
+      "description": "Recurring household or business utility charges",
+      "examples": "electricity bill, internet bill"
+    },
+    {
+      "id": "healthcare",
+      "label": "Healthcare",
+      "description": "Medical services and supplies",
+      "examples": "consultation fee, medicine"
+    },
+    {
+      "id": "office_supplies",
+      "label": "Office Supplies",
+      "description": "Workplace and printing supplies",
+      "examples": "printer paper, toner"
+    },
+    {
+      "id": "software_subscriptions",
+      "label": "Software & Subscriptions",
+      "description": "Digital software and recurring services",
+      "examples": "software license, cloud storage"
+    },
+    {
+      "id": "clothing_footwear",
+      "label": "Clothing & Footwear",
+      "description": "Personal clothes and shoes",
+      "examples": "sneakers, shirt"
+    },
+    {
+      "id": "household",
+      "label": "Household",
+      "description": "Home maintenance and cleaning products",
+      "examples": "cleaning spray, dish soap"
+    },
+    {
+      "id": "entertainment",
+      "label": "Entertainment",
+      "description": "Recreation and tickets",
+      "examples": "cinema ticket, concert ticket"
+    },
+    {
+      "id": "personal_care",
+      "label": "Personal Care",
+      "description": "Grooming and hygiene goods",
+      "examples": "shampoo, toothpaste"
+    },
+    {
+      "id": "travel",
+      "label": "Travel",
+      "description": "Trips, accommodation and long-distance travel",
+      "examples": "hotel stay, airfare"
+    },
+    {
+      "id": "other",
+      "label": "Other",
+      "description": "Items without a reliable category",
+      "examples": "unknown product"
+    }
+  ],
+  "rules": [
+    {
+      "id": "groceries.item.1",
+      "category": "groceries",
+      "pattern": "milk",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "groceries.item.2",
+      "category": "groceries",
+      "pattern": "bread",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "groceries.item.3",
+      "category": "groceries",
+      "pattern": "basmati rice",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "groceries.item.4",
+      "category": "groceries",
+      "pattern": "apple",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "groceries.item.5",
+      "category": "groceries",
+      "pattern": "rice",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "groceries.item.6",
+      "category": "groceries",
+      "pattern": "flour",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "groceries.item.7",
+      "category": "groceries",
+      "pattern": "eggs",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "groceries.item.8",
+      "category": "groceries",
+      "pattern": "yogurt",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "groceries.item.9",
+      "category": "groceries",
+      "pattern": "lentils",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "groceries.item.10",
+      "category": "groceries",
+      "pattern": "fresh fruit",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "groceries.item.11",
+      "category": "groceries",
+      "pattern": "cheese",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "groceries.merchant.1",
+      "category": "groceries",
+      "pattern": "grocers",
+      "match": "merchant",
+      "priority": 10
+    },
+    {
+      "id": "groceries.merchant.2",
+      "category": "groceries",
+      "pattern": "supermarket",
+      "match": "merchant",
+      "priority": 10
+    },
+    {
+      "id": "food_dining.item.1",
+      "category": "food_dining",
+      "pattern": "burger",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "food_dining.item.2",
+      "category": "food_dining",
+      "pattern": "chicken handi",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "food_dining.item.3",
+      "category": "food_dining",
+      "pattern": "naan",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "food_dining.item.4",
+      "category": "food_dining",
+      "pattern": "karak chai",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "food_dining.item.5",
+      "category": "food_dining",
+      "pattern": "restaurant meal",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "food_dining.item.6",
+      "category": "food_dining",
+      "pattern": "pizza",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "food_dining.item.7",
+      "category": "food_dining",
+      "pattern": "sandwich",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "food_dining.item.8",
+      "category": "food_dining",
+      "pattern": "coffee",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "food_dining.item.9",
+      "category": "food_dining",
+      "pattern": "biryani",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "food_dining.merchant.1",
+      "category": "food_dining",
+      "pattern": "restaurant",
+      "match": "merchant",
+      "priority": 10
+    },
+    {
+      "id": "food_dining.merchant.2",
+      "category": "food_dining",
+      "pattern": "courtyard",
+      "match": "merchant",
+      "priority": 10
+    },
+    {
+      "id": "food_dining.merchant.3",
+      "category": "food_dining",
+      "pattern": "cafe",
+      "match": "merchant",
+      "priority": 10
+    },
+    {
+      "id": "transportation.item.1",
+      "category": "transportation",
+      "pattern": "petrol",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "transportation.item.2",
+      "category": "transportation",
+      "pattern": "diesel",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "transportation.item.3",
+      "category": "transportation",
+      "pattern": "city express fare",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "transportation.item.4",
+      "category": "transportation",
+      "pattern": "bus fare",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "transportation.item.5",
+      "category": "transportation",
+      "pattern": "taxi fare",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "transportation.item.6",
+      "category": "transportation",
+      "pattern": "luggage fee",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "transportation.item.7",
+      "category": "transportation",
+      "pattern": "car",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "transportation.item.8",
+      "category": "transportation",
+      "pattern": "parking fee",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "transportation.merchant.1",
+      "category": "transportation",
+      "pattern": "fuel station",
+      "match": "merchant",
+      "priority": 10
+    },
+    {
+      "id": "transportation.merchant.2",
+      "category": "transportation",
+      "pattern": "transit",
+      "match": "merchant",
+      "priority": 10
+    },
+    {
+      "id": "education.item.1",
+      "category": "education",
+      "pattern": "notebook",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "education.item.2",
+      "category": "education",
+      "pattern": "tuition fee",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "education.item.3",
+      "category": "education",
+      "pattern": "textbook",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "education.item.4",
+      "category": "education",
+      "pattern": "graph paper",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "education.item.5",
+      "category": "education",
+      "pattern": "school supplies",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "education.item.6",
+      "category": "education",
+      "pattern": "course fee",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "education.merchant.1",
+      "category": "education",
+      "pattern": "bookshop",
+      "match": "merchant",
+      "priority": 10
+    },
+    {
+      "id": "inventory.item.1",
+      "category": "inventory",
+      "pattern": "for resale",
+      "match": "phrase",
+      "priority": 90
+    },
+    {
+      "id": "inventory.item.2",
+      "category": "inventory",
+      "pattern": "resale stock",
+      "match": "phrase",
+      "priority": 90
+    },
+    {
+      "id": "inventory.item.3",
+      "category": "inventory",
+      "pattern": "wholesale stock",
+      "match": "phrase",
+      "priority": 90
+    },
+    {
+      "id": "inventory.item.4",
+      "category": "inventory",
+      "pattern": "packaging stock",
+      "match": "phrase",
+      "priority": 90
+    },
+    {
+      "id": "inventory.item.5",
+      "category": "inventory",
+      "pattern": "business inventory",
+      "match": "phrase",
+      "priority": 90
+    },
+    {
+      "id": "inventory.item.6",
+      "category": "inventory",
+      "pattern": "stock replenishment",
+      "match": "phrase",
+      "priority": 90
+    },
+    {
+      "id": "utilities.item.1",
+      "category": "utilities",
+      "pattern": "electricity bill",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "utilities.item.2",
+      "category": "utilities",
+      "pattern": "internet bill",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "utilities.item.3",
+      "category": "utilities",
+      "pattern": "water bill",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "utilities.item.4",
+      "category": "utilities",
+      "pattern": "gas bill",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "utilities.item.5",
+      "category": "utilities",
+      "pattern": "electricity charge",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "healthcare.item.1",
+      "category": "healthcare",
+      "pattern": "consultation fee",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "healthcare.item.2",
+      "category": "healthcare",
+      "pattern": "medicine",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "healthcare.item.3",
+      "category": "healthcare",
+      "pattern": "paracetamol",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "healthcare.item.4",
+      "category": "healthcare",
+      "pattern": "bandage",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "healthcare.item.5",
+      "category": "healthcare",
+      "pattern": "prescription",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "healthcare.item.6",
+      "category": "healthcare",
+      "pattern": "blood test",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "healthcare.merchant.1",
+      "category": "healthcare",
+      "pattern": "clinic",
+      "match": "merchant",
+      "priority": 10
+    },
+    {
+      "id": "healthcare.merchant.2",
+      "category": "healthcare",
+      "pattern": "pharmacy",
+      "match": "merchant",
+      "priority": 10
+    },
+    {
+      "id": "office_supplies.item.1",
+      "category": "office_supplies",
+      "pattern": "printer paper",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "office_supplies.item.2",
+      "category": "office_supplies",
+      "pattern": "printer toner",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "office_supplies.item.3",
+      "category": "office_supplies",
+      "pattern": "toner",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "office_supplies.item.4",
+      "category": "office_supplies",
+      "pattern": "clear folder",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "office_supplies.item.5",
+      "category": "office_supplies",
+      "pattern": "copy paper",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "office_supplies.item.6",
+      "category": "office_supplies",
+      "pattern": "blue pen",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "office_supplies.item.7",
+      "category": "office_supplies",
+      "pattern": "stapler",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "office_supplies.item.8",
+      "category": "office_supplies",
+      "pattern": "ink cartridge",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "office_supplies.merchant.1",
+      "category": "office_supplies",
+      "pattern": "office supplies",
+      "match": "merchant",
+      "priority": 10
+    },
+    {
+      "id": "software_subscriptions.item.1",
+      "category": "software_subscriptions",
+      "pattern": "software license",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "software_subscriptions.item.2",
+      "category": "software_subscriptions",
+      "pattern": "cloud storage",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "software_subscriptions.item.3",
+      "category": "software_subscriptions",
+      "pattern": "software subscription",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "software_subscriptions.item.4",
+      "category": "software_subscriptions",
+      "pattern": "antivirus",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "software_subscriptions.item.5",
+      "category": "software_subscriptions",
+      "pattern": "domain renewal",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "software_subscriptions.item.6",
+      "category": "software_subscriptions",
+      "pattern": "pro license",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "clothing_footwear.item.1",
+      "category": "clothing_footwear",
+      "pattern": "sneaker",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "clothing_footwear.item.2",
+      "category": "clothing_footwear",
+      "pattern": "shirt",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "clothing_footwear.item.3",
+      "category": "clothing_footwear",
+      "pattern": "shoe",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "clothing_footwear.item.4",
+      "category": "clothing_footwear",
+      "pattern": "jeans",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "clothing_footwear.item.5",
+      "category": "clothing_footwear",
+      "pattern": "sandals",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "clothing_footwear.item.6",
+      "category": "clothing_footwear",
+      "pattern": "t shirt",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "household.item.1",
+      "category": "household",
+      "pattern": "cleaning spray",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "household.item.2",
+      "category": "household",
+      "pattern": "dish soap",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "household.item.3",
+      "category": "household",
+      "pattern": "laundry detergent",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "household.item.4",
+      "category": "household",
+      "pattern": "detergent",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "household.item.5",
+      "category": "household",
+      "pattern": "carpet",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "household.item.6",
+      "category": "household",
+      "pattern": "broom",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "household.item.7",
+      "category": "household",
+      "pattern": "toilet cleaner",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "entertainment.item.1",
+      "category": "entertainment",
+      "pattern": "cinema ticket",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "entertainment.item.2",
+      "category": "entertainment",
+      "pattern": "concert ticket",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "entertainment.item.3",
+      "category": "entertainment",
+      "pattern": "movie ticket",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "entertainment.item.4",
+      "category": "entertainment",
+      "pattern": "board game",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "entertainment.item.5",
+      "category": "entertainment",
+      "pattern": "amusement park",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "entertainment.merchant.1",
+      "category": "entertainment",
+      "pattern": "cinema",
+      "match": "merchant",
+      "priority": 10
+    },
+    {
+      "id": "personal_care.item.1",
+      "category": "personal_care",
+      "pattern": "shampoo",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "personal_care.item.2",
+      "category": "personal_care",
+      "pattern": "toothpaste",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "personal_care.item.3",
+      "category": "personal_care",
+      "pattern": "conditioner",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "personal_care.item.4",
+      "category": "personal_care",
+      "pattern": "deodorant",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "personal_care.item.5",
+      "category": "personal_care",
+      "pattern": "face wash",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "personal_care.item.6",
+      "category": "personal_care",
+      "pattern": "haircut",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "personal_care.merchant.1",
+      "category": "personal_care",
+      "pattern": "salon",
+      "match": "merchant",
+      "priority": 10
+    },
+    {
+      "id": "travel.item.1",
+      "category": "travel",
+      "pattern": "hotel stay",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "travel.item.2",
+      "category": "travel",
+      "pattern": "airfare",
+      "match": "keyword",
+      "priority": 20
+    },
+    {
+      "id": "travel.item.3",
+      "category": "travel",
+      "pattern": "flight ticket",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "travel.item.4",
+      "category": "travel",
+      "pattern": "hotel room",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "travel.item.5",
+      "category": "travel",
+      "pattern": "travel insurance",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "travel.item.6",
+      "category": "travel",
+      "pattern": "boarding pass",
+      "match": "phrase",
+      "priority": 50
+    },
+    {
+      "id": "travel.merchant.1",
+      "category": "travel",
+      "pattern": "travel agency",
+      "match": "merchant",
+      "priority": 10
+    },
+    {
+      "id": "travel.merchant.2",
+      "category": "travel",
+      "pattern": "hotel",
+      "match": "merchant",
+      "priority": 10
+    }
+  ]
+}
