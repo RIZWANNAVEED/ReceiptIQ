@@ -6,7 +6,7 @@ Rizwan Naveed · BCSF22M546 · Undergraduate Computer Vision project
 
 ReceiptIQ is a Windows local web application for turning receipt images into expense records. The planned workflow uses OpenCV for image processing, Tesseract for text recognition, and configurable rules for parsing and categorization. The default currency is Pakistani Rupees (PKR).
 
-ReceiptIQ provides image acquisition and validation, a Scan Receipt page, and an English OCR setup check. The [project roadmap](PROJECT_ROADMAP.md) tracks the remaining work.
+ReceiptIQ provides image acquisition, validation, and OpenCV preprocessing in Scan Receipt, plus an English OCR setup check on Home. The [project roadmap](PROJECT_ROADMAP.md) tracks the remaining work.
 
 ## Windows setup
 
@@ -66,3 +66,20 @@ uv run --locked python -m scripts.generate_samples
 ```
 
 See the [image acquisition guide](docs/image-acquisition.md) for how validation and image representations work. The [project status](PROJECT_STATUS.md) records the current phase.
+
+## Preview preprocessing
+
+1. Acquire a valid receipt in **Scan Receipt**.
+2. Choose **Original**, **Standard printed receipt**, **Uneven lighting**, **Noisy receipt**, or **Edge detection**.
+3. Open **Algorithm settings** to adjust sizing, grayscale, filtering, contrast, thresholding, polarity, morphology, or Canny. Select **Process image**.
+4. Use **Intermediate stage** to compare executed stages with the original normalized image. Open **Applied algorithms and timings** to see the settings and times for each stage.
+5. Use **Reset preprocessing settings** to restore the selected preset defaults, or **Clear image** to remove the receipt. Replacing the receipt or changing settings invalidates its previous output.
+
+The sample selector also lists seven synthetic variations for experimenting with illumination, contrast, noise, blur, and resolution. The default longest side is 1,600 pixels in the processing presets. The Original preset keeps the input dimensions. The edge map is displayed separately from the final receipt image. See the [algorithm and viva guide](docs/image-preprocessing.md) and [local measurement results](docs/phase3-measurements.md).
+
+To regenerate the variations, educational comparison images, and measured timing table on the local CPU, run:
+
+```powershell
+uv run --locked --offline python -m scripts.generate_variations
+uv run --locked --offline python -m scripts.check_preprocessing
+```

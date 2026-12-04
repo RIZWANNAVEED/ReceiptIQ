@@ -15,13 +15,16 @@ from receiptiq.acquisition import (
     fit_preview,
     rgb_to_pillow,
 )
+from receiptiq.preprocessing_view import clear_preprocessing, render_preprocessing
 
 SAMPLE_DIR = Path(__file__).resolve().parents[1] / "samples" / "receipts"
+VARIATION_DIR = SAMPLE_DIR.parent / "variations"
 RESET_KEY = "scan_input_version"
 
 
 def _reset_input() -> None:
     st.session_state[RESET_KEY] += 1
+    clear_preprocessing()
 
 
 def _read_input(source: str, widget_version: int) -> AcquiredImage | None:
@@ -31,6 +34,13 @@ def _read_input(source: str, widget_version: int) -> AcquiredImage | None:
             for path in sorted(SAMPLE_DIR.iterdir())
             if path.is_file() and path.suffix in (".jpg", ".jpeg", ".png")
         }
+        if VARIATION_DIR.is_dir():
+            samples.update(
+                {
+                    f"{path.stem.replace('-', ' ').title()} (synthetic variation)": path
+                    for path in sorted(VARIATION_DIR.glob("*.png"))
+                }
+            )
         selection = st.selectbox(
             "Sample receipt",
             list(samples),
@@ -146,8 +156,13 @@ def render_scan_page() -> None:
     try:
         result = _read_input(source, st.session_state[RESET_KEY])
     except ImageValidationError as exc:
+        clear_preprocessing()
         st.error(str(exc))
         return
 
-    if result is not None:
-        _show_image(result)
+    if result is None:
+        clear_preprocessing()
+        return
+
+    _show_image(result)
+    render_preprocessing(result)

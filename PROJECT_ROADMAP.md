@@ -6,7 +6,7 @@ After each phase, record the verification command or artifact, its observed resu
 | --- | --- | --- | --- |
 | 1 | Environment setup, project foundation and GitHub repository | Inspect Windows and installed tools, sync the Python 3.12 lockfile, run English OCR and app checks, push the foundation to GitHub. | [Phase 1 verification](#phase-1-verification) |
 | 2 | Image acquisition and validation | Accept JPG, JPEG, and PNG from upload, camera, or samples. Validate content and limits, apply EXIF orientation, retain original bytes and hash, and expose image metadata. | [Phase 2 verification](#phase-2-verification) |
-| 3 | Computer Vision image preprocessing | Provide resizing, grayscale, Gaussian blur, noise reduction, contrast enhancement, Canny edges, adaptive and Otsu thresholding, morphology, and deskewing, with intermediate images. | Pending. Stage outputs and fixture tests for each transform. |
+| 3 | Computer Vision image preprocessing | Provide configurable resizing, grayscale, noise filtering, contrast enhancement, global and adaptive thresholding, morphology, and separate Canny edges with measured intermediate stages. | [Phase 3 verification](#phase-3-verification) |
 | 4 | Receipt boundary detection and perspective correction | Use contours to detect and order receipt corners, correct perspective, and apply fallback preprocessing when a reliable boundary is unavailable. | Pending. Annotated skewed and boundary-missing fixtures with corrected outputs. |
 | 5 | OCR integration and text recognition | Run Tesseract on original and processed candidates and retain words, bounding boxes, confidence, and candidate comparison. | Pending. OCR fixture outputs, bounding box overlay, and candidate comparison. |
 | 6 | Structured receipt information and line-item extraction | Extract merchant, receipt number, date, time, currency, line item fields, totals, taxes, discounts, and payment method where supported by evidence. Flag missing or uncertain fields. | Pending. Labeled receipt fixtures with expected fields, line items, and review flags. |
@@ -44,3 +44,13 @@ After each phase, record the verification command or artifact, its observed resu
 | Application | Local Streamlit returned HTTP 200. Streamlit AppTest exercised Camera widget rendering, Transportation sample selection, metadata, and clearing the selection. Headless Chrome verified all five fixture uploads, the renamed PNG warning, invalid-image rejection, clearing, and the original and corrected Transportation previews. A local screenshot was captured using a synthetic receipt. |
 | Camera | Camera widget rendering and camera-source bytes were verified. Physical webcam capture remains unverified. |
 | GitHub | See the [dev branch](https://github.com/RIZWANNAVEED/ReceiptIQ/tree/dev) and [workflow status](https://github.com/RIZWANNAVEED/ReceiptIQ/actions/workflows/ci.yml). Hosted jobs are gated by the zero-cost policy. |
+
+## Phase 3 verification
+
+| Check | Observed result |
+| --- | --- |
+| Approved baseline | Clean `dev` matched `origin/dev` at `5122fdd`, and local and remote `main` matched `7048448`. Locked sync, 44 baseline tests, Ruff, live health, and real English OCR passed before changes. |
+| OpenCV execution | The five clean fixtures and seven variations passed pixel and byte-preservation checks across all five presets. The [comparison images and measurements](docs/phase3-measurements.md) record the actual output and latency. |
+| Application | Streamlit returned HTTP 200. Headless Chrome verified upload, sample selection, preset selection, a Canny threshold adjustment, grayscale, binary and edge previews, reset, and invalidation after replacing or clearing the image. |
+| Quality and regression | Locked offline dependency sync, 100 Pytest cases, Ruff lint and format checks, and real Tesseract OCR passed. The 3.23 MP input was resized with a 1,600 px long side, and measured preset medians are in the linked report. |
+| GitHub | See [dev](https://github.com/RIZWANNAVEED/ReceiptIQ/tree/dev) and [workflow status](https://github.com/RIZWANNAVEED/ReceiptIQ/actions/workflows/ci.yml). Hosted jobs remain gated, and verification was executed locally. |

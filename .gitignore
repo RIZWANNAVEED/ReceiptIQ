@@ -33,3 +33,14 @@ __pycache__/
 !/samples/receipts/transportation.jpeg
 !/samples/receipts/education-stationery.png
 !/samples/receipts/business-inventory.png
+
+# Generated synthetic variations and processing comparisons
+!/samples/variations/uneven-lighting.png
+!/samples/variations/low-contrast.png
+!/samples/variations/gaussian-noise.png
+!/samples/variations/salt-and-pepper.png
+!/samples/variations/mild-blur.png
+!/samples/variations/low-resolution.png
+!/samples/variations/high-resolution.png
+!/docs/examples/phase3-clean.png
+!/docs/examples/phase3-variations.png
