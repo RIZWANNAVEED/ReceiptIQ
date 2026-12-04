@@ -15,7 +15,7 @@ After each phase, record the verification command or artifact, its observed resu
 | 9 | Professional frontend development | Provide a working dashboard, guided scan and review, expense history and settings, with navigation for planned Analytics and Computer Vision Lab. | [Phase 9 verification](#phase-9-verification) |
 | 10 | Computer Vision Lab | Display actual intermediate images, OCR word boxes and confidence, processing timings, and beginner-friendly explanations. | [Phase 10 verification](#phase-10-verification) |
 | 11 | Analytics and report generation | Provide category and merchant summaries, trends, date filters, and CSV and Excel exports that reconcile with source records. | [Phase 11 verification](#phase-11-verification) |
-| 12 | Dataset preparation | Curate documented receipt samples with usable permissions, ground truth, and reproducible evaluation splits. | Pending. Dataset manifest, consent or license notes, labels, and split validation. |
+| 12 | Dataset preparation | Curate documented receipt samples with usable permissions, ground truth, and reproducible evaluation splits. | [Phase 12 verification](#phase-12-verification) |
 | 13 | Automated testing, benchmarking and scientific evaluation | Measure CER, WER, merchant/date/total extraction accuracy, category accuracy, latency, and preprocessing ablations against documented ground truth. | Pending. Test and benchmark commands, raw results, configuration, and interpretation. |
 | 14 | Bonus features and quality improvements | Verify the agreed enhancements such as camera capture, plus robustness improvements on representative edge cases. | Pending. Acceptance tests and before/after evidence for the agreed scope. |
 | 15 | Technical report and documentation | Deliver the README, technical report, architecture diagrams, installation and user guides, algorithm explanations, evaluation results, actual screenshots, and demonstration guide. | Pending. Documentation review and a walkthrough against the running application. |
@@ -136,3 +136,13 @@ After each phase, record the verification command or artifact, its observed resu
 | Application | Local Chrome verified filters, charts, comparisons, inventory, quality, CSV, XLSX, JSON and printable HTML. Production OCR/save/edit/delete updated Analytics. Lab state survived navigation. Layouts inspected at 1440, 1024, 768 and 390 px. |
 | Local verification | 458 tests passed, including all 417 approved tests. Ruff lint and formatting, locked offline sync and real OCR passed. |
 | Cost | Local SQLite, CPU and Chrome. OpenPyXL is free and locked. Hosted CI remains gated. |
+
+## Phase 12 verification
+
+| Check | Evidence |
+| --- | --- |
+| Baseline | Clean dev and remote synchronized at `f8f5b6d`. All 458 approved tests, Ruff, offline locked sync, Streamlit HTTP 200 and genuine Tesseract passed. |
+| Frozen corpus | 176 verified images, including 99 real CORD v2 test receipts and 24 new synthetic held-out receipts. Zero exact duplicates and zero unresolved cross-partition candidates. One CORD record exceeded the application byte limit. [Counts and checks](docs/dataset-card.md) |
+| Reproduction | Deterministic rebuild matched the frozen manifest and statistics. The source archive, labels and images were validated locally. [Preparation](docs/dataset-preparation.md) · [Terms](docs/dataset-sources.md) |
+| Local verification | 489 tests passed. Ruff lint and format checks passed. The development-only readiness smoke used genuine Tesseract and verified parsing and reference association. [Phase 13 protocol](docs/phase13-evaluation-protocol.md) |
+| Cost and privacy | Free source archive and local CPU processing. Public metadata only for the CORD source. Hosted CI remains gated. |

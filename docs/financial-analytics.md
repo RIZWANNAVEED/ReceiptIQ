@@ -18,6 +18,8 @@ Reconciliation uses every line in the matched receipts, even while the category 
 
 For example, a fictional PKR 150.125 receipt contains a Groceries line of 100.005 and a Household line of 40.120. Filtering to Groceries shows 100.005 in item spending and 150.125 as that receipt’s recorded total. The reconciliation difference for that receipt is 10.000.
 
+With two matching receipts, suppose the first has a grand total of 150.125 and known lines of 140.125, while the second has known lines of 20.1234 and a missing grand total. Total known lines cover both receipts and equal 160.2484. The unallocated amount is calculated only for the first receipt and stays 10.000. The second contributes 20.1234 to the separate known-lines-without-a-grand-total measure. Under a category filter, the known-category spending figure uses only matching lines, while these reconciliation totals still use all lines on the matching receipts.
+
 ## Export a report
 
 1. Select **Reports** in the Analytics section menu. Choose comparison dates if you want specific periods in the report.

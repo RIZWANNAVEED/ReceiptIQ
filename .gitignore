@@ -14,6 +14,11 @@ __pycache__/
 /data/
 /datasets/
 /exports/
+*.parquet
+*.arrow
+*.part
+*cord-v2*.zip
+*[sS][rR][oO][iI][eE]*.zip
 receiptiq-*.csv
 receiptiq-*.xlsx
 receiptiq-*.json

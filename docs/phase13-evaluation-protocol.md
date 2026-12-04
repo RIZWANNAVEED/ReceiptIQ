@@ -1,0 +1,31 @@
+# Phase 13 evaluation protocol
+
+This protocol specifies future measurements. Phase 12 performed dataset validation and a development-only compatibility check.
+
+## Freeze and experimental design
+
+- Use manifest **phase12-v1**, schema 1. Its SHA-256 is `654d7439c6087147befefb93f9f25d119b216397a29dfded8793558e60791fda`. Validate the archive, image and annotation digests before a run. Preserve source split and group IDs.
+- Keep development fixtures outside final accuracy denominators. Report CORD and fictional held-out results separately. Report robustness both by condition and as paired clean-to-perturbed change over 12 independent families. The partial case is eligible for boundary handling and latency. Treat multiple images of one receipt as correlated when summarizing uncertainty.
+- Use the installed local Tesseract `eng`, OEM 1, PSM 4 and a 15-second per-call cap. Treat CORD as an out-of-domain experiment for the English configurations. Freeze task eligibility, runtime versions, application commit, renderer version, timer, thread settings and parameter grid before the first evaluation run.
+- Compare **original RGB** against a single common resizing limit of 1600 px for preprocessing arms. At that limit compare grayscale alone, Gaussian and median with 3 × 3 kernels, histogram equalization, CLAHE (2.0 clip limit, 8 × 8 tiles), Otsu and adaptive Gaussian (block 31, C=7). Start from standard grayscale for each isolated arm. Use raw original RGB with no resize as the primary baseline. This separates effects of resizing from the configured transforms.
+- Compare automatic perspective correction using the approved detector defaults, and the complete scanning workflow with its frozen OCR-oriented preset and candidate policy. Report selected candidate source and fallback separately. Future parameter changes use only development fixtures. Recognition ground truth never influences candidate selection.
+- Compare category classification on independently authored descriptions and on parsed OCR line items in separate tracks. Evaluate structured fields from Tesseract output and report any clean-reference parser experiment separately.
+
+## Metrics and denominators
+
+| Track | Measurements and denominator |
+| --- | --- |
+| OCR | CER is character edits divided by reference characters. WER is word edits divided by reference words. Use the shared case-sensitive NFC and collapsed-whitespace policy and optionally report raw CER. Report both pooled edits and per-receipt macro averages. For failed or empty OCR on a nonempty eligible reference, use empty hypothesis for accuracy and count failure separately. Report timeout and empty-output rates over all eligible attempts. |
+| Geometry | A positive document has four surveyed/rendered corners. Use Phase 4’s cyclic matching, mean pixel error, error divided by image diagonal and polygon IoU. Define correct acceptance as IoU ≥ 0.90 and normalized error ≤ 0.02. Report correct, incorrect accepted and fallback rates over all eligible positive images. Show error/IoU over accepted positive images with the exact denominator. Report incorrect acceptance on partial and other negative targets separately. Oracle corners may form a separately labeled ablation. |
+| Receipt extraction | Compute per-field exact-match rates using only annotations marked annotated. Use NFC, whitespace cleanup and casefold for merchant and identifiers, ISO date equality, and exact Decimal equality for money. Keep the normalized currency label separate. Missing predictions on an annotated field are misses. Track failure and missing prediction rates separately. Explicitly absent fields may support a separate absence/overprediction analysis. |
+| Line items | Use deterministic one-to-one matching of normalized descriptions, preserving duplicate descriptions by stable source order. Report precision, recall and F1 on eligible receipts. For CORD, evaluate top-level menu rows in the main flat-item result and report the count of child rows separately. Keep quantity, unit price and line-total denominators separate. An unmatched annotated item counts as a miss for each eligible value field, and attribute accuracy on matched rows may be shown as a diagnostic. |
+| Expense categories | Score all 15 classes over items with independent category labels. Report accuracy, per-class precision/recall/F1, macro and support-weighted F1, confusion matrix, and unclassified rate over the labeled items. For OCR-to-category scoring, count an unmatched item as no prediction and disclose matching coverage. Ambiguous and unsupported labels stay outside accuracy denominators. |
+| Performance | Use a monotonic timer with local CPU. Time acquisition, detection and geometry, preprocessing, OCR, parsing and categorization independently and end to end. Report median, p90 and sample count, including timeouts as an explicit outcome. Warm up with development data and record whether timings are from warm or cold processes. Measure at least three repeated timed runs if feasible and keep the repeated units apparent. |
+
+Keep image-acquisition rejection, fallback, empty reference, missing annotation, invalid numeric mappings and classifier ambiguity distinct. Publish actual attempt counts, outcome counts, task coverage, per-arm settings and environment. Show category non-support explicitly. Confidence and heuristic scores describe the engine or its selection rule. Accuracy comes from reference comparisons.
+
+## Reporting format and environment
+
+Retain per-sample experimental outputs locally using manifest sample IDs and run configurations. Commit aggregate metrics and anonymized or fictional examples consistent with the source terms. For development notes, the verified environment is Windows 11 build 26300, Intel Core i7-10750H, Python 3.12.15, locked OpenCV and PyArrow, and Tesseract 5.5.3.20260724. Recheck these values on the machine used for Phase 13.
+
+Use report tables with one row per arm, group, task and denominator. Include eligible sample counts, missing-label counts, fallback and timeout counts, actual latency, comparisons with baseline and examples of worse outcomes. A versioned source or protocol amendment must be documented before running revised experiments.

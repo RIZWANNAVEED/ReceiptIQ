@@ -1,6 +1,6 @@
 # ReceiptIQ project status
 
-Stable main is at `7048448`. Phase 10 was approved at `57f8b7d`. Phase 11 is implemented on dev.
+Stable main is at `7048448`. Phase 11 was approved at `f8f5b6d`. Phase 12 is implemented on dev.
 
 ## Verified functionality
 
@@ -33,4 +33,7 @@ Stable main is at `7048448`. Phase 10 was approved at `57f8b7d`. Phase 11 is imp
 - Analytics reads exact reviewed financial data from SQLite, separates currencies and shows trends, item categories, merchants, payment methods, period comparisons, inventory expenses and data-quality findings.
 - Analytics exports CSV, OpenPyXL Excel, JSON and printable HTML. Its summary and detail scopes are explicit, and prepared reports are invalidated when the matching records change. [Analytics guide](docs/financial-analytics.md) · [Verification and benchmarks](docs/phase11-verification.md)
 
-Phase 12 requires explicit approval.
+- The frozen Phase 12 corpus contains 176 verified images across development, held-out and controlled-robustness partitions. The 99 CORD v2 source images stay in the verified local archive. The new fictional receipts have independently specified field, item, category and geometry labels.
+- [Dataset preparation and verification](docs/dataset-preparation.md) · [Coverage and statistics](docs/dataset-card.md) · [Phase 13 protocol](docs/phase13-evaluation-protocol.md)
+
+Phase 13 requires explicit approval.

@@ -1,0 +1,2403 @@
+{
+  "cross_split_perceptual_candidates": 117,
+  "decoded_images": 176,
+  "exact_duplicate_images": 0,
+  "excluded": [
+    {
+      "reason": "acquisition-limit-or-corrupt-image",
+      "sample_id": "cord-test-000059",
+      "source": "cord-v2"
+    }
+  ],
+  "groups": {
+    "all": {
+      "category_labels": {
+        "clothing_footwear": 25,
+        "education": 24,
+        "entertainment": 19,
+        "food_dining": 26,
+        "groceries": 18,
+        "healthcare": 22,
+        "household": 25,
+        "inventory": 17,
+        "office_supplies": 28,
+        "other": 29,
+        "personal_care": 20,
+        "software_subscriptions": 22,
+        "transportation": 19,
+        "travel": 21,
+        "utilities": 21
+      },
+      "corner_status": {
+        "absent": 1,
+        "annotated": 56,
+        "unannotated": 4,
+        "unsupported": 115
+      },
+      "currencies": {
+        "PKR": 73,
+        "unknown": 103
+      },
+      "formats": {
+        "JPEG": 2,
+        "PNG": 174
+      },
+      "geometry_targets": {
+        "ambiguous": 1,
+        "document": 56,
+        "no_document": 1,
+        "partial": 2,
+        "unlabeled": 116
+      },
+      "images": 176,
+      "independent_groups": 145,
+      "item_fields": {
+        "category": 336,
+        "description": 687,
+        "line_total": 628,
+        "quantity": 544,
+        "unit_price": 376
+      },
+      "item_rows": 687,
+      "item_status": {
+        "absent": 125,
+        "ambiguous": 9,
+        "annotated": 2571,
+        "unannotated": 282,
+        "unsupported": 448
+      },
+      "items_collection_status": {
+        "annotated": 172,
+        "unannotated": 1,
+        "unsupported": 3
+      },
+      "languages": {
+        "en": 76,
+        "id": 99,
+        "unknown": 1
+      },
+      "missing_text_quads": 3,
+      "ocr_status": {
+        "absent": 1,
+        "annotated": 172,
+        "unannotated": 1,
+        "unsupported": 2
+      },
+      "receipt_fields": {
+        "currency": 73,
+        "discount": 18,
+        "grand_total": 164,
+        "merchant": 73,
+        "payment_method": 40,
+        "receipt_number": 40,
+        "service_charge": 21,
+        "subtotal": 111,
+        "tax": 72,
+        "transaction_date": 70,
+        "transaction_time": 32
+      },
+      "receipt_status": {
+        "absent": 275,
+        "ambiguous": 5,
+        "annotated": 714,
+        "unannotated": 288,
+        "unsupported": 654
+      },
+      "resolution": {
+        "height_range": [
+          336,
+          4096
+        ],
+        "pixels": {
+          "0.5 to <2 MP": 111,
+          "2 MP or more": 17,
+          "<0.5 MP": 48
+        },
+        "width_range": [
+          228,
+          2304
+        ]
+      },
+      "source_types": {
+        "real": 99,
+        "synthetic": 77
+      },
+      "tasks": {
+        "boundary": 60,
+        "category": 50,
+        "cer": 172,
+        "corner_error": 56,
+        "currency": 73,
+        "date": 70,
+        "latency": 176,
+        "line_items": 172,
+        "line_total": 167,
+        "merchant": 73,
+        "polygon_iou": 56,
+        "quantity": 137,
+        "receipt_number": 40,
+        "total": 164,
+        "unit_price": 82,
+        "wer": 172
+      },
+      "text_regions": 3948
+    },
+    "cord-v2/held-out": {
+      "category_labels": {},
+      "corner_status": {
+        "unsupported": 99
+      },
+      "currencies": {
+        "unknown": 99
+      },
+      "formats": {
+        "PNG": 99
+      },
+      "geometry_targets": {
+        "unlabeled": 99
+      },
+      "images": 99,
+      "independent_groups": 99,
+      "item_fields": {
+        "description": 278,
+        "line_total": 253,
+        "quantity": 228,
+        "unit_price": 67
+      },
+      "item_rows": 278,
+      "item_status": {
+        "ambiguous": 4,
+        "annotated": 826,
+        "unannotated": 282,
+        "unsupported": 278
+      },
+      "items_collection_status": {
+        "annotated": 99
+      },
+      "languages": {
+        "id": 99
+      },
+      "missing_text_quads": 3,
+      "ocr_status": {
+        "annotated": 99
+      },
+      "receipt_fields": {
+        "discount": 5,
+        "grand_total": 94,
+        "service_charge": 12,
+        "subtotal": 63,
+        "tax": 39
+      },
+      "receipt_status": {
+        "ambiguous": 5,
+        "annotated": 213,
+        "unannotated": 277,
+        "unsupported": 594
+      },
+      "resolution": {
+        "height_range": [
+          336,
+          4096
+        ],
+        "pixels": {
+          "0.5 to <2 MP": 56,
+          "2 MP or more": 16,
+          "<0.5 MP": 27
+        },
+        "width_range": [
+          228,
+          2304
+        ]
+      },
+      "source_types": {
+        "real": 99
+      },
+      "tasks": {
+        "cer": 99,
+        "latency": 99,
+        "line_items": 99,
+        "line_total": 97,
+        "quantity": 86,
+        "total": 94,
+        "unit_price": 34,
+        "wer": 99
+      },
+      "text_regions": 2297
+    },
+    "receiptiq-development/development": {
+      "category_labels": {
+        "clothing_footwear": 2,
+        "education": 2,
+        "entertainment": 2,
+        "food_dining": 3,
+        "groceries": 3,
+        "healthcare": 2,
+        "household": 3,
+        "inventory": 2,
+        "office_supplies": 2,
+        "other": 3,
+        "personal_care": 2,
+        "software_subscriptions": 2,
+        "transportation": 2,
+        "travel": 2,
+        "utilities": 2
+      },
+      "corner_status": {
+        "absent": 1,
+        "annotated": 9,
+        "unannotated": 3,
+        "unsupported": 16
+      },
+      "currencies": {
+        "PKR": 26,
+        "unknown": 3
+      },
+      "formats": {
+        "JPEG": 2,
+        "PNG": 27
+      },
+      "geometry_targets": {
+        "ambiguous": 1,
+        "document": 9,
+        "no_document": 1,
+        "partial": 1,
+        "unlabeled": 17
+      },
+      "images": 29,
+      "independent_groups": 10,
+      "item_fields": {
+        "category": 34,
+        "description": 102,
+        "line_total": 68,
+        "quantity": 9,
+        "unit_price": 2
+      },
+      "item_rows": 102,
+      "item_status": {
+        "absent": 125,
+        "annotated": 215,
+        "unsupported": 170
+      },
+      "items_collection_status": {
+        "annotated": 26,
+        "unsupported": 3
+      },
+      "languages": {
+        "en": 28,
+        "unknown": 1
+      },
+      "missing_text_quads": 0,
+      "ocr_status": {
+        "absent": 1,
+        "annotated": 26,
+        "unsupported": 2
+      },
+      "receipt_fields": {
+        "currency": 26,
+        "discount": 1,
+        "grand_total": 23,
+        "merchant": 26,
+        "payment_method": 1,
+        "receipt_number": 1,
+        "service_charge": 1,
+        "subtotal": 1,
+        "tax": 1,
+        "transaction_date": 23,
+        "transaction_time": 1
+      },
+      "receipt_status": {
+        "absent": 154,
+        "annotated": 105,
+        "unsupported": 60
+      },
+      "resolution": {
+        "height_range": [
+          345,
+          2070
+        ],
+        "pixels": {
+          "0.5 to <2 MP": 17,
+          "2 MP or more": 1,
+          "<0.5 MP": 11
+        },
+        "width_range": [
+          260,
+          1560
+        ]
+      },
+      "source_types": {
+        "synthetic": 29
+      },
+      "tasks": {
+        "boundary": 12,
+        "category": 3,
+        "cer": 26,
+        "corner_error": 9,
+        "currency": 26,
+        "date": 23,
+        "latency": 29,
+        "line_items": 26,
+        "line_total": 23,
+        "merchant": 26,
+        "polygon_iou": 9,
+        "quantity": 4,
+        "receipt_number": 1,
+        "total": 23,
+        "unit_price": 1,
+        "wer": 26
+      },
+      "text_regions": 0
+    },
+    "receiptiq-synthetic/held-out": {
+      "category_labels": {
+        "clothing_footwear": 9,
+        "education": 8,
+        "entertainment": 13,
+        "food_dining": 13,
+        "groceries": 9,
+        "healthcare": 9,
+        "household": 10,
+        "inventory": 8,
+        "office_supplies": 13,
+        "other": 14,
+        "personal_care": 10,
+        "software_subscriptions": 12,
+        "transportation": 8,
+        "travel": 7,
+        "utilities": 7
+      },
+      "corner_status": {
+        "annotated": 24
+      },
+      "currencies": {
+        "PKR": 24
+      },
+      "formats": {
+        "PNG": 24
+      },
+      "geometry_targets": {
+        "document": 24
+      },
+      "images": 24,
+      "independent_groups": 24,
+      "item_fields": {
+        "category": 150,
+        "description": 153,
+        "line_total": 153,
+        "quantity": 153,
+        "unit_price": 153
+      },
+      "item_rows": 153,
+      "item_status": {
+        "ambiguous": 3,
+        "annotated": 762
+      },
+      "items_collection_status": {
+        "annotated": 24
+      },
+      "languages": {
+        "en": 24
+      },
+      "missing_text_quads": 0,
+      "ocr_status": {
+        "annotated": 24
+      },
+      "receipt_fields": {
+        "currency": 24,
+        "discount": 6,
+        "grand_total": 24,
+        "merchant": 24,
+        "payment_method": 20,
+        "receipt_number": 20,
+        "service_charge": 4,
+        "subtotal": 24,
+        "tax": 16,
+        "transaction_date": 24,
+        "transaction_time": 16
+      },
+      "receipt_status": {
+        "absent": 62,
+        "annotated": 202
+      },
+      "resolution": {
+        "height_range": [
+          640,
+          862
+        ],
+        "pixels": {
+          "0.5 to <2 MP": 19,
+          "<0.5 MP": 5
+        },
+        "width_range": [
+          715,
+          800
+        ]
+      },
+      "source_types": {
+        "synthetic": 24
+      },
+      "tasks": {
+        "boundary": 24,
+        "category": 24,
+        "cer": 24,
+        "corner_error": 24,
+        "currency": 24,
+        "date": 24,
+        "latency": 24,
+        "line_items": 24,
+        "line_total": 24,
+        "merchant": 24,
+        "polygon_iou": 24,
+        "quantity": 24,
+        "receipt_number": 20,
+        "total": 24,
+        "unit_price": 24,
+        "wer": 24
+      },
+      "text_regions": 831
+    },
+    "receiptiq-synthetic/robustness": {
+      "category_labels": {
+        "clothing_footwear": 14,
+        "education": 14,
+        "entertainment": 4,
+        "food_dining": 10,
+        "groceries": 6,
+        "healthcare": 11,
+        "household": 12,
+        "inventory": 7,
+        "office_supplies": 13,
+        "other": 12,
+        "personal_care": 8,
+        "software_subscriptions": 8,
+        "transportation": 9,
+        "travel": 12,
+        "utilities": 12
+      },
+      "corner_status": {
+        "annotated": 23,
+        "unannotated": 1
+      },
+      "currencies": {
+        "PKR": 23,
+        "unknown": 1
+      },
+      "formats": {
+        "PNG": 24
+      },
+      "geometry_targets": {
+        "document": 23,
+        "partial": 1
+      },
+      "images": 24,
+      "independent_groups": 12,
+      "item_fields": {
+        "category": 152,
+        "description": 154,
+        "line_total": 154,
+        "quantity": 154,
+        "unit_price": 154
+      },
+      "item_rows": 154,
+      "item_status": {
+        "ambiguous": 2,
+        "annotated": 768
+      },
+      "items_collection_status": {
+        "annotated": 23,
+        "unannotated": 1
+      },
+      "languages": {
+        "en": 24
+      },
+      "missing_text_quads": 0,
+      "ocr_status": {
+        "annotated": 23,
+        "unannotated": 1
+      },
+      "receipt_fields": {
+        "currency": 23,
+        "discount": 6,
+        "grand_total": 23,
+        "merchant": 23,
+        "payment_method": 19,
+        "receipt_number": 19,
+        "service_charge": 4,
+        "subtotal": 23,
+        "tax": 16,
+        "transaction_date": 23,
+        "transaction_time": 15
+      },
+      "receipt_status": {
+        "absent": 59,
+        "annotated": 194,
+        "unannotated": 11
+      },
+      "resolution": {
+        "height_range": [
+          405,
+          862
+        ],
+        "pixels": {
+          "0.5 to <2 MP": 19,
+          "<0.5 MP": 5
+        },
+        "width_range": [
+          392,
+          800
+        ]
+      },
+      "source_types": {
+        "synthetic": 24
+      },
+      "tasks": {
+        "boundary": 24,
+        "category": 23,
+        "cer": 23,
+        "corner_error": 23,
+        "currency": 23,
+        "date": 23,
+        "latency": 24,
+        "line_items": 23,
+        "line_total": 23,
+        "merchant": 23,
+        "polygon_iou": 23,
+        "quantity": 23,
+        "receipt_number": 19,
+        "total": 23,
+        "unit_price": 23,
+        "wer": 23
+      },
+      "text_regions": 820
+    }
+  },
+  "out_of_family_perceptual_candidates": 210,
+  "perceptual_candidate_pairs": [
+    {
+      "a": "dev-categories-cafe",
+      "b": "dev-categories-grocer",
+      "cross_split": false,
+      "distance": 3,
+      "resolution": "unresolved",
+      "same_family": false
+    },
+    {
+      "a": "dev-detection-partial",
+      "b": "dev-detection-shadow",
+      "cross_split": false,
+      "distance": 0,
+      "resolution": "known-variant-family",
+      "same_family": true
+    },
+    {
+      "a": "dev-detection-partial",
+      "b": "dev-detection-straight",
+      "cross_split": false,
+      "distance": 0,
+      "resolution": "known-variant-family",
+      "same_family": true
+    },
+    {
+      "a": "dev-detection-partial",
+      "b": "dev-detection-textured",
+      "cross_split": false,
+      "distance": 0,
+      "resolution": "known-variant-family",
+      "same_family": true
+    },
+    {
+      "a": "dev-detection-shadow",
+      "b": "dev-detection-straight",
+      "cross_split": false,
+      "distance": 0,
+      "resolution": "known-variant-family",
+      "same_family": true
+    },
+    {
+      "a": "dev-detection-shadow",
+      "b": "dev-detection-textured",
+      "cross_split": false,
+      "distance": 0,
+      "resolution": "known-variant-family",
+      "same_family": true
+    },
+    {
+      "a": "dev-detection-straight",
+      "b": "dev-detection-textured",
+      "cross_split": false,
+      "distance": 0,
+      "resolution": "known-variant-family",
+      "same_family": true
+    },
+    {
+      "a": "dev-receipts-grocery",
+      "b": "dev-variations-high-resolution",
+      "cross_split": false,
+      "distance": 3,
+      "resolution": "known-variant-family",
+      "same_family": true
+    },
+    {
+      "a": "dev-receipts-grocery",
+      "b": "dev-variations-low-resolution",
+      "cross_split": false,
+      "distance": 1,
+      "resolution": "known-variant-family",
+      "same_family": true
+    },
+    {
+      "a": "dev-receipts-grocery",
+      "b": "dev-variations-mild-blur",
+      "cross_split": false,
+      "distance": 2,
+      "resolution": "known-variant-family",
+      "same_family": true
+    },
+    {
+      "a": "dev-variations-high-resolution",
+      "b": "dev-variations-low-resolution",
+      "cross_split": false,
+      "distance": 2,
+      "resolution": "known-variant-family",
+      "same_family": true
+    },
+    {
+      "a": "dev-variations-high-resolution",
+      "b": "dev-variations-mild-blur",
+      "cross_split": false,
+      "distance": 1,
+      "resolution": "known-variant-family",
+      "same_family": true
+    },
+    {
+      "a": "dev-variations-low-resolution",
+      "b": "dev-variations-mild-blur",
+      "cross_split": false,
+      "distance": 1,
+      "resolution": "known-variant-family",
+      "same_family": true
+    },
+    {
+      "a": "pk-h001",
+      "b": "pk-h007",
+      "cross_split": false,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h001",
+      "b": "pk-h009",
+      "cross_split": false,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h001",
+      "b": "pk-h011",
+      "cross_split": false,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h001",
+      "b": "pk-h017",
+      "cross_split": false,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h001",
+      "b": "pk-h019",
+      "cross_split": false,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h001",
+      "b": "pk-h023",
+      "cross_split": false,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h001",
+      "b": "pk-r005-clean",
+      "cross_split": true,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h001",
+      "b": "pk-r005-motion-blur",
+      "cross_split": true,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h001",
+      "b": "pk-r007-clean",
+      "cross_split": true,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h001",
+      "b": "pk-r007-reduced-resolution",
+      "cross_split": true,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h001",
+      "b": "pk-r009-clean",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h001",
+      "b": "pk-r011-clean",
+      "cross_split": true,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h002",
+      "b": "pk-h006",
+      "cross_split": false,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h002",
+      "b": "pk-h009",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h002",
+      "b": "pk-h010",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h002",
+      "b": "pk-h012",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h002",
+      "b": "pk-h016",
+      "cross_split": false,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h002",
+      "b": "pk-h017",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h002",
+      "b": "pk-h018",
+      "cross_split": false,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h002",
+      "b": "pk-h022",
+      "cross_split": false,
+      "distance": 1,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h002",
+      "b": "pk-h024",
+      "cross_split": false,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h002",
+      "b": "pk-r005-clean",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h002",
+      "b": "pk-r005-motion-blur",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h002",
+      "b": "pk-r006-clean",
+      "cross_split": true,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h002",
+      "b": "pk-r006-gaussian-blur",
+      "cross_split": true,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h002",
+      "b": "pk-r010-clean",
+      "cross_split": true,
+      "distance": 1,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h003",
+      "b": "pk-h005",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h003",
+      "b": "pk-h009",
+      "cross_split": false,
+      "distance": 0,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h003",
+      "b": "pk-h011",
+      "cross_split": false,
+      "distance": 1,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h003",
+      "b": "pk-h013",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h003",
+      "b": "pk-h015",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h003",
+      "b": "pk-r001-clean",
+      "cross_split": true,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h003",
+      "b": "pk-r001-gaussian-noise",
+      "cross_split": true,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h003",
+      "b": "pk-r003-clean",
+      "cross_split": true,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h003",
+      "b": "pk-r009-clean",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h003",
+      "b": "pk-r011-clean",
+      "cross_split": true,
+      "distance": 1,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h003",
+      "b": "pk-r011-distractors",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h004",
+      "b": "pk-h010",
+      "cross_split": false,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h004",
+      "b": "pk-h012",
+      "cross_split": false,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h004",
+      "b": "pk-h024",
+      "cross_split": false,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h004",
+      "b": "pk-r004-clean",
+      "cross_split": true,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h004",
+      "b": "pk-r012-clean",
+      "cross_split": true,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h005",
+      "b": "pk-h009",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h005",
+      "b": "pk-h011",
+      "cross_split": false,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h005",
+      "b": "pk-h013",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h005",
+      "b": "pk-h015",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h005",
+      "b": "pk-h019",
+      "cross_split": false,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h005",
+      "b": "pk-r001-clean",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h005",
+      "b": "pk-r001-gaussian-noise",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h005",
+      "b": "pk-r003-clean",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h005",
+      "b": "pk-r007-clean",
+      "cross_split": true,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h005",
+      "b": "pk-r007-reduced-resolution",
+      "cross_split": true,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h005",
+      "b": "pk-r009-clean",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h005",
+      "b": "pk-r011-clean",
+      "cross_split": true,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h006",
+      "b": "pk-h010",
+      "cross_split": false,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h006",
+      "b": "pk-h012",
+      "cross_split": false,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h006",
+      "b": "pk-h016",
+      "cross_split": false,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h006",
+      "b": "pk-h022",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h006",
+      "b": "pk-h024",
+      "cross_split": false,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h006",
+      "b": "pk-r006-clean",
+      "cross_split": true,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h006",
+      "b": "pk-r006-gaussian-blur",
+      "cross_split": true,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h006",
+      "b": "pk-r008-clean",
+      "cross_split": true,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h006",
+      "b": "pk-r010-clean",
+      "cross_split": true,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h007",
+      "b": "pk-h009",
+      "cross_split": false,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h007",
+      "b": "pk-h011",
+      "cross_split": false,
+      "distance": 1,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h007",
+      "b": "pk-h017",
+      "cross_split": false,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h007",
+      "b": "pk-h019",
+      "cross_split": false,
+      "distance": 0,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h007",
+      "b": "pk-h023",
+      "cross_split": false,
+      "distance": 0,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h007",
+      "b": "pk-r005-clean",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h007",
+      "b": "pk-r005-motion-blur",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h007",
+      "b": "pk-r007-clean",
+      "cross_split": true,
+      "distance": 0,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h007",
+      "b": "pk-r007-reduced-resolution",
+      "cross_split": true,
+      "distance": 0,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h007",
+      "b": "pk-r009-clean",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h007",
+      "b": "pk-r011-clean",
+      "cross_split": true,
+      "distance": 1,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h008",
+      "b": "pk-h014",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h008",
+      "b": "pk-h018",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h008",
+      "b": "pk-h020",
+      "cross_split": false,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h008",
+      "b": "pk-r002-clean",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h008",
+      "b": "pk-r002-salt-pepper",
+      "cross_split": true,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h008",
+      "b": "pk-r004-clean",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h008",
+      "b": "pk-r012-clean",
+      "cross_split": true,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h009",
+      "b": "pk-h011",
+      "cross_split": false,
+      "distance": 1,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h009",
+      "b": "pk-h013",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h009",
+      "b": "pk-h017",
+      "cross_split": false,
+      "distance": 0,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h009",
+      "b": "pk-h019",
+      "cross_split": false,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h009",
+      "b": "pk-h023",
+      "cross_split": false,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h009",
+      "b": "pk-r001-clean",
+      "cross_split": true,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h009",
+      "b": "pk-r001-gaussian-noise",
+      "cross_split": true,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h009",
+      "b": "pk-r003-clean",
+      "cross_split": true,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h009",
+      "b": "pk-r005-clean",
+      "cross_split": true,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h009",
+      "b": "pk-r005-motion-blur",
+      "cross_split": true,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h009",
+      "b": "pk-r007-clean",
+      "cross_split": true,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h009",
+      "b": "pk-r007-reduced-resolution",
+      "cross_split": true,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h009",
+      "b": "pk-r009-clean",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h009",
+      "b": "pk-r011-clean",
+      "cross_split": true,
+      "distance": 1,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h009",
+      "b": "pk-r011-distractors",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h010",
+      "b": "pk-h012",
+      "cross_split": false,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h010",
+      "b": "pk-h022",
+      "cross_split": false,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h010",
+      "b": "pk-h024",
+      "cross_split": false,
+      "distance": 1,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h010",
+      "b": "pk-r002-salt-pepper",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h010",
+      "b": "pk-r004-clean",
+      "cross_split": true,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h010",
+      "b": "pk-r006-clean",
+      "cross_split": true,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h010",
+      "b": "pk-r006-gaussian-blur",
+      "cross_split": true,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h011",
+      "b": "pk-h017",
+      "cross_split": false,
+      "distance": 1,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h011",
+      "b": "pk-h019",
+      "cross_split": false,
+      "distance": 1,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h011",
+      "b": "pk-h023",
+      "cross_split": false,
+      "distance": 1,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h011",
+      "b": "pk-r001-clean",
+      "cross_split": true,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h011",
+      "b": "pk-r001-gaussian-noise",
+      "cross_split": true,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h011",
+      "b": "pk-r003-clean",
+      "cross_split": true,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h011",
+      "b": "pk-r005-clean",
+      "cross_split": true,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h011",
+      "b": "pk-r005-motion-blur",
+      "cross_split": true,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h011",
+      "b": "pk-r007-clean",
+      "cross_split": true,
+      "distance": 1,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h011",
+      "b": "pk-r007-reduced-resolution",
+      "cross_split": true,
+      "distance": 1,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h011",
+      "b": "pk-r011-clean",
+      "cross_split": true,
+      "distance": 0,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h012",
+      "b": "pk-h024",
+      "cross_split": false,
+      "distance": 1,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h012",
+      "b": "pk-r006-clean",
+      "cross_split": true,
+      "distance": 1,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h012",
+      "b": "pk-r006-gaussian-blur",
+      "cross_split": true,
+      "distance": 1,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h012",
+      "b": "pk-r008-clean",
+      "cross_split": true,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h013",
+      "b": "pk-h019",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h013",
+      "b": "pk-r001-clean",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h013",
+      "b": "pk-r001-gaussian-noise",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h013",
+      "b": "pk-r003-clean",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h013",
+      "b": "pk-r007-clean",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h013",
+      "b": "pk-r007-reduced-resolution",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h013",
+      "b": "pk-r009-clean",
+      "cross_split": true,
+      "distance": 0,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h014",
+      "b": "pk-r002-clean",
+      "cross_split": true,
+      "distance": 0,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h014",
+      "b": "pk-r002-salt-pepper",
+      "cross_split": true,
+      "distance": 1,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h014",
+      "b": "pk-r012-clean",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h015",
+      "b": "pk-h021",
+      "cross_split": false,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h015",
+      "b": "pk-r001-clean",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h015",
+      "b": "pk-r001-gaussian-noise",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h015",
+      "b": "pk-r003-clean",
+      "cross_split": true,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h016",
+      "b": "pk-h022",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h016",
+      "b": "pk-h024",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h016",
+      "b": "pk-r006-clean",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h016",
+      "b": "pk-r006-gaussian-blur",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h016",
+      "b": "pk-r008-clean",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h016",
+      "b": "pk-r010-clean",
+      "cross_split": true,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h017",
+      "b": "pk-h019",
+      "cross_split": false,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h017",
+      "b": "pk-h023",
+      "cross_split": false,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h017",
+      "b": "pk-r005-clean",
+      "cross_split": true,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h017",
+      "b": "pk-r005-motion-blur",
+      "cross_split": true,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h017",
+      "b": "pk-r007-clean",
+      "cross_split": true,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h017",
+      "b": "pk-r007-reduced-resolution",
+      "cross_split": true,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h017",
+      "b": "pk-r009-clean",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h017",
+      "b": "pk-r011-clean",
+      "cross_split": true,
+      "distance": 1,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h017",
+      "b": "pk-r011-distractors",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h018",
+      "b": "pk-r004-clean",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h018",
+      "b": "pk-r012-clean",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h019",
+      "b": "pk-h023",
+      "cross_split": false,
+      "distance": 0,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h019",
+      "b": "pk-r001-clean",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h019",
+      "b": "pk-r001-gaussian-noise",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h019",
+      "b": "pk-r003-clean",
+      "cross_split": true,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h019",
+      "b": "pk-r005-clean",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h019",
+      "b": "pk-r005-motion-blur",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h019",
+      "b": "pk-r007-clean",
+      "cross_split": true,
+      "distance": 0,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h019",
+      "b": "pk-r007-reduced-resolution",
+      "cross_split": true,
+      "distance": 0,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h019",
+      "b": "pk-r009-clean",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h019",
+      "b": "pk-r011-clean",
+      "cross_split": true,
+      "distance": 1,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h020",
+      "b": "pk-r002-salt-pepper",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h020",
+      "b": "pk-r012-clean",
+      "cross_split": true,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h021",
+      "b": "pk-r001-clean",
+      "cross_split": true,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h021",
+      "b": "pk-r001-gaussian-noise",
+      "cross_split": true,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h022",
+      "b": "pk-h024",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h022",
+      "b": "pk-r006-clean",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h022",
+      "b": "pk-r006-gaussian-blur",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h022",
+      "b": "pk-r010-clean",
+      "cross_split": true,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h023",
+      "b": "pk-r005-clean",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h023",
+      "b": "pk-r005-motion-blur",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h023",
+      "b": "pk-r007-clean",
+      "cross_split": true,
+      "distance": 0,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h023",
+      "b": "pk-r007-reduced-resolution",
+      "cross_split": true,
+      "distance": 0,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h023",
+      "b": "pk-r009-clean",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h023",
+      "b": "pk-r011-clean",
+      "cross_split": true,
+      "distance": 1,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h024",
+      "b": "pk-r004-clean",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h024",
+      "b": "pk-r006-clean",
+      "cross_split": true,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h024",
+      "b": "pk-r006-gaussian-blur",
+      "cross_split": true,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h024",
+      "b": "pk-r008-clean",
+      "cross_split": true,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-h024",
+      "b": "pk-r010-clean",
+      "cross_split": true,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-r001-clean",
+      "b": "pk-r001-gaussian-noise",
+      "cross_split": false,
+      "distance": 2,
+      "resolution": "known-variant-family",
+      "same_family": true
+    },
+    {
+      "a": "pk-r001-clean",
+      "b": "pk-r003-clean",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-r001-clean",
+      "b": "pk-r007-clean",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-r001-clean",
+      "b": "pk-r007-reduced-resolution",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-r001-clean",
+      "b": "pk-r009-clean",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-r001-clean",
+      "b": "pk-r011-clean",
+      "cross_split": false,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-r001-gaussian-noise",
+      "b": "pk-r003-clean",
+      "cross_split": false,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-r001-gaussian-noise",
+      "b": "pk-r007-clean",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-r001-gaussian-noise",
+      "b": "pk-r007-reduced-resolution",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-r001-gaussian-noise",
+      "b": "pk-r009-clean",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-r001-gaussian-noise",
+      "b": "pk-r011-clean",
+      "cross_split": false,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-r002-clean",
+      "b": "pk-r002-salt-pepper",
+      "cross_split": false,
+      "distance": 1,
+      "resolution": "known-variant-family",
+      "same_family": true
+    },
+    {
+      "a": "pk-r002-clean",
+      "b": "pk-r012-clean",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-r002-salt-pepper",
+      "b": "pk-r012-clean",
+      "cross_split": false,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-r003-clean",
+      "b": "pk-r007-clean",
+      "cross_split": false,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-r003-clean",
+      "b": "pk-r007-reduced-resolution",
+      "cross_split": false,
+      "distance": 2,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-r003-clean",
+      "b": "pk-r009-clean",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-r003-clean",
+      "b": "pk-r011-clean",
+      "cross_split": false,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-r004-clean",
+      "b": "pk-r004-low-contrast",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "known-variant-family",
+      "same_family": true
+    },
+    {
+      "a": "pk-r005-clean",
+      "b": "pk-r005-motion-blur",
+      "cross_split": false,
+      "distance": 0,
+      "resolution": "known-variant-family",
+      "same_family": true
+    },
+    {
+      "a": "pk-r005-clean",
+      "b": "pk-r007-clean",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-r005-clean",
+      "b": "pk-r007-reduced-resolution",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-r005-clean",
+      "b": "pk-r011-clean",
+      "cross_split": false,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-r005-motion-blur",
+      "b": "pk-r007-clean",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-r005-motion-blur",
+      "b": "pk-r007-reduced-resolution",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-r005-motion-blur",
+      "b": "pk-r011-clean",
+      "cross_split": false,
+      "distance": 3,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-r006-clean",
+      "b": "pk-r006-gaussian-blur",
+      "cross_split": false,
+      "distance": 0,
+      "resolution": "known-variant-family",
+      "same_family": true
+    },
+    {
+      "a": "pk-r006-clean",
+      "b": "pk-r008-clean",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-r006-clean",
+      "b": "pk-r010-clean",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-r006-gaussian-blur",
+      "b": "pk-r008-clean",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-r006-gaussian-blur",
+      "b": "pk-r010-clean",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-r007-clean",
+      "b": "pk-r007-reduced-resolution",
+      "cross_split": false,
+      "distance": 0,
+      "resolution": "known-variant-family",
+      "same_family": true
+    },
+    {
+      "a": "pk-r007-clean",
+      "b": "pk-r009-clean",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-r007-clean",
+      "b": "pk-r011-clean",
+      "cross_split": false,
+      "distance": 1,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-r007-reduced-resolution",
+      "b": "pk-r009-clean",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-r007-reduced-resolution",
+      "b": "pk-r011-clean",
+      "cross_split": false,
+      "distance": 1,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    },
+    {
+      "a": "pk-r008-clean",
+      "b": "pk-r010-clean",
+      "cross_split": false,
+      "distance": 4,
+      "resolution": "distinct-fictional-content",
+      "same_family": false
+    }
+  ],
+  "unresolved_cross_split_candidates": 0,
+  "unresolved_within_split_candidates": 1
+}

@@ -166,3 +166,14 @@ Use **Guided viva demonstrations** for suggested samples and settings. The lab c
 Open **Analytics**, choose one currency and a transaction-date preset, then refine the selection under **More filters**. View daily through yearly trends, item categories, merchants, payment methods, comparisons, inventory expenses, and missing or inconsistent data. Category filters limit category spending to matching item lines. Receipt grand totals and tax, discounts, service charges, and unallocated amounts remain visible separately.
 
 In **Reports**, prepare and download a CSV, Excel workbook, JSON, or printable HTML summary. Use your browser's Print dialog to save the HTML as a PDF. All matching records contribute to summaries. Detailed Analytics exports allow up to 250 receipts, 5,000 items and 8 MiB. [Analytics guide and viva questions](docs/financial-analytics.md) · [Measured correctness, performance and screenshots](docs/phase11-verification.md)
+
+## Prepare the evaluation dataset
+
+The frozen `phase12-v1` manifest covers 176 images across development, held-out evaluation and paired robustness partitions. Raw CORD v2 images and source annotations stay in the ignored local dataset directory. New fictional Pakistan-style receipts and their labels can be generated from the same seed.
+
+```powershell
+uv run --locked --offline python -m scripts.prepare_datasets --download-cord
+uv run --locked --offline python -m scripts.validate_datasets
+```
+
+Use the project-local uv cache from the Windows setup section. The optional dataset download fetches the verified public CORD test shard. The scripts use the installed dependencies. [Preparation guide](docs/dataset-preparation.md) · [Dataset card and coverage](docs/dataset-card.md) · [Source and license register](docs/dataset-sources.md) · [Phase 13 protocol](docs/phase13-evaluation-protocol.md)
