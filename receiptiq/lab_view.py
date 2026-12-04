@@ -45,6 +45,7 @@ from receiptiq.lab_processing import (
     size,
     working,
 )
+from receiptiq.lab_session import RESUME, discard_lab_resume
 from receiptiq.lab_sources import LINE_FIXTURE, LabInput, load_sample, sample_paths
 from receiptiq.preprocessing import PRESETS, PreprocessingConfig, to_grayscale
 from receiptiq.scan_session import HANDOFF
@@ -64,6 +65,7 @@ def reset_experiment():
 
 
 def clear_image():
+    discard_lab_resume()
     st.session_state.pop(INPUT, None)
     st.session_state[SOURCE_VERSION] = st.session_state.get(SOURCE_VERSION, 0) + 1
     reset_experiment()
@@ -130,6 +132,7 @@ def _source():
             type=["png", "jpg", "jpeg"],
             max_upload_size=ceil(DEFAULT_LIMITS.max_file_bytes / 1024**2),
             key=f"lab_file_{version}",
+            on_change=discard_lab_resume,
         )
         if file is not None:
             data = file.getvalue()
@@ -142,11 +145,13 @@ def _source():
                 saved = None
                 st.session_state.pop(INPUT, None)
                 saved = LabInput(acquire_bytes(data, file.name), "Local upload")
-        else:
+        elif not st.session_state.get(RESUME):
             if saved is not None:
                 st.session_state.pop(INPUT, None)
                 reset_experiment()
             saved = None
+        elif saved is not None:
+            st.caption("The previous lab image is still available in this session.")
     else:
         offer = st.session_state.get(HANDOFF)
         if st.button("Load Scan Receipt image", disabled=offer is None):

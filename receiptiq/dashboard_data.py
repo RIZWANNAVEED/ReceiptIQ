@@ -2,22 +2,10 @@
 
 from dataclasses import dataclass
 from datetime import date
-from decimal import Decimal
 from pathlib import Path
 
-from receiptiq.storage_schema import connect, transaction
-
-
-class DecimalSum:
-    def __init__(self):
-        self.value = Decimal(0)
-
-    def step(self, value):
-        if value is not None:
-            self.value += Decimal(value)
-
-    def finalize(self):
-        return str(self.value)
+from receiptiq.analytics import read_connection
+from receiptiq.analytics_money import KNOWN_ITEM_SQL, DecimalSum
 
 
 @dataclass(frozen=True)
@@ -55,17 +43,20 @@ def snapshot(
     start = date_from.isoformat() if date_from else None
     end = date_to.isoformat() if date_to else None
     params = (start, end, start, start, end, end)
-    with connect(path) as connection, transaction(connection):
+    with read_connection(path) as connection:
+        if connection is None:
+            return Dashboard()
         connection.create_aggregate("exact_sum", 1, DecimalSum)
         receipts = connection.execute("SELECT COUNT(*) FROM receipts").fetchone()[0]
         categorized = connection.execute(
             "SELECT COUNT(*) FROM receipt_items WHERE category<>'other'"
         ).fetchone()[0]
         currencies = connection.execute(
-            f"""SELECT currency,exact_sum(grand_total) AS total,COUNT(grand_total) AS priced,
+            f"""SELECT upper(currency) AS currency,exact_sum(grand_total) AS total,COUNT(grand_total) AS priced,
             exact_sum(CASE WHEN {window} THEN grand_total END) AS period_total,
             COUNT(CASE WHEN {window} THEN grand_total END) AS period_count
-            FROM receipts WHERE currency IS NOT NULL AND currency<>'' GROUP BY currency ORDER BY currency""",
+            FROM receipts WHERE length(currency)=3 AND upper(currency) NOT GLOB '*[^A-Z]*'
+            GROUP BY upper(currency) ORDER BY upper(currency)""",
             (*params, *params),
         )
         amounts = tuple(map(dict, currencies))
@@ -95,14 +86,10 @@ def snapshot(
             map(
                 dict,
                 connection.execute(
-                    f"""SELECT r.currency,i.category,exact_sum(i.line_total) AS amount,
+                    f"""SELECT upper(r.currency) AS currency,i.category,exact_sum(i.line_total) AS amount,
             COUNT(*) AS items FROM receipt_items i JOIN receipts r ON r.id=i.receipt_id
-            WHERE r.currency IS NOT NULL AND {window} AND i.line_total IS NOT NULL
-            AND json_extract(i.item_json,'$.line_total.status') <> 'inferred'
-            AND NOT EXISTS (SELECT 1 FROM json_each(r.review_json,'$.checks') c
-              WHERE json_extract(c.value,'$.status')='inconsistent'
-                AND json_extract(c.value,'$.name') LIKE 'Item ' || (i.position+1) || ':%')
-            GROUP BY r.currency,i.category ORDER BY r.currency,i.category""",
+            WHERE r.currency IS NOT NULL AND {window} AND {KNOWN_ITEM_SQL}
+            GROUP BY upper(r.currency),i.category ORDER BY upper(r.currency),i.category""",
                     params,
                 ),
             )

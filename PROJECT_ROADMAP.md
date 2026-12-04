@@ -14,7 +14,7 @@ After each phase, record the verification command or artifact, its observed resu
 | 8 | SQLite database and expense management | Persist receipts and line items, support search, filters, edits, confirmed deletion, and identify duplicates. | [Phase 8 verification](#phase-8-verification) |
 | 9 | Professional frontend development | Provide a working dashboard, guided scan and review, expense history and settings, with navigation for planned Analytics and Computer Vision Lab. | [Phase 9 verification](#phase-9-verification) |
 | 10 | Computer Vision Lab | Display actual intermediate images, OCR word boxes and confidence, processing timings, and beginner-friendly explanations. | [Phase 10 verification](#phase-10-verification) |
-| 11 | Analytics and report generation | Provide category and merchant summaries, trends, date filters, and CSV and Excel exports that reconcile with source records. | Pending. Export fixtures and report-to-database totals checks. |
+| 11 | Analytics and report generation | Provide category and merchant summaries, trends, date filters, and CSV and Excel exports that reconcile with source records. | [Phase 11 verification](#phase-11-verification) |
 | 12 | Dataset preparation | Curate documented receipt samples with usable permissions, ground truth, and reproducible evaluation splits. | Pending. Dataset manifest, consent or license notes, labels, and split validation. |
 | 13 | Automated testing, benchmarking and scientific evaluation | Measure CER, WER, merchant/date/total extraction accuracy, category accuracy, latency, and preprocessing ablations against documented ground truth. | Pending. Test and benchmark commands, raw results, configuration, and interpretation. |
 | 14 | Bonus features and quality improvements | Verify the agreed enhancements such as camera capture, plus robustness improvements on representative edge cases. | Pending. Acceptance tests and before/after evidence for the agreed scope. |
@@ -126,3 +126,13 @@ After each phase, record the verification command or artifact, its observed resu
 | Browser | Local Chrome verified lab acquisition, image controls, histograms, geometry and deskew, OCR, the pipeline, evidence downloads, guided demonstrations, reset and production handoff. The production workflow continued through OCR, review, categorization, an isolated SQLite save and Expense History. Checked at 1440, 1024, 768 and 390 px. |
 | Evaluation | [Ten measured synthetic comparisons](docs/phase10-experiments.md) include worse OCR results, rejected geometry and measured Hough deskew. They support development and viva demonstrations. |
 | Cost | The existing locked dependencies, local CPU and local browser were used. Hosted CI remains gated. |
+
+## Phase 11 verification
+
+| Check | Evidence |
+| --- | --- |
+| Baseline | Clean dev synchronized at `57f8b7d`. All 417 approved tests, Ruff, offline locked sync, live Tesseract, SQLite integrity, and Streamlit HTTP 200 passed. |
+| Financial accuracy | Independent synthetic totals matched across currencies and reports. Checks cover calendar periods, signed refunds, incomplete amounts, category scope and reconciliation. [Results and benchmarks](docs/phase11-verification.md) |
+| Application | Local Chrome verified filters, charts, comparisons, inventory, quality, CSV, XLSX, JSON and printable HTML. Production OCR/save/edit/delete updated Analytics. Lab state survived navigation. Layouts inspected at 1440, 1024, 768 and 390 px. |
+| Local verification | 458 tests passed, including all 417 approved tests. Ruff lint and formatting, locked offline sync and real OCR passed. |
+| Cost | Local SQLite, CPU and Chrome. OpenPyXL is free and locked. Hosted CI remains gated. |

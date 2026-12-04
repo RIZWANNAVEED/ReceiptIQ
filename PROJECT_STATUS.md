@@ -1,6 +1,6 @@
 # ReceiptIQ project status
 
-Stable main is at `7048448`. Phase 9 was approved at `d234db7`. Phase 10 is implemented on dev.
+Stable main is at `7048448`. Phase 10 was approved at `57f8b7d`. Phase 11 is implemented on dev.
 
 ## Verified functionality
 
@@ -30,4 +30,7 @@ Stable main is at `7048448`. Phase 9 was approved at `d234db7`. Phase 10 is impl
 - The interactive Computer Vision Lab reuses the production algorithms for pixel and histogram inspection, preprocessing, geometry, OCR and pipeline visualization. It adds guided viva demonstrations, stage timings and evidence exports. Lab sessions are independent of Scan Receipt and do not write database records.
 - [Phase 10 lab guide](docs/computer-vision-lab.md) · [Viva walkthrough](docs/computer-vision-viva.md) · [Measured experiments](docs/phase10-experiments.md)
 
-Phase 11 requires explicit approval.
+- Analytics reads exact reviewed financial data from SQLite, separates currencies and shows trends, item categories, merchants, payment methods, period comparisons, inventory expenses and data-quality findings.
+- Analytics exports CSV, OpenPyXL Excel, JSON and printable HTML. Its summary and detail scopes are explicit, and prepared reports are invalidated when the matching records change. [Analytics guide](docs/financial-analytics.md) · [Verification and benchmarks](docs/phase11-verification.md)
+
+Phase 12 requires explicit approval.

@@ -1,13 +1,14 @@
 """Dashboard, settings and honest links to upcoming project phases."""
 
 import sqlite3
-from datetime import date, timedelta
-from decimal import Decimal, localcontext
+from decimal import Decimal
 from html import escape
 
 import streamlit as st
 
 from receiptiq import ocr
+from receiptiq.analytics import preset_period, today_local
+from receiptiq.analytics_money import mean_money, money, ratio
 from receiptiq.category_rules import labels
 from receiptiq.category_view import render_settings
 from receiptiq.dashboard_data import snapshot
@@ -27,10 +28,6 @@ def ocr_check():
             )
         else:
             st.success(f"Tesseract {version} is ready with English language data.")
-
-
-def money(currency, value):
-    return f"{currency} {Decimal(value or '0'):,.2f}"
 
 
 def _spending(spending, currency):
@@ -73,7 +70,7 @@ def render_dashboard():
         + HERO
         + "</section>"
     )
-    quick, history, _ = st.columns([1, 1, 2])
+    quick, history, analytics, _ = st.columns([1, 1, 1, 1])
     quick.button(
         "Scan a receipt",
         type="primary",
@@ -87,17 +84,17 @@ def render_dashboard():
         on_click=navigate,
         args=("Expense History",),
     )
+    analytics.button(
+        "Open analytics", width="stretch", on_click=navigate, args=("Analytics",)
+    )
 
-    today = date.today()
-    periods = {
-        "All dates": (None, None),
-        "This month": (today.replace(day=1), today),
-        "Last 30 days": (today - timedelta(days=29), today),
-    }
+    today = today_local()
+    periods = ("All dates", "This month", "Last 30 days")
     st.subheader("Spending snapshot")
     period = st.selectbox("Spending period", periods)
     try:
-        data = snapshot(configured_path(), *periods[period])
+        window = preset_period("All time" if period == "All dates" else period, today)
+        data = snapshot(configured_path(), window.start, window.end)
     except (OSError, StorageError, sqlite3.Error):
         st.error(
             "Expense totals are unavailable. Open Expense History to check the local database."
@@ -131,17 +128,26 @@ def render_dashboard():
                 index=list(by_code).index("PKR") if "PKR" in by_code else 0,
             )
             amounts = by_code[code]
-            with localcontext() as ctx:
-                ctx.prec = 40
-                avg = Decimal(amounts["period_total"] or "0") / (
-                    amounts["period_count"] or 1
-                )
+            avg = (
+                ratio(Decimal(amounts["period_total"]), amounts["period_count"])
+                if amounts["period_count"]
+                else None
+            )
             totals = [
-                ("All recorded spending", money(code, amounts["total"])),
-                ("Selected period", money(code, amounts["period_total"])),
+                (
+                    "All recorded spending",
+                    money(code, amounts["total"] if amounts["priced"] else None),
+                ),
+                (
+                    "Selected period",
+                    money(
+                        code,
+                        amounts["period_total"] if amounts["period_count"] else None,
+                    ),
+                ),
                 (
                     "Average receipt in period",
-                    money(code, avg) if amounts["period_count"] else "—",
+                    mean_money(code, avg),
                 ),
             ]
             st.html(
@@ -236,26 +242,3 @@ def settings_page():
             "OCR runs locally. Saved receipt data and OCR evidence stay in the configured SQLite file. Original images stay in session memory. Backups and exports contain private receipt information. Usage statistics are disabled and processing uses no paid services."
         )
     render_settings()
-
-
-def upcoming(page):
-    st.header(page)
-    if page == "Analytics":
-        empty(
-            "Advanced analytics · Phase 11",
-            "The Dashboard shows current spending and categories from your saved receipts.",
-        )
-        st.button(
-            "Open dashboard", type="primary", on_click=navigate, args=("Dashboard",)
-        )
-    else:
-        empty(
-            "Computer Vision Lab · Phase 10",
-            "Use Scan Receipt to inspect the current detection, preprocessing, and OCR previews.",
-        )
-        st.button(
-            "Open Scan Receipt",
-            type="primary",
-            on_click=navigate,
-            args=("Scan Receipt",),
-        )

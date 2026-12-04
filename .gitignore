@@ -14,6 +14,10 @@ __pycache__/
 /data/
 /datasets/
 /exports/
+receiptiq-*.csv
+receiptiq-*.xlsx
+receiptiq-*.json
+receiptiq-printable-report.html
 *.sqlite
 *.sqlite3
 *.db
@@ -88,3 +92,12 @@ __pycache__/
 !/docs/examples/phase10-lab-1024.png
 !/docs/examples/phase10-lab-768.png
 !/docs/examples/phase10-lab-390.png
+
+# Phase 11 browser captures from the fictional test ledger
+!/docs/examples/phase11-overview.png
+!/docs/examples/phase11-categories.png
+!/docs/examples/phase11-comparison.png
+!/docs/examples/phase11-reports.png
+!/docs/examples/phase11-analytics-1024.png
+!/docs/examples/phase11-analytics-768.png
+!/docs/examples/phase11-analytics-390.png

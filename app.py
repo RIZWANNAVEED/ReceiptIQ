@@ -2,18 +2,22 @@
 
 import streamlit as st
 
+from receiptiq.analytics_view import render_analytics
 from receiptiq.frontend import navigation
+from receiptiq.lab_session import preserve_lab_controls
 from receiptiq.lab_view import render_lab
 from receiptiq.scan_page import render_scan_page
 from receiptiq.scan_session import preserve_scan_controls
 from receiptiq.storage_view import render_history
-from receiptiq.workspace_view import render_dashboard, settings_page, upcoming
+from receiptiq.workspace_view import render_dashboard, settings_page
 
 st.set_page_config(page_title="ReceiptIQ", layout="wide", initial_sidebar_state="auto")
 
 page = navigation()
 if page != "Scan Receipt":
     preserve_scan_controls()
+if page != "Computer Vision Lab":
+    preserve_lab_controls()
 if page == "Dashboard":
     render_dashboard()
 elif page == "Scan Receipt":
@@ -24,5 +28,5 @@ elif page == "Settings":
     settings_page()
 elif page == "Computer Vision Lab":
     render_lab()
-else:
-    upcoming(page)
+elif page == "Analytics":
+    render_analytics()

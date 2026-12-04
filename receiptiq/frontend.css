@@ -72,7 +72,7 @@
 .ri-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5rem),1fr)); gap:var(--ri-md); margin:.24rem 0 .6rem; }
 .ri-stat { min-width:0; background:var(--ri-paper); border:1px solid var(--ri-border); border-radius:var(--ri-radius); padding:var(--ri-lg); }
 .ri-stat span { color:var(--ri-muted); display:block; font-weight:600; font-size:.86rem; }
-.ri-stat strong { display:block; color:var(--ri-ink); font-size:clamp(1.23rem,2.35vw,1.84rem); font-weight:720; margin:.42rem 0; line-height:1.12; letter-spacing:-.043em; font-variant-numeric:tabular-nums; }
+.ri-stat strong { display:block; color:var(--ri-ink); font-size:clamp(1.23rem,2.35vw,1.84rem); font-weight:720; margin:.42rem 0; line-height:1.12; letter-spacing:-.043em; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
 .ri-stat small { color:var(--ri-muted); font-size:.78rem; }
 .ri-chip { display:inline-block; background:#eaf0ff; color:#203b96; padding:.21rem .59rem; border-radius:100px; font-size:.78rem; font-weight:660; }
 .ri-category-chips { display:flex; flex-wrap:wrap; gap:6px; margin-block:.25rem; }

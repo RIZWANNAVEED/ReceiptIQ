@@ -63,10 +63,11 @@ def configure(connection: sqlite3.Connection) -> sqlite3.Connection:
 
 
 @contextmanager
-def connect(path: Path):
+def connect(path: Path, *, readonly: bool = False):
     # Each operation owns its connection. A context-managed connection alone
     # would commit/rollback but would leave the underlying connection open.
-    with closing(sqlite3.connect(path, timeout=5)) as connection:
+    target = path.resolve().as_uri() + "?mode=ro" if readonly else path
+    with closing(sqlite3.connect(target, timeout=5, uri=readonly)) as connection:
         yield configure(connection)
 
 

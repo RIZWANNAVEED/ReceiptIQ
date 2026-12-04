@@ -160,3 +160,9 @@ The Dashboard reports saved spending per selected currency, lists recent receipt
 Open **Computer Vision Lab** in the sidebar. Choose a synthetic sample, upload a local JPEG or PNG, or explicitly offer your current image from **Scan Receipt**. Inspect pixels and histograms, change preprocessing and geometric parameters, compare actual results, and run local Tesseract on up to two profiles. **Complete Pipeline** shows the actual stages, failures and fallbacks. It offers optional OCR, extraction and category previews without saving records.
 
 Use **Guided viva demonstrations** for suggested samples and settings. The lab can export processed and comparison PNGs, histogram and timing CSVs, evidence JSON and recognized text. CER and WER require independently verified reference text. Lab state stays separate from Scan Receipt and the database. [Lab user guide and screenshots](docs/computer-vision-lab.md) · [Viva guide](docs/computer-vision-viva.md) · [Measured examples](docs/phase10-experiments.md)
+
+## Analyze and report saved spending
+
+Open **Analytics**, choose one currency and a transaction-date preset, then refine the selection under **More filters**. View daily through yearly trends, item categories, merchants, payment methods, comparisons, inventory expenses, and missing or inconsistent data. Category filters limit category spending to matching item lines. Receipt grand totals and tax, discounts, service charges, and unallocated amounts remain visible separately.
+
+In **Reports**, prepare and download a CSV, Excel workbook, JSON, or printable HTML summary. Use your browser's Print dialog to save the HTML as a PDF. All matching records contribute to summaries. Detailed Analytics exports allow up to 250 receipts, 5,000 items and 8 MiB. [Analytics guide and viva questions](docs/financial-analytics.md) · [Measured correctness, performance and screenshots](docs/phase11-verification.md)
