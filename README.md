@@ -4,7 +4,13 @@
 
 Rizwan Naveed · BCSF22M546 · Undergraduate Computer Vision project
 
-ReceiptIQ is a Windows local web application for turning receipt images into expense records. The planned workflow uses OpenCV for image processing, Tesseract for text recognition, and configurable rules for parsing and categorization. The default currency is Pakistani Rupees (PKR).
+ReceiptIQ is a local Windows application for turning receipt photos into reviewed expense records. OpenCV corrects perspective and prepares images for pretrained Tesseract OCR. A rule-based pipeline extracts fields, identifies line items and suggests categories. The default currency is Pakistani rupees (PKR).
+
+[Technical report PDF](docs/final/ReceiptIQ_Technical_Report.pdf) · [Editable report](docs/final/ReceiptIQ_Technical_Report.docx) · [Installation](docs/INSTALLATION.md) · [User guide](docs/USER_GUIDE.md) · [Developer guide](docs/DEVELOPER_GUIDE.md) · [Classroom demo](docs/DEMO_GUIDE.md)
+
+![ReceiptIQ analytics using fictional expenses](docs/examples/phase15-overview.png)
+
+The application runs on Python 3.12 with OpenCV, NumPy, Pillow, Tesseract, Streamlit, SQLite and OpenPyXL. The [architecture diagrams](docs/diagrams/README.md) follow image acquisition through confirmed storage. The [requirements matrix](docs/REQUIREMENTS_TRACEABILITY.md) maps these capabilities to code and tests.
 
 ReceiptIQ opens to a currency-aware dashboard. It supports guided image acquisition, preprocessing, boundary correction, local Tesseract OCR, structured review, categorization, and SQLite expense history. The [project roadmap](PROJECT_ROADMAP.md) tracks the remaining work.
 

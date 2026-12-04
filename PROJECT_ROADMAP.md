@@ -18,7 +18,7 @@ After each phase, record the verification command or artifact, its observed resu
 | 12 | Dataset preparation | Curate documented receipt samples with usable permissions, ground truth, and reproducible evaluation splits. | [Phase 12 verification](#phase-12-verification) |
 | 13 | Automated testing, benchmarking and scientific evaluation | Measure CER, WER, merchant/date/total extraction accuracy, category accuracy, latency, and preprocessing ablations against documented ground truth. | [Phase 13 verification](#phase-13-verification) |
 | 14 | Bonus features and quality improvements | Improve OCR, extraction and categorization using measured evidence. Verify Quick Scan, batch review, monthly budgets and an isolated demonstration. | [Phase 14 verification](#phase-14-verification) |
-| 15 | Technical report and documentation | Deliver the README, technical report, architecture diagrams, installation and user guides, algorithm explanations, evaluation results, actual screenshots, and demonstration guide. | Pending. Documentation review and a walkthrough against the running application. |
+| 15 | Technical report and documentation | Deliver the README, technical report, architecture diagrams, installation and user guides, algorithm explanations, evaluation results, actual screenshots, and demonstration guide. | [Phase 15 verification](#phase-15-verification) |
 | 16 | Final GitHub submission and stable release | Verify a clean Windows installation, passing CI, release notes, and a tagged GitHub submission. | Pending. Clean-install log, successful CI run, and release link. |
 | 17 | Viva preparation and project understanding | Prepare at least 50 project-specific questions and answers and rehearse the pipeline, algorithm choices, measured results, and limitations. | Pending. Reviewed viva guide and completed demonstration rehearsal. |
 
@@ -166,3 +166,12 @@ After each phase, record the verification command or artifact, its observed resu
 | Product workflows | [Phase 14 guide](docs/phase14-improvements.md) covers Quick Scan, Advanced Scan, independent batch review, budgets, demonstration isolation, migration, security and privacy. |
 | Local verification | 524 tests, offline locked sync, Ruff lint and format, real Tesseract and HTTP 200. Local Chrome verified the scan-to-report path, mixed batch with one explicit save, budget persistence and isolated demonstration. Responsive checks covered 1440, 1024, 768 and 390 px. |
 | Scope | Local CPU workflows and aggregate-only results. Hosted runners remain gated. Phase 15 is pending explicit approval. |
+
+## Phase 15 verification
+
+| Area | Evidence |
+| --- | --- |
+| Approved baseline | Phase 14 application `3b552d8`; Phase 13 evidence `62e9c31`. The original scientific data and results were retained. |
+| Report and documentation | [Final package](docs/final/README.md), [nine architecture and workflow diagrams](docs/diagrams/README.md), [requirements traceability](docs/REQUIREMENTS_TRACEABILITY.md) and [verified fictional screenshots](docs/SCREENSHOT_CATALOG.md). |
+| Local verification | 524 passing tests, offline locked sync, clean Ruff lint and format, genuine Tesseract, Streamlit HTTP 200 and local headless Chrome. |
+| Scope | Documentation on dev. Phase 16 awaits explicit approval. |

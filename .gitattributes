@@ -1,2 +1,6 @@
 # Preserve byte-level identities of frozen evaluation manifests across checkouts.
 evaluation/manifests/*.json text eol=lf
+
+# Final report artifacts are binary and must retain exact bytes.
+docs/final/*.pdf binary
+docs/final/*.docx binary

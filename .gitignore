@@ -122,3 +122,17 @@ receiptiq-printable-report.html
 !/docs/examples/phase14-budgets.png
 !/docs/examples/phase14-budgets-390.png
 !/docs/examples/phase14-demo.png
+
+# Editable academic diagrams and verified synthetic documentation screenshots
+!/docs/diagrams/*.png
+!/docs/examples/phase15-upload.png
+!/docs/examples/phase15-geometry.png
+!/docs/examples/phase15-preprocess.png
+!/docs/examples/phase15-review.png
+!/docs/examples/phase15-assignment.png
+!/docs/examples/phase15-history.png
+!/docs/examples/phase15-overview.png
+!/docs/examples/phase15-reports.png
+!/docs/examples/phase15-lab.png
+!/docs/examples/phase15-settings-390.png
+!/docs/examples/phase15-analytics-390.png

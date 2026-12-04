@@ -42,4 +42,7 @@ Stable main is at `7048448`. Phase 13 was approved at `62e9c31`. Phase 14 is imp
 - Quick Scan compares up to three OCR inputs and uses the shared review editor. Batch supports up to ten sequential receipts with independent status and explicit saves. Monthly budgets use SQLite schema v3 and exact Decimal calculations. University Demonstration runs on synthetic receipts and an isolated ledger. [Phase 14 guide](docs/phase14-improvements.md)
 - Phase 14 retains the original evidence and publishes [repeated and fresh synthetic measurements](docs/phase14-evaluation.md), including slower Quick Scan processing and weak CORD structured extraction. The original detector and original OCR ranking are still in use.
 
-Phase 15 requires explicit approval.
+- Phase 15 documents the verified Phase 14 application in [the 33-page technical report](docs/final/ReceiptIQ_Technical_Report.pdf), editable Word, and the [user and developer guides](docs/DEVELOPER_GUIDE.md). The original Phase 13 and repeated/fresh Phase 14 results remain archived separately.
+- Local regression passed 524 tests, locked offline sync, Ruff lint and format, English Tesseract, Streamlit health and a new local browser run on fictional receipts. [Testing summary](docs/TESTING_SUMMARY.md) · [Screenshot catalog](docs/SCREENSHOT_CATALOG.md)
+
+Phase 16 requires explicit approval.
