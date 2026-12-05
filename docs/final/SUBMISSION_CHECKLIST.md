@@ -7,7 +7,7 @@
 | Project | Smart Receipt & Expense Categorizer (ReceiptIQ) |
 | Repository | [Private ReceiptIQ repository](https://github.com/RIZWANNAVEED/ReceiptIQ) |
 | Main | [Final main branch](https://github.com/RIZWANNAVEED/ReceiptIQ/tree/main) |
-| Final pull request | [Phase 16 pull request](https://github.com/RIZWANNAVEED/ReceiptIQ/pulls?q=is%3Apr+head%3Adev+base%3Amain) |
+| Final pull request | [Phase 16 pull request](https://github.com/RIZWANNAVEED/ReceiptIQ/pull/1) |
 | Release | [ReceiptIQ v1.0.0](https://github.com/RIZWANNAVEED/ReceiptIQ/releases/tag/v1.0.0) |
 | Final commit | [Immutable release commit](https://github.com/RIZWANNAVEED/ReceiptIQ/commit/v1.0.0). Read its full SHA with `git rev-parse "v1.0.0^{commit}"`. The release notes also record the full merge SHA. |
 | Technical report | [33-page PDF](ReceiptIQ_Technical_Report.pdf), [editable DOCX](ReceiptIQ_Technical_Report.docx) |
