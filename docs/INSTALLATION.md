@@ -5,8 +5,9 @@ Use 64-bit Windows 11, a local browser, Git, uv, Python 3.12 and Tesseract 5 wit
 Install [Git for Windows](https://git-scm.com/download/win) and [uv](https://docs.astral.sh/uv/getting-started/installation/) if needed. Install Tesseract using the [upstream Windows guidance](https://tesseract-ocr.github.io/tessdoc/Installation.html) and include eng.traineddata. Use a project-drive location where practical. Tesseract must be accessible by TESSERACT_CMD, .tools/tesseract/tesseract.exe, or PATH.
 
 ```powershell
-git clone --branch dev https://github.com/RIZWANNAVEED/ReceiptIQ.git
+git clone --branch main https://github.com/RIZWANNAVEED/ReceiptIQ.git
 Set-Location ReceiptIQ
+git switch --detach v1.0.0
 $env:UV_CACHE_DIR = Join-Path $PWD.Path '.uv-cache'
 $env:UV_PYTHON_INSTALL_DIR = Join-Path $PWD.Path '.tools\python'
 uv sync --locked --python 3.12

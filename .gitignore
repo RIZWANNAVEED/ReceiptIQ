@@ -136,3 +136,11 @@ receiptiq-printable-report.html
 !/docs/examples/phase15-lab.png
 !/docs/examples/phase15-settings-390.png
 !/docs/examples/phase15-analytics-390.png
+
+# Final release screenshots use synthetic receipt data only
+!/docs/examples/phase16-dashboard.png
+!/docs/examples/phase16-quick.png
+!/docs/examples/phase16-batch.png
+!/docs/examples/phase16-reports.png
+!/docs/examples/phase16-analytics-390.png
+!/docs/examples/phase16-budgets-390.png

@@ -19,7 +19,7 @@ After each phase, record the verification command or artifact, its observed resu
 | 13 | Automated testing, benchmarking and scientific evaluation | Measure CER, WER, merchant/date/total extraction accuracy, category accuracy, latency, and preprocessing ablations against documented ground truth. | [Phase 13 verification](#phase-13-verification) |
 | 14 | Bonus features and quality improvements | Improve OCR, extraction and categorization using measured evidence. Verify Quick Scan, batch review, monthly budgets and an isolated demonstration. | [Phase 14 verification](#phase-14-verification) |
 | 15 | Technical report and documentation | Deliver the README, technical report, architecture diagrams, installation and user guides, algorithm explanations, evaluation results, actual screenshots, and demonstration guide. | [Phase 15 verification](#phase-15-verification) |
-| 16 | Final GitHub submission and stable release | Verify a clean Windows installation, passing CI, release notes, and a tagged GitHub submission. | Pending. Clean-install log, successful CI run, and release link. |
+| 16 | Final GitHub submission and stable release | Verify installation from a disposable clone, local quality gates, release notes, and a tagged GitHub submission. | [Phase 16 verification](#phase-16-verification) |
 | 17 | Viva preparation and project understanding | Prepare at least 50 project-specific questions and answers and rehearse the pipeline, algorithm choices, measured results, and limitations. | Pending. Reviewed viva guide and completed demonstration rehearsal. |
 
 ## Phase 1 verification
@@ -175,3 +175,7 @@ After each phase, record the verification command or artifact, its observed resu
 | Report and documentation | [Final package](docs/final/README.md), [nine architecture and workflow diagrams](docs/diagrams/README.md), [requirements traceability](docs/REQUIREMENTS_TRACEABILITY.md) and [verified fictional screenshots](docs/SCREENSHOT_CATALOG.md). |
 | Local verification | 524 passing tests, offline locked sync, clean Ruff lint and format, genuine Tesseract, Streamlit HTTP 200 and local headless Chrome. |
 | Scope | Documentation on dev. Phase 16 awaits explicit approval. |
+
+## Phase 16 verification
+
+See [release verification](docs/final/RELEASE_VERIFICATION.md) and the [submission checklist](docs/final/SUBMISSION_CHECKLIST.md). Phase 17 awaits explicit approval.

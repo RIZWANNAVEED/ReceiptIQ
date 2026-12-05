@@ -1,6 +1,6 @@
 # ReceiptIQ project status
 
-Stable main is at `7048448`. Phase 13 was approved at `62e9c31`. Phase 14 is implemented on dev.
+The stable submission snapshot is identified by the `v1.0.0` release tag. Phase 15 was approved at `2fb62c5`.
 
 ## Verified functionality
 
@@ -45,4 +45,6 @@ Stable main is at `7048448`. Phase 13 was approved at `62e9c31`. Phase 14 is imp
 - Phase 15 documents the verified Phase 14 application in [the 33-page technical report](docs/final/ReceiptIQ_Technical_Report.pdf), editable Word, and the [user and developer guides](docs/DEVELOPER_GUIDE.md). The original Phase 13 and repeated/fresh Phase 14 results remain archived separately.
 - Local regression passed 524 tests, locked offline sync, Ruff lint and format, English Tesseract, Streamlit health and a new local browser run on fictional receipts. [Testing summary](docs/TESTING_SUMMARY.md) · [Screenshot catalog](docs/SCREENSHOT_CATALOG.md)
 
-Phase 16 requires explicit approval.
+- The v1.0.0 submission package includes [release verification](docs/final/RELEASE_VERIFICATION.md), the [submission checklist](docs/final/SUBMISSION_CHECKLIST.md), and the [viva handoff](docs/final/VIVA_HANDOFF.md).
+
+Phase 17 requires explicit approval.

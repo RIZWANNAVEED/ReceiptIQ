@@ -14,6 +14,8 @@ The application runs on Python 3.12 with OpenCV, NumPy, Pillow, Tesseract, Strea
 
 ReceiptIQ opens to a currency-aware dashboard. It supports guided image acquisition, preprocessing, boundary correction, local Tesseract OCR, structured review, categorization, and SQLite expense history. The [project roadmap](PROJECT_ROADMAP.md) tracks the remaining work.
 
+[v1.0.0 release](https://github.com/RIZWANNAVEED/ReceiptIQ/releases/tag/v1.0.0) · [Submission checklist](docs/final/SUBMISSION_CHECKLIST.md) · [Final verification](docs/final/RELEASE_VERIFICATION.md)
+
 ## Windows setup
 
 Run the following in PowerShell from the repository root. Use an existing Python 3.12 installation if you have one. To install Python on the project drive, set the local uv directories shown below and run `uv python install --no-bin 3.12` before syncing.
