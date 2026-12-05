@@ -1,11 +1,12 @@
 [project]
 name = "receiptiq"
-version = "0.1.0"
+version = "1.0.0"
 description = "Smart Receipt & Expense Categorizer"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "numpy",
     "opencv-python-headless",
+    "openpyxl>=3.1.5,<4",
     "pillow",
     "pytesseract",
     "streamlit",

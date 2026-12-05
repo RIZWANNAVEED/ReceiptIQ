@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="430" viewBox="0 0 1140 430">
+<rect width="100%" height="100%" fill="white"/>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#315981"/></marker></defs>
+<text x="26" y="54.400000000000006" font-family="Segoe UI, sans-serif" font-size="38" text-anchor="start" fill="#11324f">OCR and structured extraction</text>
+<rect x="22" y="99" width="336" height="98" rx="12" fill="#edf5fa" stroke="#9ab8cf" stroke-width="2"/>
+<text x="190.0" y="136.2" font-family="Segoe UI, sans-serif" font-size="24" text-anchor="middle" fill="#11324f">Candidate generation</text>
+<text x="190.0" y="166.0" font-family="Segoe UI, sans-serif" font-size="15" text-anchor="middle" fill="#2c536b">Original  •  corrected  •  enhanced</text>
+<rect x="402" y="99" width="336" height="98" rx="12" fill="#edf5fa" stroke="#9ab8cf" stroke-width="2"/>
+<text x="570.0" y="136.2" font-family="Segoe UI, sans-serif" font-size="24" text-anchor="middle" fill="#11324f">Tesseract process</text>
+<text x="570.0" y="166.0" font-family="Segoe UI, sans-serif" font-size="15" text-anchor="middle" fill="#2c536b">English  •  OEM 1  •  bounded timeout</text>
+<rect x="782" y="99" width="336" height="98" rx="12" fill="#edf5fa" stroke="#9ab8cf" stroke-width="2"/>
+<text x="950.0" y="136.2" font-family="Segoe UI, sans-serif" font-size="24" text-anchor="middle" fill="#11324f">OCR evidence</text>
+<text x="950.0" y="166.0" font-family="Segoe UI, sans-serif" font-size="15" text-anchor="middle" fill="#2c536b">Word boxes  •  text  •  confidence</text>
+<rect x="782" y="267" width="336" height="98" rx="12" fill="#edf5fa" stroke="#9ab8cf" stroke-width="2"/>
+<text x="950.0" y="304.2" font-family="Segoe UI, sans-serif" font-size="24" text-anchor="middle" fill="#11324f">Parser</text>
+<text x="950.0" y="334.0" font-family="Segoe UI, sans-serif" font-size="15" text-anchor="middle" fill="#2c536b">Geometry  •  identifiers  •  exact decimals</text>
+<rect x="402" y="267" width="336" height="98" rx="12" fill="#edf5fa" stroke="#9ab8cf" stroke-width="2"/>
+<text x="570.0" y="304.2" font-family="Segoe UI, sans-serif" font-size="24" text-anchor="middle" fill="#11324f">Review</text>
+<text x="570.0" y="334.0" font-family="Segoe UI, sans-serif" font-size="15" text-anchor="middle" fill="#2c536b">Correct fields and verify reconciliation</text>
+<rect x="22" y="267" width="336" height="98" rx="12" fill="#edf5fa" stroke="#9ab8cf" stroke-width="2"/>
+<text x="190.0" y="304.2" font-family="Segoe UI, sans-serif" font-size="24" text-anchor="middle" fill="#11324f">Confirmed draft</text>
+<text x="190.0" y="334.0" font-family="Segoe UI, sans-serif" font-size="15" text-anchor="middle" fill="#2c536b">Export JSON or choose to save</text>
+<line x1="360" y1="147" x2="396" y2="147" stroke="#315981" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="740" y1="147" x2="776" y2="147" stroke="#315981" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="950" y1="201" x2="950" y2="260" stroke="#315981" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="777" y1="316" x2="744" y2="316" stroke="#315981" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="397" y1="316" x2="364" y2="316" stroke="#315981" stroke-width="3" marker-end="url(#arrow)"/>
+</svg>

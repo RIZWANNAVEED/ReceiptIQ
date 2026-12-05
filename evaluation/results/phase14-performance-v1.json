@@ -1,0 +1,156 @@
+{
+  "batch_six": {
+    "max": 8879.0275,
+    "mean": 8070.004133333334,
+    "median": 7765.524,
+    "min": 7565.4609,
+    "n": 3,
+    "p90": 8656.3268,
+    "p95": 8767.67715
+  },
+  "batch_three": {
+    "max": 4022.7241,
+    "mean": 3976.3337,
+    "median": 3971.6615,
+    "min": 3934.6155,
+    "n": 3,
+    "p90": 4012.51158,
+    "p95": 4017.61784
+  },
+  "perceptual_hash_probe": {
+    "different_synthetic_receipt_hamming_distances": [
+      21,
+      16,
+      7,
+      3,
+      15,
+      25,
+      24,
+      22,
+      6,
+      17,
+      15,
+      21,
+      6,
+      18,
+      16
+    ],
+    "pairs_within_four": {
+      "different": 1,
+      "same": 12
+    },
+    "same_image_hamming_distances": {
+      "recompressed": [
+        1,
+        0,
+        1,
+        2,
+        0,
+        0
+      ],
+      "resized": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "protocol": "phase14-performance-v1",
+  "quick_scan_one": {
+    "max": 1421.9891,
+    "mean": 1337.5028,
+    "median": 1307.795,
+    "min": 1282.7243,
+    "n": 3,
+    "p90": 1399.15028,
+    "p95": 1410.56969
+  },
+  "storage_and_reporting": {
+    "analytics_summary": {
+      "max": 170.5873,
+      "mean": 163.10483333333335,
+      "median": 165.8282,
+      "min": 152.899,
+      "n": 3,
+      "p90": 169.63548,
+      "p95": 170.11139
+    },
+    "budget_summary": {
+      "max": 15.173,
+      "mean": 14.7933,
+      "median": 14.6068,
+      "min": 14.6001,
+      "n": 3,
+      "p90": 15.05976,
+      "p95": 15.11638
+    },
+    "csv_summary": {
+      "max": 0.5506,
+      "mean": 0.4488,
+      "median": 0.4157,
+      "min": 0.3801,
+      "n": 3,
+      "p90": 0.52362,
+      "p95": 0.53711
+    },
+    "dashboard_snapshot": {
+      "max": 36.9877,
+      "mean": 36.90846666666667,
+      "median": 36.9065,
+      "min": 36.8312,
+      "n": 3,
+      "p90": 36.97146,
+      "p95": 36.97958
+    },
+    "distinct_image_transaction_lookup": {
+      "max": 0.8744,
+      "mean": 0.8384666666666667,
+      "median": 0.8296,
+      "min": 0.8114,
+      "n": 3,
+      "p90": 0.86544,
+      "p95": 0.8699199999999999
+    },
+    "duplicate_lookup": {
+      "max": 1.1521,
+      "mean": 0.9856666666666666,
+      "median": 0.9699,
+      "min": 0.835,
+      "n": 3,
+      "p90": 1.1156599999999999,
+      "p95": 1.13388
+    },
+    "json_details": {
+      "max": 6.7263,
+      "mean": 5.791833333333334,
+      "median": 6.4668,
+      "min": 4.1824,
+      "n": 3,
+      "p90": 6.6744,
+      "p95": 6.70035
+    },
+    "ledger_records": 1000,
+    "printable_summary": {
+      "max": 1.1174,
+      "mean": 0.9904999999999999,
+      "median": 0.9303,
+      "min": 0.9238,
+      "n": 3,
+      "p90": 1.07998,
+      "p95": 1.09869
+    },
+    "xlsx_details": {
+      "max": 334.2182,
+      "mean": 269.8239,
+      "median": 259.5992,
+      "min": 215.6543,
+      "n": 3,
+      "p90": 319.2944,
+      "p95": 326.7563
+    }
+  },
+  "units": "milliseconds; three warmed repetitions per operation"
+}

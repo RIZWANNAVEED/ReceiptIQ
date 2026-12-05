@@ -1,0 +1,246 @@
+[
+  {
+    "fixture": "straight",
+    "eligible": true,
+    "status": "success",
+    "corner_error_px": 5.0,
+    "normalized_error": 0.004540766091864998,
+    "iou": 0.981651376146789,
+    "score": 0.924701516586958,
+    "timings_ms": {
+      "preparation": 7.4317,
+      "contours": 1.3949,
+      "candidates": 38.1819,
+      "perspective": 3.7844,
+      "deskew": 0.0,
+      "total": 51.9583
+    },
+    "warnings": []
+  },
+  {
+    "fixture": "rotated",
+    "eligible": true,
+    "status": "success",
+    "corner_error_px": 0.75,
+    "normalized_error": 0.0006811149137797498,
+    "iou": 0.9956189223712362,
+    "score": 0.9108313807361722,
+    "timings_ms": {
+      "preparation": 2.2896,
+      "contours": 1.3125,
+      "candidates": 29.3324,
+      "perspective": 4.3906,
+      "deskew": 0.0,
+      "total": 39.1508
+    },
+    "warnings": []
+  },
+  {
+    "fixture": "perspective",
+    "eligible": true,
+    "status": "success",
+    "corner_error_px": 3.1018295288085938,
+    "normalized_error": 0.0028169364694319294,
+    "iou": 0.9901214092774577,
+    "score": 0.9410617711874693,
+    "timings_ms": {
+      "preparation": 2.0663,
+      "contours": 1.0748,
+      "candidates": 31.6668,
+      "perspective": 2.5676,
+      "deskew": 0.0,
+      "total": 38.5956
+    },
+    "warnings": []
+  },
+  {
+    "fixture": "long-narrow",
+    "eligible": true,
+    "status": "success",
+    "corner_error_px": 0.3535533845424652,
+    "normalized_error": 0.0003210806440389065,
+    "iou": 0.9969025378926913,
+    "score": 0.8524619920089503,
+    "timings_ms": {
+      "preparation": 2.0094,
+      "contours": 1.0423,
+      "candidates": 28.8592,
+      "perspective": 1.8766,
+      "deskew": 0.0,
+      "total": 34.8902
+    },
+    "warnings": []
+  },
+  {
+    "fixture": "textured",
+    "eligible": true,
+    "status": "success",
+    "corner_error_px": 0.6035534143447876,
+    "normalized_error": 0.0005481189756972315,
+    "iou": 0.9965284542349807,
+    "score": 0.9249515632063947,
+    "timings_ms": {
+      "preparation": 2.1723,
+      "contours": 1.3992,
+      "candidates": 31.0351,
+      "perspective": 2.1466,
+      "deskew": 0.0,
+      "total": 39.1514
+    },
+    "warnings": []
+  },
+  {
+    "fixture": "uneven-lighting",
+    "eligible": true,
+    "status": "success",
+    "corner_error_px": 3.1018295288085938,
+    "normalized_error": 0.0028169364694319294,
+    "iou": 0.9901214092774577,
+    "score": 0.9409577880769937,
+    "timings_ms": {
+      "preparation": 2.6983,
+      "contours": 1.2467,
+      "candidates": 32.5654,
+      "perspective": 2.7485,
+      "deskew": 0.0,
+      "total": 40.4548
+    },
+    "warnings": []
+  },
+  {
+    "fixture": "shadow",
+    "eligible": true,
+    "status": "success",
+    "corner_error_px": 5.0,
+    "normalized_error": 0.004540766091864998,
+    "iou": 0.981651376146789,
+    "score": 0.9253181630642336,
+    "timings_ms": {
+      "preparation": 2.1858,
+      "contours": 1.1577,
+      "candidates": 32.7666,
+      "perspective": 2.1706,
+      "deskew": 0.0,
+      "total": 39.4403
+    },
+    "warnings": []
+  },
+  {
+    "fixture": "partial",
+    "eligible": false,
+    "status": "fallback",
+    "corner_error_px": null,
+    "normalized_error": null,
+    "iou": null,
+    "score": null,
+    "timings_ms": {
+      "preparation": 2.079,
+      "contours": 1.2891,
+      "candidates": 0.0044,
+      "perspective": 0.0,
+      "deskew": 0.0,
+      "total": 4.4181
+    },
+    "warnings": [
+      "Automatic boundary detection found no reliable quadrilateral. The original normalized image is retained."
+    ]
+  },
+  {
+    "fixture": "weak-contrast",
+    "eligible": true,
+    "status": "fallback",
+    "corner_error_px": null,
+    "normalized_error": null,
+    "iou": null,
+    "score": null,
+    "timings_ms": {
+      "preparation": 1.9415,
+      "contours": 1.0356,
+      "candidates": 0.0048,
+      "perspective": 0.0,
+      "deskew": 0.0,
+      "total": 4.1688
+    },
+    "warnings": [
+      "Automatic boundary detection found no reliable quadrilateral. The original normalized image is retained."
+    ]
+  },
+  {
+    "fixture": "distractors",
+    "eligible": true,
+    "status": "success",
+    "corner_error_px": 5.2624688148498535,
+    "normalized_error": 0.00477912799079344,
+    "iou": 0.9791257253384913,
+    "score": 0.9088579816060421,
+    "timings_ms": {
+      "preparation": 1.9514,
+      "contours": 1.2049,
+      "candidates": 60.4725,
+      "perspective": 2.1659,
+      "deskew": 0.0,
+      "total": 67.182
+    },
+    "warnings": []
+  },
+  {
+    "fixture": "fills-frame",
+    "eligible": false,
+    "status": "fallback",
+    "corner_error_px": null,
+    "normalized_error": null,
+    "iou": null,
+    "score": null,
+    "timings_ms": {
+      "preparation": 2.4227,
+      "contours": 3.3812,
+      "candidates": 0.0083,
+      "perspective": 0.0,
+      "deskew": 0.0,
+      "total": 7.3474
+    },
+    "warnings": [
+      "Automatic boundary detection found no reliable quadrilateral. The original normalized image is retained."
+    ]
+  },
+  {
+    "fixture": "no-receipt",
+    "eligible": false,
+    "status": "fallback",
+    "corner_error_px": null,
+    "normalized_error": null,
+    "iou": null,
+    "score": null,
+    "timings_ms": {
+      "preparation": 2.2475,
+      "contours": 1.5954,
+      "candidates": 0.4883,
+      "perspective": 0.0,
+      "deskew": 0.0,
+      "total": 5.9407
+    },
+    "warnings": [
+      "Automatic boundary detection found no reliable quadrilateral. The original normalized image is retained."
+    ]
+  },
+  {
+    "fixture": "ambiguous",
+    "eligible": false,
+    "status": "fallback",
+    "corner_error_px": null,
+    "normalized_error": null,
+    "iou": null,
+    "score": null,
+    "timings_ms": {
+      "preparation": 2.2121,
+      "contours": 2.1651,
+      "candidates": 63.7645,
+      "perspective": 0.0,
+      "deskew": 0.0,
+      "total": 69.5659
+    },
+    "warnings": [
+      "Multiple plausible boundaries have similar geometric scores. The original normalized image is retained."
+    ]
+  }
+]

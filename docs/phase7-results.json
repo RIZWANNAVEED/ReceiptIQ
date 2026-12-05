@@ -1,0 +1,5554 @@
+{
+  "clean/basic": {
+    "accuracy": 0.8823529411764706,
+    "macro_f1": 0.9044444444444444,
+    "weighted_f1": 0.8833333333333334,
+    "other_rate": 0.20588235294117646,
+    "missing_rate": 0.0,
+    "detail": {
+      "groceries": {
+        "support": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "food_dining": {
+        "support": 3,
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1": 0.5
+      },
+      "transportation": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "education": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "inventory": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666
+      },
+      "utilities": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "healthcare": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "office_supplies": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "software_subscriptions": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "clothing_footwear": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "household": {
+        "support": 3,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8
+      },
+      "entertainment": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "personal_care": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "travel": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "other": {
+        "support": 3,
+        "precision": 0.42857142857142855,
+        "recall": 1.0,
+        "f1": 0.6
+      }
+    },
+    "matrix": {
+      "groceries": {
+        "groceries": 3,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "food_dining": {
+        "groceries": 0,
+        "food_dining": 1,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 2,
+        "missing": 0
+      },
+      "transportation": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 2,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "education": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 2,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "inventory": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 1,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 1,
+        "missing": 0
+      },
+      "utilities": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 2,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "healthcare": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 2,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "office_supplies": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 2,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "software_subscriptions": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 2,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "clothing_footwear": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 2,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "household": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 2,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 1,
+        "missing": 0
+      },
+      "entertainment": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 2,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "personal_care": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 2,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "travel": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 2,
+        "other": 0,
+        "missing": 0
+      },
+      "other": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 3,
+        "missing": 0
+      }
+    },
+    "outcomes": [
+      {
+        "fixture": "grocer.png",
+        "description": "Yogurt tub",
+        "category": "groceries",
+        "observed": "Yogurt tub",
+        "predicted": "groceries",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "NOTE BOOK pack",
+        "category": "education",
+        "observed": "NOTE BOOK pack",
+        "predicted": "education",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Printer-Paper ream",
+        "category": "office_supplies",
+        "observed": "Printer-Paper ream",
+        "predicted": "office_supplies",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Cleaning spray",
+        "category": "household",
+        "observed": "Cleaning spray",
+        "predicted": "household",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Shampoo bottle",
+        "category": "personal_care",
+        "observed": "Shampoo bottle",
+        "predicted": "personal_care",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Sneakers",
+        "category": "clothing_footwear",
+        "observed": "Sneakers",
+        "predicted": "clothing_footwear",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Sneakers for resale",
+        "category": "inventory",
+        "observed": "Sneakers for resale",
+        "predicted": "other",
+        "status": "ambiguous"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Atlas X9",
+        "category": "other",
+        "observed": "Atlas",
+        "predicted": "other",
+        "status": "no_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Cinema ticket",
+        "category": "entertainment",
+        "observed": "Cinema ticket",
+        "predicted": "entertainment",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Electricity bill",
+        "category": "utilities",
+        "observed": "Electricity bill",
+        "predicted": "utilities",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Chef special",
+        "category": "food_dining",
+        "observed": "Chef special",
+        "predicted": "other",
+        "status": "no_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Pizza slice",
+        "category": "food_dining",
+        "observed": "Pizza slice",
+        "predicted": "food_dining",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Bandage roll",
+        "category": "healthcare",
+        "observed": "Bandage roll",
+        "predicted": "healthcare",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Hotel stay",
+        "category": "travel",
+        "observed": "Hotel stay",
+        "predicted": "travel",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Software license",
+        "category": "software_subscriptions",
+        "observed": "Software license",
+        "predicted": "software_subscriptions",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Taxi fare",
+        "category": "transportation",
+        "observed": "Taxi fare",
+        "predicted": "transportation",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Carpet runner",
+        "category": "household",
+        "observed": "Carpet runner",
+        "predicted": "household",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Textbook",
+        "category": "education",
+        "observed": "Textbook",
+        "predicted": "education",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Petrol",
+        "category": "transportation",
+        "observed": "Petrol",
+        "predicted": "transportation",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Mogul X2",
+        "category": "food_dining",
+        "observed": "Mogul",
+        "predicted": "other",
+        "status": "no_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Basmatirice bag",
+        "category": "groceries",
+        "observed": "Basmatirice bag",
+        "predicted": "groceries",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Detergemt refill",
+        "category": "household",
+        "observed": "Detergemt refill",
+        "predicted": "other",
+        "status": "no_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Airfare voucher",
+        "category": "travel",
+        "observed": "Airfare voucher",
+        "predicted": "travel",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Movie ticket",
+        "category": "entertainment",
+        "observed": "Movie ticket",
+        "predicted": "entertainment",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Wholesale stock labels",
+        "category": "inventory",
+        "observed": "Wholesale stock labels",
+        "predicted": "inventory",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Ink cartridge",
+        "category": "office_supplies",
+        "observed": "Ink cartridge",
+        "predicted": "office_supplies",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Cloud storage",
+        "category": "software_subscriptions",
+        "observed": "Cloud storage",
+        "predicted": "software_subscriptions",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Internet bill",
+        "category": "utilities",
+        "observed": "Internet bill",
+        "predicted": "utilities",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Toothpaste",
+        "category": "personal_care",
+        "observed": "Toothpaste",
+        "predicted": "personal_care",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Medicine pack",
+        "category": "healthcare",
+        "observed": "Medicine pack",
+        "predicted": "healthcare",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "T shirt",
+        "category": "clothing_footwear",
+        "observed": "T shirt",
+        "predicted": "clothing_footwear",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Milk and bread",
+        "category": "groceries",
+        "observed": "Milk and bread",
+        "predicted": "groceries",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Burger and notebook",
+        "category": "other",
+        "observed": "Burger and notebook",
+        "predicted": "other",
+        "status": "ambiguous"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Blue carton Q7",
+        "category": "other",
+        "observed": "Blue carton Q7",
+        "predicted": "other",
+        "status": "no_match"
+      }
+    ],
+    "timings": [
+      {
+        "fixture": "grocer.png",
+        "ocr_ms": 0,
+        "parsing_ms": 2.3956,
+        "end_to_end_ms": 3.7271,
+        "categorization_ms": {
+          "normalization": 0.0576,
+          "merchant_context": 0.16870000000000002,
+          "rule_matching": 0.5913,
+          "resolution": 0.05210000000000001,
+          "aggregation": 0.0463,
+          "total": 0.9441
+        },
+        "unmatched_extracted_rows": 0
+      },
+      {
+        "fixture": "cafe.png",
+        "ocr_ms": 0,
+        "parsing_ms": 0.5512,
+        "end_to_end_ms": 1.584,
+        "categorization_ms": {
+          "normalization": 0.045500000000000006,
+          "merchant_context": 0.12390000000000001,
+          "rule_matching": 0.5746,
+          "resolution": 0.0373,
+          "aggregation": 0.0349,
+          "total": 0.8405
+        },
+        "unmatched_extracted_rows": 0
+      },
+      {
+        "fixture": "outlet.png",
+        "ocr_ms": 0,
+        "parsing_ms": 0.6656,
+        "end_to_end_ms": 2.0948,
+        "categorization_ms": {
+          "normalization": 0.07319999999999999,
+          "merchant_context": 0.1721,
+          "rule_matching": 0.8194000000000001,
+          "resolution": 0.05659999999999999,
+          "aggregation": 0.0422,
+          "total": 1.1965
+        },
+        "unmatched_extracted_rows": 0
+      }
+    ],
+    "ambiguous_rate": 0.058823529411764705,
+    "manual_corrections": 0
+  },
+  "clean/priority": {
+    "accuracy": 0.9117647058823529,
+    "macro_f1": 0.9311111111111111,
+    "weighted_f1": 0.9088235294117647,
+    "other_rate": 0.17647058823529413,
+    "missing_rate": 0.0,
+    "detail": {
+      "groceries": {
+        "support": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "food_dining": {
+        "support": 3,
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1": 0.5
+      },
+      "transportation": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "education": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "inventory": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "utilities": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "healthcare": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "office_supplies": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "software_subscriptions": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "clothing_footwear": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "household": {
+        "support": 3,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8
+      },
+      "entertainment": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "personal_care": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "travel": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "other": {
+        "support": 3,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666
+      }
+    },
+    "matrix": {
+      "groceries": {
+        "groceries": 3,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "food_dining": {
+        "groceries": 0,
+        "food_dining": 1,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 2,
+        "missing": 0
+      },
+      "transportation": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 2,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "education": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 2,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "inventory": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 2,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "utilities": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 2,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "healthcare": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 2,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "office_supplies": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 2,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "software_subscriptions": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 2,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "clothing_footwear": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 2,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "household": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 2,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 1,
+        "missing": 0
+      },
+      "entertainment": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 2,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "personal_care": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 2,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "travel": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 2,
+        "other": 0,
+        "missing": 0
+      },
+      "other": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 3,
+        "missing": 0
+      }
+    },
+    "outcomes": [
+      {
+        "fixture": "grocer.png",
+        "description": "Yogurt tub",
+        "category": "groceries",
+        "observed": "Yogurt tub",
+        "predicted": "groceries",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "NOTE BOOK pack",
+        "category": "education",
+        "observed": "NOTE BOOK pack",
+        "predicted": "education",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Printer-Paper ream",
+        "category": "office_supplies",
+        "observed": "Printer-Paper ream",
+        "predicted": "office_supplies",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Cleaning spray",
+        "category": "household",
+        "observed": "Cleaning spray",
+        "predicted": "household",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Shampoo bottle",
+        "category": "personal_care",
+        "observed": "Shampoo bottle",
+        "predicted": "personal_care",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Sneakers",
+        "category": "clothing_footwear",
+        "observed": "Sneakers",
+        "predicted": "clothing_footwear",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Sneakers for resale",
+        "category": "inventory",
+        "observed": "Sneakers for resale",
+        "predicted": "inventory",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Atlas X9",
+        "category": "other",
+        "observed": "Atlas",
+        "predicted": "other",
+        "status": "no_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Cinema ticket",
+        "category": "entertainment",
+        "observed": "Cinema ticket",
+        "predicted": "entertainment",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Electricity bill",
+        "category": "utilities",
+        "observed": "Electricity bill",
+        "predicted": "utilities",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Chef special",
+        "category": "food_dining",
+        "observed": "Chef special",
+        "predicted": "other",
+        "status": "no_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Pizza slice",
+        "category": "food_dining",
+        "observed": "Pizza slice",
+        "predicted": "food_dining",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Bandage roll",
+        "category": "healthcare",
+        "observed": "Bandage roll",
+        "predicted": "healthcare",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Hotel stay",
+        "category": "travel",
+        "observed": "Hotel stay",
+        "predicted": "travel",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Software license",
+        "category": "software_subscriptions",
+        "observed": "Software license",
+        "predicted": "software_subscriptions",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Taxi fare",
+        "category": "transportation",
+        "observed": "Taxi fare",
+        "predicted": "transportation",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Carpet runner",
+        "category": "household",
+        "observed": "Carpet runner",
+        "predicted": "household",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Textbook",
+        "category": "education",
+        "observed": "Textbook",
+        "predicted": "education",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Petrol",
+        "category": "transportation",
+        "observed": "Petrol",
+        "predicted": "transportation",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Mogul X2",
+        "category": "food_dining",
+        "observed": "Mogul",
+        "predicted": "other",
+        "status": "no_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Basmatirice bag",
+        "category": "groceries",
+        "observed": "Basmatirice bag",
+        "predicted": "groceries",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Detergemt refill",
+        "category": "household",
+        "observed": "Detergemt refill",
+        "predicted": "other",
+        "status": "no_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Airfare voucher",
+        "category": "travel",
+        "observed": "Airfare voucher",
+        "predicted": "travel",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Movie ticket",
+        "category": "entertainment",
+        "observed": "Movie ticket",
+        "predicted": "entertainment",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Wholesale stock labels",
+        "category": "inventory",
+        "observed": "Wholesale stock labels",
+        "predicted": "inventory",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Ink cartridge",
+        "category": "office_supplies",
+        "observed": "Ink cartridge",
+        "predicted": "office_supplies",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Cloud storage",
+        "category": "software_subscriptions",
+        "observed": "Cloud storage",
+        "predicted": "software_subscriptions",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Internet bill",
+        "category": "utilities",
+        "observed": "Internet bill",
+        "predicted": "utilities",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Toothpaste",
+        "category": "personal_care",
+        "observed": "Toothpaste",
+        "predicted": "personal_care",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Medicine pack",
+        "category": "healthcare",
+        "observed": "Medicine pack",
+        "predicted": "healthcare",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "T shirt",
+        "category": "clothing_footwear",
+        "observed": "T shirt",
+        "predicted": "clothing_footwear",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Milk and bread",
+        "category": "groceries",
+        "observed": "Milk and bread",
+        "predicted": "groceries",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Burger and notebook",
+        "category": "other",
+        "observed": "Burger and notebook",
+        "predicted": "other",
+        "status": "ambiguous"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Blue carton Q7",
+        "category": "other",
+        "observed": "Blue carton Q7",
+        "predicted": "other",
+        "status": "no_match"
+      }
+    ],
+    "timings": [
+      {
+        "fixture": "grocer.png",
+        "ocr_ms": 0,
+        "parsing_ms": 0.5275,
+        "end_to_end_ms": 1.8955,
+        "categorization_ms": {
+          "normalization": 0.0616,
+          "merchant_context": 0.1414,
+          "rule_matching": 0.8432999999999999,
+          "resolution": 0.0475,
+          "aggregation": 0.0355,
+          "total": 1.1715
+        },
+        "unmatched_extracted_rows": 0
+      },
+      {
+        "fixture": "cafe.png",
+        "ocr_ms": 0,
+        "parsing_ms": 0.5146,
+        "end_to_end_ms": 1.5387,
+        "categorization_ms": {
+          "normalization": 0.0518,
+          "merchant_context": 0.12130000000000002,
+          "rule_matching": 0.5708,
+          "resolution": 0.0355,
+          "aggregation": 0.0324,
+          "total": 0.8351
+        },
+        "unmatched_extracted_rows": 0
+      },
+      {
+        "fixture": "outlet.png",
+        "ocr_ms": 0,
+        "parsing_ms": 0.6566,
+        "end_to_end_ms": 2.0809,
+        "categorization_ms": {
+          "normalization": 0.07339999999999999,
+          "merchant_context": 0.1746,
+          "rule_matching": 0.8190000000000001,
+          "resolution": 0.0566,
+          "aggregation": 0.0416,
+          "total": 1.1974
+        },
+        "unmatched_extracted_rows": 0
+      }
+    ],
+    "ambiguous_rate": 0.029411764705882353,
+    "manual_corrections": 0
+  },
+  "clean/merchant": {
+    "accuracy": 0.9411764705882353,
+    "macro_f1": 0.954920634920635,
+    "weighted_f1": 0.9403361344537815,
+    "other_rate": 0.08823529411764706,
+    "missing_rate": 0.0,
+    "detail": {
+      "groceries": {
+        "support": 3,
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571428571428571
+      },
+      "food_dining": {
+        "support": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "transportation": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "education": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "inventory": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "utilities": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "healthcare": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "office_supplies": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "software_subscriptions": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "clothing_footwear": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "household": {
+        "support": 3,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8
+      },
+      "entertainment": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "personal_care": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "travel": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "other": {
+        "support": 3,
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1": 0.6666666666666666
+      }
+    },
+    "matrix": {
+      "groceries": {
+        "groceries": 3,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "food_dining": {
+        "groceries": 0,
+        "food_dining": 3,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "transportation": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 2,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "education": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 2,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "inventory": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 2,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "utilities": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 2,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "healthcare": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 2,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "office_supplies": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 2,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "software_subscriptions": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 2,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "clothing_footwear": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 2,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "household": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 2,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 1,
+        "missing": 0
+      },
+      "entertainment": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 2,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "personal_care": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 2,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "travel": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 2,
+        "other": 0,
+        "missing": 0
+      },
+      "other": {
+        "groceries": 1,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 2,
+        "missing": 0
+      }
+    },
+    "outcomes": [
+      {
+        "fixture": "grocer.png",
+        "description": "Yogurt tub",
+        "category": "groceries",
+        "observed": "Yogurt tub",
+        "predicted": "groceries",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "NOTE BOOK pack",
+        "category": "education",
+        "observed": "NOTE BOOK pack",
+        "predicted": "education",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Printer-Paper ream",
+        "category": "office_supplies",
+        "observed": "Printer-Paper ream",
+        "predicted": "office_supplies",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Cleaning spray",
+        "category": "household",
+        "observed": "Cleaning spray",
+        "predicted": "household",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Shampoo bottle",
+        "category": "personal_care",
+        "observed": "Shampoo bottle",
+        "predicted": "personal_care",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Sneakers",
+        "category": "clothing_footwear",
+        "observed": "Sneakers",
+        "predicted": "clothing_footwear",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Sneakers for resale",
+        "category": "inventory",
+        "observed": "Sneakers for resale",
+        "predicted": "inventory",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Atlas X9",
+        "category": "other",
+        "observed": "Atlas",
+        "predicted": "groceries",
+        "status": "merchant_fallback"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Cinema ticket",
+        "category": "entertainment",
+        "observed": "Cinema ticket",
+        "predicted": "entertainment",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Electricity bill",
+        "category": "utilities",
+        "observed": "Electricity bill",
+        "predicted": "utilities",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Chef special",
+        "category": "food_dining",
+        "observed": "Chef special",
+        "predicted": "food_dining",
+        "status": "merchant_fallback"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Pizza slice",
+        "category": "food_dining",
+        "observed": "Pizza slice",
+        "predicted": "food_dining",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Bandage roll",
+        "category": "healthcare",
+        "observed": "Bandage roll",
+        "predicted": "healthcare",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Hotel stay",
+        "category": "travel",
+        "observed": "Hotel stay",
+        "predicted": "travel",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Software license",
+        "category": "software_subscriptions",
+        "observed": "Software license",
+        "predicted": "software_subscriptions",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Taxi fare",
+        "category": "transportation",
+        "observed": "Taxi fare",
+        "predicted": "transportation",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Carpet runner",
+        "category": "household",
+        "observed": "Carpet runner",
+        "predicted": "household",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Textbook",
+        "category": "education",
+        "observed": "Textbook",
+        "predicted": "education",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Petrol",
+        "category": "transportation",
+        "observed": "Petrol",
+        "predicted": "transportation",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Mogul X2",
+        "category": "food_dining",
+        "observed": "Mogul",
+        "predicted": "food_dining",
+        "status": "merchant_fallback"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Basmatirice bag",
+        "category": "groceries",
+        "observed": "Basmatirice bag",
+        "predicted": "groceries",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Detergemt refill",
+        "category": "household",
+        "observed": "Detergemt refill",
+        "predicted": "other",
+        "status": "no_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Airfare voucher",
+        "category": "travel",
+        "observed": "Airfare voucher",
+        "predicted": "travel",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Movie ticket",
+        "category": "entertainment",
+        "observed": "Movie ticket",
+        "predicted": "entertainment",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Wholesale stock labels",
+        "category": "inventory",
+        "observed": "Wholesale stock labels",
+        "predicted": "inventory",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Ink cartridge",
+        "category": "office_supplies",
+        "observed": "Ink cartridge",
+        "predicted": "office_supplies",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Cloud storage",
+        "category": "software_subscriptions",
+        "observed": "Cloud storage",
+        "predicted": "software_subscriptions",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Internet bill",
+        "category": "utilities",
+        "observed": "Internet bill",
+        "predicted": "utilities",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Toothpaste",
+        "category": "personal_care",
+        "observed": "Toothpaste",
+        "predicted": "personal_care",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Medicine pack",
+        "category": "healthcare",
+        "observed": "Medicine pack",
+        "predicted": "healthcare",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "T shirt",
+        "category": "clothing_footwear",
+        "observed": "T shirt",
+        "predicted": "clothing_footwear",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Milk and bread",
+        "category": "groceries",
+        "observed": "Milk and bread",
+        "predicted": "groceries",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Burger and notebook",
+        "category": "other",
+        "observed": "Burger and notebook",
+        "predicted": "other",
+        "status": "ambiguous"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Blue carton Q7",
+        "category": "other",
+        "observed": "Blue carton Q7",
+        "predicted": "other",
+        "status": "no_match"
+      }
+    ],
+    "timings": [
+      {
+        "fixture": "grocer.png",
+        "ocr_ms": 0,
+        "parsing_ms": 0.5239,
+        "end_to_end_ms": 1.6476,
+        "categorization_ms": {
+          "normalization": 0.0532,
+          "merchant_context": 0.16050000000000003,
+          "rule_matching": 0.6064,
+          "resolution": 0.0521,
+          "aggregation": 0.0368,
+          "total": 0.933
+        },
+        "unmatched_extracted_rows": 0
+      },
+      {
+        "fixture": "cafe.png",
+        "ocr_ms": 0,
+        "parsing_ms": 0.5088,
+        "end_to_end_ms": 1.597,
+        "categorization_ms": {
+          "normalization": 0.04680000000000001,
+          "merchant_context": 0.1643,
+          "rule_matching": 0.5862,
+          "resolution": 0.0489,
+          "aggregation": 0.0313,
+          "total": 0.9024
+        },
+        "unmatched_extracted_rows": 0
+      },
+      {
+        "fixture": "outlet.png",
+        "ocr_ms": 0,
+        "parsing_ms": 0.7938,
+        "end_to_end_ms": 2.2961,
+        "categorization_ms": {
+          "normalization": 0.07440000000000001,
+          "merchant_context": 0.21430000000000002,
+          "rule_matching": 0.8205,
+          "resolution": 0.055799999999999995,
+          "aggregation": 0.0478,
+          "total": 1.2448
+        },
+        "unmatched_extracted_rows": 0
+      }
+    ],
+    "ambiguous_rate": 0.029411764705882353,
+    "manual_corrections": 0
+  },
+  "clean/fuzzy": {
+    "accuracy": 0.9705882352941176,
+    "macro_f1": 0.9771428571428571,
+    "weighted_f1": 0.969747899159664,
+    "other_rate": 0.058823529411764705,
+    "missing_rate": 0.0,
+    "detail": {
+      "groceries": {
+        "support": 3,
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571428571428571
+      },
+      "food_dining": {
+        "support": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "transportation": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "education": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "inventory": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "utilities": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "healthcare": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "office_supplies": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "software_subscriptions": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "clothing_footwear": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "household": {
+        "support": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "entertainment": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "personal_care": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "travel": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "other": {
+        "support": 3,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8
+      }
+    },
+    "matrix": {
+      "groceries": {
+        "groceries": 3,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "food_dining": {
+        "groceries": 0,
+        "food_dining": 3,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "transportation": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 2,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "education": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 2,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "inventory": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 2,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "utilities": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 2,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "healthcare": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 2,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "office_supplies": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 2,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "software_subscriptions": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 2,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "clothing_footwear": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 2,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "household": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 3,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "entertainment": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 2,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "personal_care": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 2,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "travel": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 2,
+        "other": 0,
+        "missing": 0
+      },
+      "other": {
+        "groceries": 1,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 2,
+        "missing": 0
+      }
+    },
+    "outcomes": [
+      {
+        "fixture": "grocer.png",
+        "description": "Yogurt tub",
+        "category": "groceries",
+        "observed": "Yogurt tub",
+        "predicted": "groceries",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "NOTE BOOK pack",
+        "category": "education",
+        "observed": "NOTE BOOK pack",
+        "predicted": "education",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Printer-Paper ream",
+        "category": "office_supplies",
+        "observed": "Printer-Paper ream",
+        "predicted": "office_supplies",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Cleaning spray",
+        "category": "household",
+        "observed": "Cleaning spray",
+        "predicted": "household",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Shampoo bottle",
+        "category": "personal_care",
+        "observed": "Shampoo bottle",
+        "predicted": "personal_care",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Sneakers",
+        "category": "clothing_footwear",
+        "observed": "Sneakers",
+        "predicted": "clothing_footwear",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Sneakers for resale",
+        "category": "inventory",
+        "observed": "Sneakers for resale",
+        "predicted": "inventory",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Atlas X9",
+        "category": "other",
+        "observed": "Atlas",
+        "predicted": "groceries",
+        "status": "merchant_fallback"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Cinema ticket",
+        "category": "entertainment",
+        "observed": "Cinema ticket",
+        "predicted": "entertainment",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Electricity bill",
+        "category": "utilities",
+        "observed": "Electricity bill",
+        "predicted": "utilities",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Chef special",
+        "category": "food_dining",
+        "observed": "Chef special",
+        "predicted": "food_dining",
+        "status": "merchant_fallback"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Pizza slice",
+        "category": "food_dining",
+        "observed": "Pizza slice",
+        "predicted": "food_dining",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Bandage roll",
+        "category": "healthcare",
+        "observed": "Bandage roll",
+        "predicted": "healthcare",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Hotel stay",
+        "category": "travel",
+        "observed": "Hotel stay",
+        "predicted": "travel",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Software license",
+        "category": "software_subscriptions",
+        "observed": "Software license",
+        "predicted": "software_subscriptions",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Taxi fare",
+        "category": "transportation",
+        "observed": "Taxi fare",
+        "predicted": "transportation",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Carpet runner",
+        "category": "household",
+        "observed": "Carpet runner",
+        "predicted": "household",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Textbook",
+        "category": "education",
+        "observed": "Textbook",
+        "predicted": "education",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Petrol",
+        "category": "transportation",
+        "observed": "Petrol",
+        "predicted": "transportation",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Mogul X2",
+        "category": "food_dining",
+        "observed": "Mogul",
+        "predicted": "food_dining",
+        "status": "merchant_fallback"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Basmatirice bag",
+        "category": "groceries",
+        "observed": "Basmatirice bag",
+        "predicted": "groceries",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Detergemt refill",
+        "category": "household",
+        "observed": "Detergemt refill",
+        "predicted": "household",
+        "status": "approximate"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Airfare voucher",
+        "category": "travel",
+        "observed": "Airfare voucher",
+        "predicted": "travel",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Movie ticket",
+        "category": "entertainment",
+        "observed": "Movie ticket",
+        "predicted": "entertainment",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Wholesale stock labels",
+        "category": "inventory",
+        "observed": "Wholesale stock labels",
+        "predicted": "inventory",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Ink cartridge",
+        "category": "office_supplies",
+        "observed": "Ink cartridge",
+        "predicted": "office_supplies",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Cloud storage",
+        "category": "software_subscriptions",
+        "observed": "Cloud storage",
+        "predicted": "software_subscriptions",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Internet bill",
+        "category": "utilities",
+        "observed": "Internet bill",
+        "predicted": "utilities",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Toothpaste",
+        "category": "personal_care",
+        "observed": "Toothpaste",
+        "predicted": "personal_care",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Medicine pack",
+        "category": "healthcare",
+        "observed": "Medicine pack",
+        "predicted": "healthcare",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "T shirt",
+        "category": "clothing_footwear",
+        "observed": "T shirt",
+        "predicted": "clothing_footwear",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Milk and bread",
+        "category": "groceries",
+        "observed": "Milk and bread",
+        "predicted": "groceries",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Burger and notebook",
+        "category": "other",
+        "observed": "Burger and notebook",
+        "predicted": "other",
+        "status": "ambiguous"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Blue carton Q7",
+        "category": "other",
+        "observed": "Blue carton Q7",
+        "predicted": "other",
+        "status": "no_match"
+      }
+    ],
+    "timings": [
+      {
+        "fixture": "grocer.png",
+        "ocr_ms": 0,
+        "parsing_ms": 0.5245,
+        "end_to_end_ms": 4.072,
+        "categorization_ms": {
+          "normalization": 0.059300000000000005,
+          "merchant_context": 0.1703,
+          "rule_matching": 3.0105000000000004,
+          "resolution": 0.0583,
+          "aggregation": 0.0344,
+          "total": 3.3602
+        },
+        "unmatched_extracted_rows": 0
+      },
+      {
+        "fixture": "cafe.png",
+        "ocr_ms": 0,
+        "parsing_ms": 0.5153,
+        "end_to_end_ms": 3.6175,
+        "categorization_ms": {
+          "normalization": 0.0525,
+          "merchant_context": 0.2134,
+          "rule_matching": 2.5243,
+          "resolution": 0.06449999999999999,
+          "aggregation": 0.0342,
+          "total": 2.9168
+        },
+        "unmatched_extracted_rows": 0
+      },
+      {
+        "fixture": "outlet.png",
+        "ocr_ms": 0,
+        "parsing_ms": 0.723,
+        "end_to_end_ms": 5.4349,
+        "categorization_ms": {
+          "normalization": 0.0835,
+          "merchant_context": 0.2245,
+          "rule_matching": 4.018200000000001,
+          "resolution": 0.06699999999999999,
+          "aggregation": 0.044,
+          "total": 4.4737
+        },
+        "unmatched_extracted_rows": 0
+      }
+    ],
+    "ambiguous_rate": 0.029411764705882353,
+    "manual_corrections": 0
+  },
+  "ocr/basic": {
+    "accuracy": 0.8823529411764706,
+    "macro_f1": 0.9044444444444444,
+    "weighted_f1": 0.8833333333333334,
+    "other_rate": 0.20588235294117646,
+    "missing_rate": 0.0,
+    "detail": {
+      "groceries": {
+        "support": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "food_dining": {
+        "support": 3,
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1": 0.5
+      },
+      "transportation": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "education": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "inventory": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666
+      },
+      "utilities": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "healthcare": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "office_supplies": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "software_subscriptions": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "clothing_footwear": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "household": {
+        "support": 3,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8
+      },
+      "entertainment": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "personal_care": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "travel": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "other": {
+        "support": 3,
+        "precision": 0.42857142857142855,
+        "recall": 1.0,
+        "f1": 0.6
+      }
+    },
+    "matrix": {
+      "groceries": {
+        "groceries": 3,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "food_dining": {
+        "groceries": 0,
+        "food_dining": 1,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 2,
+        "missing": 0
+      },
+      "transportation": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 2,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "education": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 2,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "inventory": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 1,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 1,
+        "missing": 0
+      },
+      "utilities": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 2,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "healthcare": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 2,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "office_supplies": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 2,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "software_subscriptions": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 2,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "clothing_footwear": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 2,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "household": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 2,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 1,
+        "missing": 0
+      },
+      "entertainment": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 2,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "personal_care": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 2,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "travel": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 2,
+        "other": 0,
+        "missing": 0
+      },
+      "other": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 3,
+        "missing": 0
+      }
+    },
+    "outcomes": [
+      {
+        "fixture": "grocer.png",
+        "description": "Yogurt tub",
+        "category": "groceries",
+        "observed": "Yogurt tub",
+        "predicted": "groceries",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "NOTE BOOK pack",
+        "category": "education",
+        "observed": "NOTE BOOK pack",
+        "predicted": "education",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Printer-Paper ream",
+        "category": "office_supplies",
+        "observed": "Printer-Paper ream",
+        "predicted": "office_supplies",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Cleaning spray",
+        "category": "household",
+        "observed": "Cleaning spray",
+        "predicted": "household",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Shampoo bottle",
+        "category": "personal_care",
+        "observed": "Shampoo bottle",
+        "predicted": "personal_care",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Sneakers",
+        "category": "clothing_footwear",
+        "observed": "Sneakers",
+        "predicted": "clothing_footwear",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Sneakers for resale",
+        "category": "inventory",
+        "observed": "Sneakers for resale",
+        "predicted": "other",
+        "status": "ambiguous"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Atlas X9",
+        "category": "other",
+        "observed": "Atlas",
+        "predicted": "other",
+        "status": "no_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Cinema ticket",
+        "category": "entertainment",
+        "observed": "Cinema ticket",
+        "predicted": "entertainment",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Electricity bill",
+        "category": "utilities",
+        "observed": "Electricity bill",
+        "predicted": "utilities",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Chef special",
+        "category": "food_dining",
+        "observed": "Chef special",
+        "predicted": "other",
+        "status": "no_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Pizza slice",
+        "category": "food_dining",
+        "observed": "Pizza slice",
+        "predicted": "food_dining",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Bandage roll",
+        "category": "healthcare",
+        "observed": "Bandage roll",
+        "predicted": "healthcare",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Hotel stay",
+        "category": "travel",
+        "observed": "Hotel stay",
+        "predicted": "travel",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Software license",
+        "category": "software_subscriptions",
+        "observed": "Software license",
+        "predicted": "software_subscriptions",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Taxi fare",
+        "category": "transportation",
+        "observed": "Taxi fare",
+        "predicted": "transportation",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Carpet runner",
+        "category": "household",
+        "observed": "Carpet runner",
+        "predicted": "household",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Textbook",
+        "category": "education",
+        "observed": "Textbook",
+        "predicted": "education",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Petrol",
+        "category": "transportation",
+        "observed": "Petrol",
+        "predicted": "transportation",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Mogul X2",
+        "category": "food_dining",
+        "observed": "Mogul",
+        "predicted": "other",
+        "status": "no_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Basmatirice bag",
+        "category": "groceries",
+        "observed": "Basmatirice bag",
+        "predicted": "groceries",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Detergemt refill",
+        "category": "household",
+        "observed": "Detergemt refill",
+        "predicted": "other",
+        "status": "no_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Airfare voucher",
+        "category": "travel",
+        "observed": "Airfare voucher",
+        "predicted": "travel",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Movie ticket",
+        "category": "entertainment",
+        "observed": "Movie ticket",
+        "predicted": "entertainment",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Wholesale stock labels",
+        "category": "inventory",
+        "observed": "Wholesale stock labels",
+        "predicted": "inventory",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Ink cartridge",
+        "category": "office_supplies",
+        "observed": "Ink cartridge",
+        "predicted": "office_supplies",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Cloud storage",
+        "category": "software_subscriptions",
+        "observed": "Cloud storage",
+        "predicted": "software_subscriptions",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Internet bill",
+        "category": "utilities",
+        "observed": "Internet bill",
+        "predicted": "utilities",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Toothpaste",
+        "category": "personal_care",
+        "observed": "Toothpaste",
+        "predicted": "personal_care",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Medicine pack",
+        "category": "healthcare",
+        "observed": "Medicine pack",
+        "predicted": "healthcare",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "T shirt",
+        "category": "clothing_footwear",
+        "observed": "T shirt",
+        "predicted": "clothing_footwear",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Milk and bread",
+        "category": "groceries",
+        "observed": "Milk and bread",
+        "predicted": "groceries",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Burger and notebook",
+        "category": "other",
+        "observed": "Burger and notebook",
+        "predicted": "other",
+        "status": "ambiguous"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Blue carton Q7",
+        "category": "other",
+        "observed": "Blue carton Q7",
+        "predicted": "other",
+        "status": "no_match"
+      }
+    ],
+    "timings": [
+      {
+        "fixture": "grocer.png",
+        "ocr_ms": 310.2031,
+        "parsing_ms": 1.6696,
+        "end_to_end_ms": 332.9885,
+        "categorization_ms": {
+          "normalization": 0.0584,
+          "merchant_context": 0.15189999999999998,
+          "rule_matching": 0.5987,
+          "resolution": 0.0465,
+          "aggregation": 0.04,
+          "total": 0.923
+        },
+        "unmatched_extracted_rows": 0
+      },
+      {
+        "fixture": "cafe.png",
+        "ocr_ms": 254.6241,
+        "parsing_ms": 1.4995,
+        "end_to_end_ms": 271.2951,
+        "categorization_ms": {
+          "normalization": 0.06280000000000001,
+          "merchant_context": 0.1363,
+          "rule_matching": 0.6078,
+          "resolution": 0.0423,
+          "aggregation": 0.0401,
+          "total": 0.9165
+        },
+        "unmatched_extracted_rows": 0
+      },
+      {
+        "fixture": "outlet.png",
+        "ocr_ms": 335.9134,
+        "parsing_ms": 1.6343,
+        "end_to_end_ms": 353.1015,
+        "categorization_ms": {
+          "normalization": 0.0787,
+          "merchant_context": 0.1875,
+          "rule_matching": 0.8622999999999998,
+          "resolution": 0.060500000000000005,
+          "aggregation": 0.0456,
+          "total": 1.2713
+        },
+        "unmatched_extracted_rows": 0
+      }
+    ],
+    "ambiguous_rate": 0.058823529411764705,
+    "manual_corrections": 0
+  },
+  "ocr/priority": {
+    "accuracy": 0.9117647058823529,
+    "macro_f1": 0.9311111111111111,
+    "weighted_f1": 0.9088235294117647,
+    "other_rate": 0.17647058823529413,
+    "missing_rate": 0.0,
+    "detail": {
+      "groceries": {
+        "support": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "food_dining": {
+        "support": 3,
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1": 0.5
+      },
+      "transportation": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "education": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "inventory": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "utilities": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "healthcare": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "office_supplies": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "software_subscriptions": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "clothing_footwear": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "household": {
+        "support": 3,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8
+      },
+      "entertainment": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "personal_care": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "travel": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "other": {
+        "support": 3,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666
+      }
+    },
+    "matrix": {
+      "groceries": {
+        "groceries": 3,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "food_dining": {
+        "groceries": 0,
+        "food_dining": 1,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 2,
+        "missing": 0
+      },
+      "transportation": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 2,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "education": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 2,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "inventory": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 2,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "utilities": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 2,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "healthcare": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 2,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "office_supplies": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 2,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "software_subscriptions": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 2,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "clothing_footwear": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 2,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "household": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 2,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 1,
+        "missing": 0
+      },
+      "entertainment": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 2,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "personal_care": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 2,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "travel": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 2,
+        "other": 0,
+        "missing": 0
+      },
+      "other": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 3,
+        "missing": 0
+      }
+    },
+    "outcomes": [
+      {
+        "fixture": "grocer.png",
+        "description": "Yogurt tub",
+        "category": "groceries",
+        "observed": "Yogurt tub",
+        "predicted": "groceries",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "NOTE BOOK pack",
+        "category": "education",
+        "observed": "NOTE BOOK pack",
+        "predicted": "education",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Printer-Paper ream",
+        "category": "office_supplies",
+        "observed": "Printer-Paper ream",
+        "predicted": "office_supplies",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Cleaning spray",
+        "category": "household",
+        "observed": "Cleaning spray",
+        "predicted": "household",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Shampoo bottle",
+        "category": "personal_care",
+        "observed": "Shampoo bottle",
+        "predicted": "personal_care",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Sneakers",
+        "category": "clothing_footwear",
+        "observed": "Sneakers",
+        "predicted": "clothing_footwear",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Sneakers for resale",
+        "category": "inventory",
+        "observed": "Sneakers for resale",
+        "predicted": "inventory",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Atlas X9",
+        "category": "other",
+        "observed": "Atlas",
+        "predicted": "other",
+        "status": "no_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Cinema ticket",
+        "category": "entertainment",
+        "observed": "Cinema ticket",
+        "predicted": "entertainment",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Electricity bill",
+        "category": "utilities",
+        "observed": "Electricity bill",
+        "predicted": "utilities",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Chef special",
+        "category": "food_dining",
+        "observed": "Chef special",
+        "predicted": "other",
+        "status": "no_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Pizza slice",
+        "category": "food_dining",
+        "observed": "Pizza slice",
+        "predicted": "food_dining",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Bandage roll",
+        "category": "healthcare",
+        "observed": "Bandage roll",
+        "predicted": "healthcare",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Hotel stay",
+        "category": "travel",
+        "observed": "Hotel stay",
+        "predicted": "travel",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Software license",
+        "category": "software_subscriptions",
+        "observed": "Software license",
+        "predicted": "software_subscriptions",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Taxi fare",
+        "category": "transportation",
+        "observed": "Taxi fare",
+        "predicted": "transportation",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Carpet runner",
+        "category": "household",
+        "observed": "Carpet runner",
+        "predicted": "household",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Textbook",
+        "category": "education",
+        "observed": "Textbook",
+        "predicted": "education",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Petrol",
+        "category": "transportation",
+        "observed": "Petrol",
+        "predicted": "transportation",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Mogul X2",
+        "category": "food_dining",
+        "observed": "Mogul",
+        "predicted": "other",
+        "status": "no_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Basmatirice bag",
+        "category": "groceries",
+        "observed": "Basmatirice bag",
+        "predicted": "groceries",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Detergemt refill",
+        "category": "household",
+        "observed": "Detergemt refill",
+        "predicted": "other",
+        "status": "no_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Airfare voucher",
+        "category": "travel",
+        "observed": "Airfare voucher",
+        "predicted": "travel",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Movie ticket",
+        "category": "entertainment",
+        "observed": "Movie ticket",
+        "predicted": "entertainment",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Wholesale stock labels",
+        "category": "inventory",
+        "observed": "Wholesale stock labels",
+        "predicted": "inventory",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Ink cartridge",
+        "category": "office_supplies",
+        "observed": "Ink cartridge",
+        "predicted": "office_supplies",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Cloud storage",
+        "category": "software_subscriptions",
+        "observed": "Cloud storage",
+        "predicted": "software_subscriptions",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Internet bill",
+        "category": "utilities",
+        "observed": "Internet bill",
+        "predicted": "utilities",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Toothpaste",
+        "category": "personal_care",
+        "observed": "Toothpaste",
+        "predicted": "personal_care",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Medicine pack",
+        "category": "healthcare",
+        "observed": "Medicine pack",
+        "predicted": "healthcare",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "T shirt",
+        "category": "clothing_footwear",
+        "observed": "T shirt",
+        "predicted": "clothing_footwear",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Milk and bread",
+        "category": "groceries",
+        "observed": "Milk and bread",
+        "predicted": "groceries",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Burger and notebook",
+        "category": "other",
+        "observed": "Burger and notebook",
+        "predicted": "other",
+        "status": "ambiguous"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Blue carton Q7",
+        "category": "other",
+        "observed": "Blue carton Q7",
+        "predicted": "other",
+        "status": "no_match"
+      }
+    ],
+    "timings": [
+      {
+        "fixture": "grocer.png",
+        "ocr_ms": 296.661,
+        "parsing_ms": 1.5399,
+        "end_to_end_ms": 308.8169,
+        "categorization_ms": {
+          "normalization": 0.0566,
+          "merchant_context": 0.13409999999999997,
+          "rule_matching": 0.6133,
+          "resolution": 0.0473,
+          "aggregation": 0.0398,
+          "total": 0.9176
+        },
+        "unmatched_extracted_rows": 0
+      },
+      {
+        "fixture": "cafe.png",
+        "ocr_ms": 277.8526,
+        "parsing_ms": 1.1574,
+        "end_to_end_ms": 288.9473,
+        "categorization_ms": {
+          "normalization": 0.052,
+          "merchant_context": 0.1719,
+          "rule_matching": 0.6091,
+          "resolution": 0.044,
+          "aggregation": 0.0402,
+          "total": 0.9445
+        },
+        "unmatched_extracted_rows": 0
+      },
+      {
+        "fixture": "outlet.png",
+        "ocr_ms": 344.6579,
+        "parsing_ms": 1.4891,
+        "end_to_end_ms": 358.2277,
+        "categorization_ms": {
+          "normalization": 0.0805,
+          "merchant_context": 0.19009999999999996,
+          "rule_matching": 0.8525000000000001,
+          "resolution": 0.0734,
+          "aggregation": 0.0446,
+          "total": 1.2778
+        },
+        "unmatched_extracted_rows": 0
+      }
+    ],
+    "ambiguous_rate": 0.029411764705882353,
+    "manual_corrections": 0
+  },
+  "ocr/merchant": {
+    "accuracy": 0.9411764705882353,
+    "macro_f1": 0.954920634920635,
+    "weighted_f1": 0.9403361344537815,
+    "other_rate": 0.08823529411764706,
+    "missing_rate": 0.0,
+    "detail": {
+      "groceries": {
+        "support": 3,
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571428571428571
+      },
+      "food_dining": {
+        "support": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "transportation": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "education": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "inventory": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "utilities": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "healthcare": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "office_supplies": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "software_subscriptions": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "clothing_footwear": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "household": {
+        "support": 3,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8
+      },
+      "entertainment": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "personal_care": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "travel": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "other": {
+        "support": 3,
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1": 0.6666666666666666
+      }
+    },
+    "matrix": {
+      "groceries": {
+        "groceries": 3,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "food_dining": {
+        "groceries": 0,
+        "food_dining": 3,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "transportation": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 2,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "education": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 2,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "inventory": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 2,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "utilities": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 2,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "healthcare": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 2,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "office_supplies": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 2,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "software_subscriptions": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 2,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "clothing_footwear": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 2,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "household": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 2,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 1,
+        "missing": 0
+      },
+      "entertainment": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 2,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "personal_care": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 2,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "travel": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 2,
+        "other": 0,
+        "missing": 0
+      },
+      "other": {
+        "groceries": 1,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 2,
+        "missing": 0
+      }
+    },
+    "outcomes": [
+      {
+        "fixture": "grocer.png",
+        "description": "Yogurt tub",
+        "category": "groceries",
+        "observed": "Yogurt tub",
+        "predicted": "groceries",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "NOTE BOOK pack",
+        "category": "education",
+        "observed": "NOTE BOOK pack",
+        "predicted": "education",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Printer-Paper ream",
+        "category": "office_supplies",
+        "observed": "Printer-Paper ream",
+        "predicted": "office_supplies",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Cleaning spray",
+        "category": "household",
+        "observed": "Cleaning spray",
+        "predicted": "household",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Shampoo bottle",
+        "category": "personal_care",
+        "observed": "Shampoo bottle",
+        "predicted": "personal_care",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Sneakers",
+        "category": "clothing_footwear",
+        "observed": "Sneakers",
+        "predicted": "clothing_footwear",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Sneakers for resale",
+        "category": "inventory",
+        "observed": "Sneakers for resale",
+        "predicted": "inventory",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Atlas X9",
+        "category": "other",
+        "observed": "Atlas",
+        "predicted": "groceries",
+        "status": "merchant_fallback"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Cinema ticket",
+        "category": "entertainment",
+        "observed": "Cinema ticket",
+        "predicted": "entertainment",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Electricity bill",
+        "category": "utilities",
+        "observed": "Electricity bill",
+        "predicted": "utilities",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Chef special",
+        "category": "food_dining",
+        "observed": "Chef special",
+        "predicted": "food_dining",
+        "status": "merchant_fallback"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Pizza slice",
+        "category": "food_dining",
+        "observed": "Pizza slice",
+        "predicted": "food_dining",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Bandage roll",
+        "category": "healthcare",
+        "observed": "Bandage roll",
+        "predicted": "healthcare",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Hotel stay",
+        "category": "travel",
+        "observed": "Hotel stay",
+        "predicted": "travel",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Software license",
+        "category": "software_subscriptions",
+        "observed": "Software license",
+        "predicted": "software_subscriptions",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Taxi fare",
+        "category": "transportation",
+        "observed": "Taxi fare",
+        "predicted": "transportation",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Carpet runner",
+        "category": "household",
+        "observed": "Carpet runner",
+        "predicted": "household",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Textbook",
+        "category": "education",
+        "observed": "Textbook",
+        "predicted": "education",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Petrol",
+        "category": "transportation",
+        "observed": "Petrol",
+        "predicted": "transportation",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Mogul X2",
+        "category": "food_dining",
+        "observed": "Mogul",
+        "predicted": "food_dining",
+        "status": "merchant_fallback"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Basmatirice bag",
+        "category": "groceries",
+        "observed": "Basmatirice bag",
+        "predicted": "groceries",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Detergemt refill",
+        "category": "household",
+        "observed": "Detergemt refill",
+        "predicted": "other",
+        "status": "no_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Airfare voucher",
+        "category": "travel",
+        "observed": "Airfare voucher",
+        "predicted": "travel",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Movie ticket",
+        "category": "entertainment",
+        "observed": "Movie ticket",
+        "predicted": "entertainment",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Wholesale stock labels",
+        "category": "inventory",
+        "observed": "Wholesale stock labels",
+        "predicted": "inventory",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Ink cartridge",
+        "category": "office_supplies",
+        "observed": "Ink cartridge",
+        "predicted": "office_supplies",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Cloud storage",
+        "category": "software_subscriptions",
+        "observed": "Cloud storage",
+        "predicted": "software_subscriptions",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Internet bill",
+        "category": "utilities",
+        "observed": "Internet bill",
+        "predicted": "utilities",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Toothpaste",
+        "category": "personal_care",
+        "observed": "Toothpaste",
+        "predicted": "personal_care",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Medicine pack",
+        "category": "healthcare",
+        "observed": "Medicine pack",
+        "predicted": "healthcare",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "T shirt",
+        "category": "clothing_footwear",
+        "observed": "T shirt",
+        "predicted": "clothing_footwear",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Milk and bread",
+        "category": "groceries",
+        "observed": "Milk and bread",
+        "predicted": "groceries",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Burger and notebook",
+        "category": "other",
+        "observed": "Burger and notebook",
+        "predicted": "other",
+        "status": "ambiguous"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Blue carton Q7",
+        "category": "other",
+        "observed": "Blue carton Q7",
+        "predicted": "other",
+        "status": "no_match"
+      }
+    ],
+    "timings": [
+      {
+        "fixture": "grocer.png",
+        "ocr_ms": 285.5669,
+        "parsing_ms": 1.1119,
+        "end_to_end_ms": 295.8681,
+        "categorization_ms": {
+          "normalization": 0.0653,
+          "merchant_context": 0.172,
+          "rule_matching": 0.7064,
+          "resolution": 0.05789999999999999,
+          "aggregation": 0.04,
+          "total": 1.071
+        },
+        "unmatched_extracted_rows": 0
+      },
+      {
+        "fixture": "cafe.png",
+        "ocr_ms": 258.9859,
+        "parsing_ms": 1.0596,
+        "end_to_end_ms": 269.3432,
+        "categorization_ms": {
+          "normalization": 0.0481,
+          "merchant_context": 0.16920000000000002,
+          "rule_matching": 0.5929000000000001,
+          "resolution": 0.051899999999999995,
+          "aggregation": 0.0342,
+          "total": 0.9224
+        },
+        "unmatched_extracted_rows": 0
+      },
+      {
+        "fixture": "outlet.png",
+        "ocr_ms": 333.7569,
+        "parsing_ms": 1.8242,
+        "end_to_end_ms": 346.0751,
+        "categorization_ms": {
+          "normalization": 0.0839,
+          "merchant_context": 0.24369999999999997,
+          "rule_matching": 0.8829,
+          "resolution": 0.0667,
+          "aggregation": 0.044,
+          "total": 1.3584
+        },
+        "unmatched_extracted_rows": 0
+      }
+    ],
+    "ambiguous_rate": 0.029411764705882353,
+    "manual_corrections": 0
+  },
+  "ocr/fuzzy": {
+    "accuracy": 0.9705882352941176,
+    "macro_f1": 0.9771428571428571,
+    "weighted_f1": 0.969747899159664,
+    "other_rate": 0.058823529411764705,
+    "missing_rate": 0.0,
+    "detail": {
+      "groceries": {
+        "support": 3,
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571428571428571
+      },
+      "food_dining": {
+        "support": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "transportation": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "education": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "inventory": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "utilities": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "healthcare": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "office_supplies": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "software_subscriptions": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "clothing_footwear": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "household": {
+        "support": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "entertainment": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "personal_care": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "travel": {
+        "support": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "other": {
+        "support": 3,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8
+      }
+    },
+    "matrix": {
+      "groceries": {
+        "groceries": 3,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "food_dining": {
+        "groceries": 0,
+        "food_dining": 3,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "transportation": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 2,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "education": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 2,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "inventory": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 2,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "utilities": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 2,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "healthcare": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 2,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "office_supplies": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 2,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "software_subscriptions": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 2,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "clothing_footwear": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 2,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "household": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 3,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "entertainment": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 2,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "personal_care": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 2,
+        "travel": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "travel": {
+        "groceries": 0,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 2,
+        "other": 0,
+        "missing": 0
+      },
+      "other": {
+        "groceries": 1,
+        "food_dining": 0,
+        "transportation": 0,
+        "education": 0,
+        "inventory": 0,
+        "utilities": 0,
+        "healthcare": 0,
+        "office_supplies": 0,
+        "software_subscriptions": 0,
+        "clothing_footwear": 0,
+        "household": 0,
+        "entertainment": 0,
+        "personal_care": 0,
+        "travel": 0,
+        "other": 2,
+        "missing": 0
+      }
+    },
+    "outcomes": [
+      {
+        "fixture": "grocer.png",
+        "description": "Yogurt tub",
+        "category": "groceries",
+        "observed": "Yogurt tub",
+        "predicted": "groceries",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "NOTE BOOK pack",
+        "category": "education",
+        "observed": "NOTE BOOK pack",
+        "predicted": "education",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Printer-Paper ream",
+        "category": "office_supplies",
+        "observed": "Printer-Paper ream",
+        "predicted": "office_supplies",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Cleaning spray",
+        "category": "household",
+        "observed": "Cleaning spray",
+        "predicted": "household",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Shampoo bottle",
+        "category": "personal_care",
+        "observed": "Shampoo bottle",
+        "predicted": "personal_care",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Sneakers",
+        "category": "clothing_footwear",
+        "observed": "Sneakers",
+        "predicted": "clothing_footwear",
+        "status": "general_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Sneakers for resale",
+        "category": "inventory",
+        "observed": "Sneakers for resale",
+        "predicted": "inventory",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Atlas X9",
+        "category": "other",
+        "observed": "Atlas",
+        "predicted": "groceries",
+        "status": "merchant_fallback"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Cinema ticket",
+        "category": "entertainment",
+        "observed": "Cinema ticket",
+        "predicted": "entertainment",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "grocer.png",
+        "description": "Electricity bill",
+        "category": "utilities",
+        "observed": "Electricity bill",
+        "predicted": "utilities",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Chef special",
+        "category": "food_dining",
+        "observed": "Chef special",
+        "predicted": "food_dining",
+        "status": "merchant_fallback"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Pizza slice",
+        "category": "food_dining",
+        "observed": "Pizza slice",
+        "predicted": "food_dining",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Bandage roll",
+        "category": "healthcare",
+        "observed": "Bandage roll",
+        "predicted": "healthcare",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Hotel stay",
+        "category": "travel",
+        "observed": "Hotel stay",
+        "predicted": "travel",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Software license",
+        "category": "software_subscriptions",
+        "observed": "Software license",
+        "predicted": "software_subscriptions",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Taxi fare",
+        "category": "transportation",
+        "observed": "Taxi fare",
+        "predicted": "transportation",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Carpet runner",
+        "category": "household",
+        "observed": "Carpet runner",
+        "predicted": "household",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Textbook",
+        "category": "education",
+        "observed": "Textbook",
+        "predicted": "education",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Petrol",
+        "category": "transportation",
+        "observed": "Petrol",
+        "predicted": "transportation",
+        "status": "general_match"
+      },
+      {
+        "fixture": "cafe.png",
+        "description": "Mogul X2",
+        "category": "food_dining",
+        "observed": "Mogul",
+        "predicted": "food_dining",
+        "status": "merchant_fallback"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Basmatirice bag",
+        "category": "groceries",
+        "observed": "Basmatirice bag",
+        "predicted": "groceries",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Detergemt refill",
+        "category": "household",
+        "observed": "Detergemt refill",
+        "predicted": "household",
+        "status": "approximate"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Airfare voucher",
+        "category": "travel",
+        "observed": "Airfare voucher",
+        "predicted": "travel",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Movie ticket",
+        "category": "entertainment",
+        "observed": "Movie ticket",
+        "predicted": "entertainment",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Wholesale stock labels",
+        "category": "inventory",
+        "observed": "Wholesale stock labels",
+        "predicted": "inventory",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Ink cartridge",
+        "category": "office_supplies",
+        "observed": "Ink cartridge",
+        "predicted": "office_supplies",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Cloud storage",
+        "category": "software_subscriptions",
+        "observed": "Cloud storage",
+        "predicted": "software_subscriptions",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Internet bill",
+        "category": "utilities",
+        "observed": "Internet bill",
+        "predicted": "utilities",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Toothpaste",
+        "category": "personal_care",
+        "observed": "Toothpaste",
+        "predicted": "personal_care",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Medicine pack",
+        "category": "healthcare",
+        "observed": "Medicine pack",
+        "predicted": "healthcare",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "T shirt",
+        "category": "clothing_footwear",
+        "observed": "T shirt",
+        "predicted": "clothing_footwear",
+        "status": "strong_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Milk and bread",
+        "category": "groceries",
+        "observed": "Milk and bread",
+        "predicted": "groceries",
+        "status": "general_match"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Burger and notebook",
+        "category": "other",
+        "observed": "Burger and notebook",
+        "predicted": "other",
+        "status": "ambiguous"
+      },
+      {
+        "fixture": "outlet.png",
+        "description": "Blue carton Q7",
+        "category": "other",
+        "observed": "Blue carton Q7",
+        "predicted": "other",
+        "status": "no_match"
+      }
+    ],
+    "timings": [
+      {
+        "fixture": "grocer.png",
+        "ocr_ms": 277.2073,
+        "parsing_ms": 1.144,
+        "end_to_end_ms": 290.3147,
+        "categorization_ms": {
+          "normalization": 0.0664,
+          "merchant_context": 0.1791,
+          "rule_matching": 3.3198,
+          "resolution": 0.06709999999999999,
+          "aggregation": 0.0411,
+          "total": 3.707
+        },
+        "unmatched_extracted_rows": 0
+      },
+      {
+        "fixture": "cafe.png",
+        "ocr_ms": 282.4499,
+        "parsing_ms": 1.158,
+        "end_to_end_ms": 294.9878,
+        "categorization_ms": {
+          "normalization": 0.05789999999999999,
+          "merchant_context": 0.18660000000000004,
+          "rule_matching": 2.5351,
+          "resolution": 0.06380000000000001,
+          "aggregation": 0.0377,
+          "total": 2.9115
+        },
+        "unmatched_extracted_rows": 0
+      },
+      {
+        "fixture": "outlet.png",
+        "ocr_ms": 336.0514,
+        "parsing_ms": 1.577,
+        "end_to_end_ms": 351.941,
+        "categorization_ms": {
+          "normalization": 0.08909999999999998,
+          "merchant_context": 0.24930000000000002,
+          "rule_matching": 4.3811,
+          "resolution": 0.08990000000000001,
+          "aggregation": 0.0931,
+          "total": 4.9463
+        },
+        "unmatched_extracted_rows": 0
+      }
+    ],
+    "ambiguous_rate": 0.029411764705882353,
+    "manual_corrections": 0
+  }
+}

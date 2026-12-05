@@ -1,0 +1,1370 @@
+{
+  "entries": [
+    {
+      "condition": "plain",
+      "file": "fresh-01.png",
+      "sha256": "6f67a5871ca543c377ba67517f7658cb1a55213967cd2f67b8f8ee8f0060b685",
+      "truth": {
+        "geometry": {
+          "receipt_corners": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": [
+              [
+                41.0,
+                34.0
+              ],
+              [
+                610.0,
+                34.0
+              ],
+              [
+                610.0,
+                558.0
+              ],
+              [
+                41.0,
+                558.0
+              ]
+            ]
+          },
+          "source_roi": null,
+          "target": "document"
+        },
+        "items": [
+          {
+            "fields": {
+              "category": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "education"
+              },
+              "description": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "History textbook"
+              },
+              "line_total": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "851.00"
+              },
+              "quantity": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "2"
+              },
+              "unit_price": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "425.50"
+              }
+            },
+            "id": "item-1",
+            "parent": null
+          },
+          {
+            "fields": {
+              "category": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "office_supplies"
+              },
+              "description": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "Colored index cards"
+              },
+              "line_total": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "360.75"
+              },
+              "quantity": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "3"
+              },
+              "unit_price": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "120.25"
+              }
+            },
+            "id": "item-2",
+            "parent": null
+          },
+          {
+            "fields": {
+              "category": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "office_supplies"
+              },
+              "description": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "Desk organizer"
+              },
+              "line_total": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "355.00"
+              },
+              "quantity": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "1"
+              },
+              "unit_price": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "355.00"
+              }
+            },
+            "id": "item-3",
+            "parent": null
+          }
+        ],
+        "items_status": "annotated",
+        "notes": [],
+        "ocr": {
+          "normalized_text": "Mehran Study Corner FICTIONAL RECEIPT Date: 2026-10-11 Invoice # QA01-786 Item Qty Unit Amount PKR History textbook 2 @ 425.50 851.00 Colored index cards 3 @ 120.25 360.75 Desk organizer 1 @ 355.00 355.00 Grand Total 1566.75 Paid By: Debit Card",
+          "reading_order": null,
+          "reference_text": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "Mehran Study Corner\nFICTIONAL RECEIPT\nDate: 2026-10-11\nInvoice # QA01-786\nItem Qty Unit Amount PKR\nHistory textbook 2 @ 425.50 851.00\nColored index cards 3 @ 120.25 360.75\nDesk organizer 1 @ 355.00 355.00\nGrand Total 1566.75\nPaid By: Debit Card"
+          },
+          "regions": []
+        },
+        "receipt": {
+          "currency": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "PKR"
+          },
+          "discount": {
+            "origin": null,
+            "raw": null,
+            "status": "unsupported",
+            "value": null
+          },
+          "grand_total": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "1566.75"
+          },
+          "merchant": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "Mehran Study Corner"
+          },
+          "payment_method": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "Debit Card"
+          },
+          "receipt_number": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "QA01-786"
+          },
+          "service_charge": {
+            "origin": null,
+            "raw": null,
+            "status": "unsupported",
+            "value": null
+          },
+          "subtotal": {
+            "origin": null,
+            "raw": null,
+            "status": "unsupported",
+            "value": null
+          },
+          "tax": {
+            "origin": null,
+            "raw": null,
+            "status": "unsupported",
+            "value": null
+          },
+          "transaction_date": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "2026-10-11"
+          },
+          "transaction_time": {
+            "origin": null,
+            "raw": null,
+            "status": "unsupported",
+            "value": null
+          }
+        },
+        "sample_id": "fresh-01",
+        "schema": 1
+      }
+    },
+    {
+      "condition": "uneven",
+      "file": "fresh-02.png",
+      "sha256": "c23316c236db8f6d3caf575c4461007f0108151b50a6a3a0bc9190dd12f694fc",
+      "truth": {
+        "geometry": {
+          "receipt_corners": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": [
+              [
+                41.0,
+                34.0
+              ],
+              [
+                610.0,
+                34.0
+              ],
+              [
+                610.0,
+                558.0
+              ],
+              [
+                41.0,
+                558.0
+              ]
+            ]
+          },
+          "source_roi": null,
+          "target": "document"
+        },
+        "items": [
+          {
+            "fields": {
+              "category": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "transportation"
+              },
+              "description": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "Metro pass"
+              },
+              "line_total": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "371.50"
+              },
+              "quantity": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "2"
+              },
+              "unit_price": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "185.75"
+              }
+            },
+            "id": "item-1",
+            "parent": null
+          },
+          {
+            "fields": {
+              "category": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "food_dining"
+              },
+              "description": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "Platform sandwich"
+              },
+              "line_total": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "310.00"
+              },
+              "quantity": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "1"
+              },
+              "unit_price": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "310.00"
+              }
+            },
+            "id": "item-2",
+            "parent": null
+          },
+          {
+            "fields": {
+              "category": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "food_dining"
+              },
+              "description": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "Ginger smoothie"
+              },
+              "line_total": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "490.00"
+              },
+              "quantity": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "2"
+              },
+              "unit_price": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "245.00"
+              }
+            },
+            "id": "item-3",
+            "parent": null
+          }
+        ],
+        "items_status": "annotated",
+        "notes": [],
+        "ocr": {
+          "normalized_text": "Horizon Junction FICTIONAL RECEIPT Date: 2026-10-12 Invoice # QA02-786 Item Qty Unit Amount PKR Metro pass 2 @ 185.75 371.50 Platform sandwich 1 @ 310.00 310.00 Ginger smoothie 2 @ 245.00 490.00 Grand Total 1171.50 Paid By: Debit Card",
+          "reading_order": null,
+          "reference_text": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "Horizon Junction\nFICTIONAL RECEIPT\nDate: 2026-10-12\nInvoice # QA02-786\nItem Qty Unit Amount PKR\nMetro pass 2 @ 185.75 371.50\nPlatform sandwich 1 @ 310.00 310.00\nGinger smoothie 2 @ 245.00 490.00\nGrand Total 1171.50\nPaid By: Debit Card"
+          },
+          "regions": []
+        },
+        "receipt": {
+          "currency": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "PKR"
+          },
+          "discount": {
+            "origin": null,
+            "raw": null,
+            "status": "unsupported",
+            "value": null
+          },
+          "grand_total": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "1171.50"
+          },
+          "merchant": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "Horizon Junction"
+          },
+          "payment_method": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "Debit Card"
+          },
+          "receipt_number": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "QA02-786"
+          },
+          "service_charge": {
+            "origin": null,
+            "raw": null,
+            "status": "unsupported",
+            "value": null
+          },
+          "subtotal": {
+            "origin": null,
+            "raw": null,
+            "status": "unsupported",
+            "value": null
+          },
+          "tax": {
+            "origin": null,
+            "raw": null,
+            "status": "unsupported",
+            "value": null
+          },
+          "transaction_date": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "2026-10-12"
+          },
+          "transaction_time": {
+            "origin": null,
+            "raw": null,
+            "status": "unsupported",
+            "value": null
+          }
+        },
+        "sample_id": "fresh-02",
+        "schema": 1
+      }
+    },
+    {
+      "condition": "perspective",
+      "file": "fresh-03.png",
+      "sha256": "9f49e0811343acbe7ccb1c38d8df0fd8f939f87b3d325751ced52ba3c57659f5",
+      "truth": {
+        "geometry": {
+          "receipt_corners": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": [
+              [
+                81.0,
+                44.0
+              ],
+              [
+                595.0,
+                84.0
+              ],
+              [
+                621.0,
+                530.0
+              ],
+              [
+                21.0,
+                563.0
+              ]
+            ]
+          },
+          "source_roi": null,
+          "target": "document"
+        },
+        "items": [
+          {
+            "fields": {
+              "category": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "groceries"
+              },
+              "description": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "Cooking oil"
+              },
+              "line_total": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "528.00"
+              },
+              "quantity": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "1"
+              },
+              "unit_price": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "528.00"
+              }
+            },
+            "id": "item-1",
+            "parent": null
+          },
+          {
+            "fields": {
+              "category": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "groceries"
+              },
+              "description": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "Lentils"
+              },
+              "line_total": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "185.00"
+              },
+              "quantity": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "2"
+              },
+              "unit_price": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "92.50"
+              }
+            },
+            "id": "item-2",
+            "parent": null
+          },
+          {
+            "fields": {
+              "category": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "household"
+              },
+              "description": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "Dish rack"
+              },
+              "line_total": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "760.00"
+              },
+              "quantity": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "1"
+              },
+              "unit_price": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "760.00"
+              }
+            },
+            "id": "item-3",
+            "parent": null
+          }
+        ],
+        "items_status": "annotated",
+        "notes": [],
+        "ocr": {
+          "normalized_text": "Saffron Kitchen Market FICTIONAL RECEIPT Date: 2026-10-13 Invoice # QA03-786 Item Qty Unit Amount PKR Cooking oil 1 @ 528.00 528.00 Lentils 2 @ 92.50 185.00 Dish rack 1 @ 760.00 760.00 Grand Total 1473.00 Paid By: Debit Card",
+          "reading_order": null,
+          "reference_text": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "Saffron Kitchen Market\nFICTIONAL RECEIPT\nDate: 2026-10-13\nInvoice # QA03-786\nItem Qty Unit Amount PKR\nCooking oil 1 @ 528.00 528.00\nLentils 2 @ 92.50 185.00\nDish rack 1 @ 760.00 760.00\nGrand Total 1473.00\nPaid By: Debit Card"
+          },
+          "regions": []
+        },
+        "receipt": {
+          "currency": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "PKR"
+          },
+          "discount": {
+            "origin": null,
+            "raw": null,
+            "status": "unsupported",
+            "value": null
+          },
+          "grand_total": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "1473.00"
+          },
+          "merchant": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "Saffron Kitchen Market"
+          },
+          "payment_method": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "Debit Card"
+          },
+          "receipt_number": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "QA03-786"
+          },
+          "service_charge": {
+            "origin": null,
+            "raw": null,
+            "status": "unsupported",
+            "value": null
+          },
+          "subtotal": {
+            "origin": null,
+            "raw": null,
+            "status": "unsupported",
+            "value": null
+          },
+          "tax": {
+            "origin": null,
+            "raw": null,
+            "status": "unsupported",
+            "value": null
+          },
+          "transaction_date": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "2026-10-13"
+          },
+          "transaction_time": {
+            "origin": null,
+            "raw": null,
+            "status": "unsupported",
+            "value": null
+          }
+        },
+        "sample_id": "fresh-03",
+        "schema": 1
+      }
+    },
+    {
+      "condition": "reduced",
+      "file": "fresh-04.png",
+      "sha256": "6f1bdb5dac652fc4264033568355b805912e1982f2522bee651ecbdb983e80dd",
+      "truth": {
+        "geometry": {
+          "receipt_corners": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": [
+              [
+                22.5038,
+                18.6579
+              ],
+              [
+                334.812,
+                18.6579
+              ],
+              [
+                334.812,
+                306.2083
+              ],
+              [
+                22.5038,
+                306.2083
+              ]
+            ]
+          },
+          "source_roi": null,
+          "target": "document"
+        },
+        "items": [
+          {
+            "fields": {
+              "category": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "household"
+              },
+              "description": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "Toilet brush"
+              },
+              "line_total": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "260.50"
+              },
+              "quantity": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "1"
+              },
+              "unit_price": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "260.50"
+              }
+            },
+            "id": "item-1",
+            "parent": null
+          },
+          {
+            "fields": {
+              "category": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "healthcare"
+              },
+              "description": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "Laboratory medical gauze"
+              },
+              "line_total": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "211.50"
+              },
+              "quantity": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "2"
+              },
+              "unit_price": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "105.75"
+              }
+            },
+            "id": "item-2",
+            "parent": null
+          },
+          {
+            "fields": {
+              "category": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "healthcare"
+              },
+              "description": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "Pocket first aid kit"
+              },
+              "line_total": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "315.50"
+              },
+              "quantity": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "1"
+              },
+              "unit_price": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "315.50"
+              }
+            },
+            "id": "item-3",
+            "parent": null
+          }
+        ],
+        "items_status": "annotated",
+        "notes": [],
+        "ocr": {
+          "normalized_text": "Orchid Practical Supplies FICTIONAL RECEIPT Date: 2026-10-14 Invoice # QA04-786 Item Qty Unit Amount PKR Toilet brush 1 @ 260.50 260.50 Laboratory medical gauze 2 @ 105.75 211.50 Pocket first aid kit 1 @ 315.50 315.50 Grand Total 787.50 Paid By: Debit Card",
+          "reading_order": null,
+          "reference_text": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "Orchid Practical Supplies\nFICTIONAL RECEIPT\nDate: 2026-10-14\nInvoice # QA04-786\nItem Qty Unit Amount PKR\nToilet brush 1 @ 260.50 260.50\nLaboratory medical gauze 2 @ 105.75 211.50\nPocket first aid kit 1 @ 315.50 315.50\nGrand Total 787.50\nPaid By: Debit Card"
+          },
+          "regions": []
+        },
+        "receipt": {
+          "currency": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "PKR"
+          },
+          "discount": {
+            "origin": null,
+            "raw": null,
+            "status": "unsupported",
+            "value": null
+          },
+          "grand_total": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "787.50"
+          },
+          "merchant": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "Orchid Practical Supplies"
+          },
+          "payment_method": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "Debit Card"
+          },
+          "receipt_number": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "QA04-786"
+          },
+          "service_charge": {
+            "origin": null,
+            "raw": null,
+            "status": "unsupported",
+            "value": null
+          },
+          "subtotal": {
+            "origin": null,
+            "raw": null,
+            "status": "unsupported",
+            "value": null
+          },
+          "tax": {
+            "origin": null,
+            "raw": null,
+            "status": "unsupported",
+            "value": null
+          },
+          "transaction_date": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "2026-10-14"
+          },
+          "transaction_time": {
+            "origin": null,
+            "raw": null,
+            "status": "unsupported",
+            "value": null
+          }
+        },
+        "sample_id": "fresh-04",
+        "schema": 1
+      }
+    },
+    {
+      "condition": "noise",
+      "file": "fresh-05.png",
+      "sha256": "7981589d400f4ac274d89feaa7d995be2e879ab2f98605efec3913fc3bca155e",
+      "truth": {
+        "geometry": {
+          "receipt_corners": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": [
+              [
+                41.0,
+                34.0
+              ],
+              [
+                610.0,
+                34.0
+              ],
+              [
+                610.0,
+                558.0
+              ],
+              [
+                41.0,
+                558.0
+              ]
+            ]
+          },
+          "source_roi": null,
+          "target": "document"
+        },
+        "items": [
+          {
+            "fields": {
+              "category": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "travel"
+              },
+              "description": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "Aviation flight ticket"
+              },
+              "line_total": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "8990.00"
+              },
+              "quantity": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "1"
+              },
+              "unit_price": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "8990.00"
+              }
+            },
+            "id": "item-1",
+            "parent": null
+          },
+          {
+            "fields": {
+              "category": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "entertainment"
+              },
+              "description": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "Museum admission"
+              },
+              "line_total": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "501.00"
+              },
+              "quantity": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "2"
+              },
+              "unit_price": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "250.50"
+              }
+            },
+            "id": "item-2",
+            "parent": null
+          },
+          {
+            "fields": {
+              "category": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "clothing_footwear"
+              },
+              "description": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "Rain jacket"
+              },
+              "line_total": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "1125.00"
+              },
+              "quantity": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "1"
+              },
+              "unit_price": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "1125.00"
+              }
+            },
+            "id": "item-3",
+            "parent": null
+          }
+        ],
+        "items_status": "annotated",
+        "notes": [],
+        "ocr": {
+          "normalized_text": "Riverstone Day Trips FICTIONAL RECEIPT Date: 2026-10-15 Invoice # QA05-786 Item Qty Unit Amount PKR Aviation flight ticket 1 @ 8990.00 8990.00 Museum admission 2 @ 250.50 501.00 Rain jacket 1 @ 1125.00 1125.00 Grand Total 10616.00 Paid By: Debit Card",
+          "reading_order": null,
+          "reference_text": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "Riverstone Day Trips\nFICTIONAL RECEIPT\nDate: 2026-10-15\nInvoice # QA05-786\nItem Qty Unit Amount PKR\nAviation flight ticket 1 @ 8990.00 8990.00\nMuseum admission 2 @ 250.50 501.00\nRain jacket 1 @ 1125.00 1125.00\nGrand Total 10616.00\nPaid By: Debit Card"
+          },
+          "regions": []
+        },
+        "receipt": {
+          "currency": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "PKR"
+          },
+          "discount": {
+            "origin": null,
+            "raw": null,
+            "status": "unsupported",
+            "value": null
+          },
+          "grand_total": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "10616.00"
+          },
+          "merchant": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "Riverstone Day Trips"
+          },
+          "payment_method": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "Debit Card"
+          },
+          "receipt_number": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "QA05-786"
+          },
+          "service_charge": {
+            "origin": null,
+            "raw": null,
+            "status": "unsupported",
+            "value": null
+          },
+          "subtotal": {
+            "origin": null,
+            "raw": null,
+            "status": "unsupported",
+            "value": null
+          },
+          "tax": {
+            "origin": null,
+            "raw": null,
+            "status": "unsupported",
+            "value": null
+          },
+          "transaction_date": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "2026-10-15"
+          },
+          "transaction_time": {
+            "origin": null,
+            "raw": null,
+            "status": "unsupported",
+            "value": null
+          }
+        },
+        "sample_id": "fresh-05",
+        "schema": 1
+      }
+    },
+    {
+      "condition": "shadow",
+      "file": "fresh-06.png",
+      "sha256": "88c9091d1f3553a9a768ff843bcfd82f30b606f77f99bc2bbf25b7216babb082",
+      "truth": {
+        "geometry": {
+          "receipt_corners": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": [
+              [
+                41.0,
+                34.0
+              ],
+              [
+                610.0,
+                34.0
+              ],
+              [
+                610.0,
+                558.0
+              ],
+              [
+                41.0,
+                558.0
+              ]
+            ]
+          },
+          "source_roi": null,
+          "target": "document"
+        },
+        "items": [
+          {
+            "fields": {
+              "category": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "inventory"
+              },
+              "description": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "Wholesale case of cups"
+              },
+              "line_total": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "617.50"
+              },
+              "quantity": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "2"
+              },
+              "unit_price": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "308.75"
+              }
+            },
+            "id": "item-1",
+            "parent": null
+          },
+          {
+            "fields": {
+              "category": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "software_subscriptions"
+              },
+              "description": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "Password manager"
+              },
+              "line_total": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "790.00"
+              },
+              "quantity": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "1"
+              },
+              "unit_price": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "790.00"
+              }
+            },
+            "id": "item-2",
+            "parent": null
+          },
+          {
+            "fields": {
+              "category": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "utilities"
+              },
+              "description": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "Broadband service"
+              },
+              "line_total": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "610.75"
+              },
+              "quantity": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "1"
+              },
+              "unit_price": {
+                "origin": null,
+                "raw": null,
+                "status": "annotated",
+                "value": "610.75"
+              }
+            },
+            "id": "item-3",
+            "parent": null
+          }
+        ],
+        "items_status": "annotated",
+        "notes": [],
+        "ocr": {
+          "normalized_text": "Moonbeam Work Supply FICTIONAL RECEIPT Date: 2026-10-16 Invoice # QA06-786 Item Qty Unit Amount PKR Wholesale case of cups 2 @ 308.75 617.50 Password manager 1 @ 790.00 790.00 Broadband service 1 @ 610.75 610.75 Grand Total 2018.25 Paid By: Debit Card",
+          "reading_order": null,
+          "reference_text": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "Moonbeam Work Supply\nFICTIONAL RECEIPT\nDate: 2026-10-16\nInvoice # QA06-786\nItem Qty Unit Amount PKR\nWholesale case of cups 2 @ 308.75 617.50\nPassword manager 1 @ 790.00 790.00\nBroadband service 1 @ 610.75 610.75\nGrand Total 2018.25\nPaid By: Debit Card"
+          },
+          "regions": []
+        },
+        "receipt": {
+          "currency": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "PKR"
+          },
+          "discount": {
+            "origin": null,
+            "raw": null,
+            "status": "unsupported",
+            "value": null
+          },
+          "grand_total": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "2018.25"
+          },
+          "merchant": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "Moonbeam Work Supply"
+          },
+          "payment_method": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "Debit Card"
+          },
+          "receipt_number": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "QA06-786"
+          },
+          "service_charge": {
+            "origin": null,
+            "raw": null,
+            "status": "unsupported",
+            "value": null
+          },
+          "subtotal": {
+            "origin": null,
+            "raw": null,
+            "status": "unsupported",
+            "value": null
+          },
+          "tax": {
+            "origin": null,
+            "raw": null,
+            "status": "unsupported",
+            "value": null
+          },
+          "transaction_date": {
+            "origin": null,
+            "raw": null,
+            "status": "annotated",
+            "value": "2026-10-16"
+          },
+          "transaction_time": {
+            "origin": null,
+            "raw": null,
+            "status": "unsupported",
+            "value": null
+          }
+        },
+        "sample_id": "fresh-06",
+        "schema": 1
+      }
+    }
+  ],
+  "scope": "Six independent synthetic documents. No source from phase12-v1.",
+  "seed": 140512,
+  "source": "Original fictional receipts authored for ReceiptIQ Phase 14",
+  "version": "phase14-fresh-v1"
+}

@@ -1,0 +1,2082 @@
+[
+  {
+    "fixture": "grocery.png",
+    "ocr_success": true,
+    "ocr_errors": [],
+    "acquisition_ms": 12.6994,
+    "ocr_ms": 243.7925,
+    "end_to_end_ms": 257.7597,
+    "parse_ms": {
+      "normalization": 0.16,
+      "candidate_generation": 0.2524,
+      "items": 0.7513,
+      "summary": 0.0573,
+      "validation": 0.0296,
+      "total": 1.2506
+    },
+    "clean_parse_ms": {
+      "normalization": 0.0843,
+      "candidate_generation": 0.9645,
+      "items": 0.9608,
+      "summary": 0.0903,
+      "validation": 0.0564,
+      "total": 2.1563
+    },
+    "ocr_text": "Fern Basket Grocers\nSYNTHETIC RECEIPT\nSample 01 2026-10-03\nITEM PKR\nBasmatirice 2 kg 780.00\nMilk 1L 295.00\nApples 1 kg 380.00\nTOTAL 1,455.00\nDevelopment fixture",
+    "clean": [
+      {
+        "field": "merchant",
+        "expected": "Fern Basket Grocers",
+        "actual": "Fern Basket Grocers",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "transaction_date",
+        "expected": "2026-10-03",
+        "actual": "2026-10-03",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "transaction_time",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "receipt_number",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "currency",
+        "expected": "PKR",
+        "actual": "PKR",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "subtotal",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "tax",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "discount",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "service_charge",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "grand_total",
+        "expected": "1455.00",
+        "actual": "1455.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "payment_method",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "description",
+        "expected": "Basmati rice 2 kg",
+        "actual": "Basmati rice 2 kg",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "quantity",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "unit_price",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "line_total",
+        "expected": "780.00",
+        "actual": "780.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "description",
+        "expected": "Milk 1 L",
+        "actual": "Milk 1 L",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "quantity",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "unit_price",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "line_total",
+        "expected": "295.00",
+        "actual": "295.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "description",
+        "expected": "Apples 1 kg",
+        "actual": "Apples 1 kg",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "quantity",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "unit_price",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "line_total",
+        "expected": "380.00",
+        "actual": "380.00",
+        "status": "extracted",
+        "outcome": "match"
+      }
+    ],
+    "ocr": [
+      {
+        "field": "merchant",
+        "expected": "Fern Basket Grocers",
+        "actual": "Fern Basket Grocers",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "transaction_date",
+        "expected": "2026-10-03",
+        "actual": "2026-10-03",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "transaction_time",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "receipt_number",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "currency",
+        "expected": "PKR",
+        "actual": "PKR",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "subtotal",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "tax",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "discount",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "service_charge",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "grand_total",
+        "expected": "1455.00",
+        "actual": "1455.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "payment_method",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "description",
+        "expected": "Basmati rice 2 kg",
+        "actual": "Basmatirice 2 kg",
+        "status": "extracted",
+        "outcome": "miss"
+      },
+      {
+        "field": "quantity",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "unit_price",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "line_total",
+        "expected": "780.00",
+        "actual": "780.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "description",
+        "expected": "Milk 1 L",
+        "actual": "Milk 1L",
+        "status": "extracted",
+        "outcome": "miss"
+      },
+      {
+        "field": "quantity",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "unit_price",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "line_total",
+        "expected": "295.00",
+        "actual": "295.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "description",
+        "expected": "Apples 1 kg",
+        "actual": "Apples 1 kg",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "quantity",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "unit_price",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "line_total",
+        "expected": "380.00",
+        "actual": "380.00",
+        "status": "extracted",
+        "outcome": "match"
+      }
+    ],
+    "item_count": {
+      "expected": 3,
+      "clean": 3,
+      "ocr": 3
+    }
+  },
+  {
+    "fixture": "restaurant.jpg",
+    "ocr_success": true,
+    "ocr_errors": [],
+    "acquisition_ms": 7.7939,
+    "ocr_ms": 207.6366,
+    "end_to_end_ms": 216.1305,
+    "parse_ms": {
+      "normalization": 0.0786,
+      "candidate_generation": 0.2238,
+      "items": 0.285,
+      "summary": 0.061,
+      "validation": 0.0293,
+      "total": 0.6777
+    },
+    "clean_parse_ms": {
+      "normalization": 0.0297,
+      "candidate_generation": 0.109,
+      "items": 0.1308,
+      "summary": 0.0359,
+      "validation": 0.0233,
+      "total": 0.3287
+    },
+    "ocr_text": "Cardamom Courtyard\nSYNTHETIC RECEIPT\nSample 02 2026-10-11\nITEM PKR\nChicken handi 1,450.00\nNaanx 3 225.00\nKarak chai x 2 320.00\nTOTAL 1,995.00\nDevelopment fixture",
+    "clean": [
+      {
+        "field": "merchant",
+        "expected": "Cardamom Courtyard",
+        "actual": "Cardamom Courtyard",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "transaction_date",
+        "expected": "2026-10-11",
+        "actual": "2026-10-11",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "transaction_time",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "receipt_number",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "currency",
+        "expected": "PKR",
+        "actual": "PKR",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "subtotal",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "tax",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "discount",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "service_charge",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "grand_total",
+        "expected": "1995.00",
+        "actual": "1995.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "payment_method",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "description",
+        "expected": "Chicken handi",
+        "actual": "Chicken handi",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "quantity",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "unit_price",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "line_total",
+        "expected": "1450.00",
+        "actual": "1450.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "description",
+        "expected": "Naan",
+        "actual": "Naan",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "quantity",
+        "expected": "3",
+        "actual": "3",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "unit_price",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "line_total",
+        "expected": "225.00",
+        "actual": "225.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "description",
+        "expected": "Karak chai",
+        "actual": "Karak chai",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "quantity",
+        "expected": "2",
+        "actual": "2",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "unit_price",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "line_total",
+        "expected": "320.00",
+        "actual": "320.00",
+        "status": "extracted",
+        "outcome": "match"
+      }
+    ],
+    "ocr": [
+      {
+        "field": "merchant",
+        "expected": "Cardamom Courtyard",
+        "actual": "Cardamom Courtyard",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "transaction_date",
+        "expected": "2026-10-11",
+        "actual": "2026-10-11",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "transaction_time",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "receipt_number",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "currency",
+        "expected": "PKR",
+        "actual": "PKR",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "subtotal",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "tax",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "discount",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "service_charge",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "grand_total",
+        "expected": "1995.00",
+        "actual": "1995.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "payment_method",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "description",
+        "expected": "Chicken handi",
+        "actual": "Chicken handi",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "quantity",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "unit_price",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "line_total",
+        "expected": "1450.00",
+        "actual": "1450.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "description",
+        "expected": "Naan",
+        "actual": "Naanx 3",
+        "status": "extracted",
+        "outcome": "miss"
+      },
+      {
+        "field": "quantity",
+        "expected": "3",
+        "actual": null,
+        "status": "missing",
+        "outcome": "miss"
+      },
+      {
+        "field": "unit_price",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "line_total",
+        "expected": "225.00",
+        "actual": "225.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "description",
+        "expected": "Karak chai",
+        "actual": "Karak chai",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "quantity",
+        "expected": "2",
+        "actual": "2",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "unit_price",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "line_total",
+        "expected": "320.00",
+        "actual": "320.00",
+        "status": "extracted",
+        "outcome": "match"
+      }
+    ],
+    "item_count": {
+      "expected": 3,
+      "clean": 3,
+      "ocr": 3
+    }
+  },
+  {
+    "fixture": "transportation.jpeg",
+    "ocr_success": true,
+    "ocr_errors": [],
+    "acquisition_ms": 9.4822,
+    "ocr_ms": 196.0048,
+    "end_to_end_ms": 206.2076,
+    "parse_ms": {
+      "normalization": 0.0861,
+      "candidate_generation": 0.2116,
+      "items": 0.3149,
+      "summary": 0.0592,
+      "validation": 0.0252,
+      "total": 0.697
+    },
+    "clean_parse_ms": {
+      "normalization": 0.0277,
+      "candidate_generation": 0.1256,
+      "items": 0.0977,
+      "summary": 0.0363,
+      "validation": 0.0649,
+      "total": 0.3522
+    },
+    "ocr_text": "Indigo Route Transit\nSYNTHETIC RECEIPT\nSample 03 2026-10-16\nITEM PKR\nCity express fare 420.00\nLuggage fee 80.00\nTOTAL 500.00\nDevelopment fixture",
+    "clean": [
+      {
+        "field": "merchant",
+        "expected": "Indigo Route Transit",
+        "actual": "Indigo Route Transit",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "transaction_date",
+        "expected": "2026-10-16",
+        "actual": "2026-10-16",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "transaction_time",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "receipt_number",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "currency",
+        "expected": "PKR",
+        "actual": "PKR",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "subtotal",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "tax",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "discount",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "service_charge",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "grand_total",
+        "expected": "500.00",
+        "actual": "500.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "payment_method",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "description",
+        "expected": "City express fare",
+        "actual": "City express fare",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "quantity",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "unit_price",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "line_total",
+        "expected": "420.00",
+        "actual": "420.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "description",
+        "expected": "Luggage fee",
+        "actual": "Luggage fee",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "quantity",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "unit_price",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "line_total",
+        "expected": "80.00",
+        "actual": "80.00",
+        "status": "extracted",
+        "outcome": "match"
+      }
+    ],
+    "ocr": [
+      {
+        "field": "merchant",
+        "expected": "Indigo Route Transit",
+        "actual": "Indigo Route Transit",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "transaction_date",
+        "expected": "2026-10-16",
+        "actual": "2026-10-16",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "transaction_time",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "receipt_number",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "currency",
+        "expected": "PKR",
+        "actual": "PKR",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "subtotal",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "tax",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "discount",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "service_charge",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "grand_total",
+        "expected": "500.00",
+        "actual": "500.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "payment_method",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "description",
+        "expected": "City express fare",
+        "actual": "City express fare",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "quantity",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "unit_price",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "line_total",
+        "expected": "420.00",
+        "actual": "420.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "description",
+        "expected": "Luggage fee",
+        "actual": "Luggage fee",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "quantity",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "unit_price",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "line_total",
+        "expected": "80.00",
+        "actual": "80.00",
+        "status": "extracted",
+        "outcome": "match"
+      }
+    ],
+    "item_count": {
+      "expected": 2,
+      "clean": 2,
+      "ocr": 2
+    }
+  },
+  {
+    "fixture": "education-stationery.png",
+    "ocr_success": true,
+    "ocr_errors": [],
+    "acquisition_ms": 7.186,
+    "ocr_ms": 217.5348,
+    "end_to_end_ms": 225.6472,
+    "parse_ms": {
+      "normalization": 0.1213,
+      "candidate_generation": 0.2304,
+      "items": 0.3716,
+      "summary": 0.0886,
+      "validation": 0.0919,
+      "total": 0.9038
+    },
+    "clean_parse_ms": {
+      "normalization": 0.0318,
+      "candidate_generation": 0.1168,
+      "items": 0.1546,
+      "summary": 0.0354,
+      "validation": 0.0235,
+      "total": 0.3621
+    },
+    "ocr_text": "Campus Quill Stationers\nSYNTHETIC RECEIPT\nSample04 2026-10-22\nITEM PKR\nA4 notebook x 2 560.00\nGraph paper pack 310.00\nBlue pens x 3 180.00\nClear folder 120.00\nTOTAL 1,170.00\nDevelopment fixture",
+    "clean": [
+      {
+        "field": "merchant",
+        "expected": "Campus Quill Stationers",
+        "actual": "Campus Quill Stationers",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "transaction_date",
+        "expected": "2026-10-22",
+        "actual": "2026-10-22",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "transaction_time",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "receipt_number",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "currency",
+        "expected": "PKR",
+        "actual": "PKR",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "subtotal",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "tax",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "discount",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "service_charge",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "grand_total",
+        "expected": "1170.00",
+        "actual": "1170.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "payment_method",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "description",
+        "expected": "A4 notebook",
+        "actual": "A4 notebook",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "quantity",
+        "expected": "2",
+        "actual": "2",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "unit_price",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "line_total",
+        "expected": "560.00",
+        "actual": "560.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "description",
+        "expected": "Graph paper pack",
+        "actual": "Graph paper pack",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "quantity",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "unit_price",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "line_total",
+        "expected": "310.00",
+        "actual": "310.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "description",
+        "expected": "Blue pens",
+        "actual": "Blue pens",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "quantity",
+        "expected": "3",
+        "actual": "3",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "unit_price",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "line_total",
+        "expected": "180.00",
+        "actual": "180.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "description",
+        "expected": "Clear folder",
+        "actual": "Clear folder",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "quantity",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "unit_price",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "line_total",
+        "expected": "120.00",
+        "actual": "120.00",
+        "status": "extracted",
+        "outcome": "match"
+      }
+    ],
+    "ocr": [
+      {
+        "field": "merchant",
+        "expected": "Campus Quill Stationers",
+        "actual": "Campus Quill Stationers",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "transaction_date",
+        "expected": "2026-10-22",
+        "actual": "2026-10-22",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "transaction_time",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "receipt_number",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "currency",
+        "expected": "PKR",
+        "actual": "PKR",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "subtotal",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "tax",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "discount",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "service_charge",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "grand_total",
+        "expected": "1170.00",
+        "actual": "1170.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "payment_method",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "description",
+        "expected": "A4 notebook",
+        "actual": "A4 notebook",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "quantity",
+        "expected": "2",
+        "actual": "2",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "unit_price",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "line_total",
+        "expected": "560.00",
+        "actual": "560.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "description",
+        "expected": "Graph paper pack",
+        "actual": "Graph paper pack",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "quantity",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "unit_price",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "line_total",
+        "expected": "310.00",
+        "actual": "310.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "description",
+        "expected": "Blue pens",
+        "actual": "Blue pens",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "quantity",
+        "expected": "3",
+        "actual": "3",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "unit_price",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "line_total",
+        "expected": "180.00",
+        "actual": "180.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "description",
+        "expected": "Clear folder",
+        "actual": "Clear folder",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "quantity",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "unit_price",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "line_total",
+        "expected": "120.00",
+        "actual": "120.00",
+        "status": "extracted",
+        "outcome": "match"
+      }
+    ],
+    "item_count": {
+      "expected": 4,
+      "clean": 4,
+      "ocr": 4
+    }
+  },
+  {
+    "fixture": "business-inventory.png",
+    "ocr_success": true,
+    "ocr_errors": [],
+    "acquisition_ms": 5.7406,
+    "ocr_ms": 222.0504,
+    "end_to_end_ms": 228.6764,
+    "parse_ms": {
+      "normalization": 0.1097,
+      "candidate_generation": 0.2837,
+      "items": 0.3814,
+      "summary": 0.0581,
+      "validation": 0.0283,
+      "total": 0.8612
+    },
+    "clean_parse_ms": {
+      "normalization": 0.0297,
+      "candidate_generation": 0.1225,
+      "items": 0.1423,
+      "summary": 0.0355,
+      "validation": 0.0221,
+      "total": 0.3521
+    },
+    "ocr_text": "Cedar Shelf Supply\nSYNTHETIC RECEIPT\nSampleO05 2026-10-28\nITEM PKR\nMailing boxes x 25 3,750.00\nLabel rolls x 4 2,480.00\nPacking tape x 6 1,920.00\nTOTAL 8,150.00\nDevelopment fixture",
+    "clean": [
+      {
+        "field": "merchant",
+        "expected": "Cedar Shelf Supply",
+        "actual": "Cedar Shelf Supply",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "transaction_date",
+        "expected": "2026-10-28",
+        "actual": "2026-10-28",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "transaction_time",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "receipt_number",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "currency",
+        "expected": "PKR",
+        "actual": "PKR",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "subtotal",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "tax",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "discount",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "service_charge",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "grand_total",
+        "expected": "8150.00",
+        "actual": "8150.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "payment_method",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "description",
+        "expected": "Mailing boxes",
+        "actual": "Mailing boxes",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "quantity",
+        "expected": "25",
+        "actual": "25",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "unit_price",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "line_total",
+        "expected": "3750.00",
+        "actual": "3750.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "description",
+        "expected": "Label rolls",
+        "actual": "Label rolls",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "quantity",
+        "expected": "4",
+        "actual": "4",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "unit_price",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "line_total",
+        "expected": "2480.00",
+        "actual": "2480.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "description",
+        "expected": "Packing tape",
+        "actual": "Packing tape",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "quantity",
+        "expected": "6",
+        "actual": "6",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "unit_price",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "line_total",
+        "expected": "1920.00",
+        "actual": "1920.00",
+        "status": "extracted",
+        "outcome": "match"
+      }
+    ],
+    "ocr": [
+      {
+        "field": "merchant",
+        "expected": "Cedar Shelf Supply",
+        "actual": "Cedar Shelf Supply",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "transaction_date",
+        "expected": "2026-10-28",
+        "actual": "2026-10-28",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "transaction_time",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "receipt_number",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "currency",
+        "expected": "PKR",
+        "actual": "PKR",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "subtotal",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "tax",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "discount",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "service_charge",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "grand_total",
+        "expected": "8150.00",
+        "actual": "8150.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "payment_method",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "description",
+        "expected": "Mailing boxes",
+        "actual": "Mailing boxes",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "quantity",
+        "expected": "25",
+        "actual": "25",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "unit_price",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "line_total",
+        "expected": "3750.00",
+        "actual": "3750.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "description",
+        "expected": "Label rolls",
+        "actual": "Label rolls",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "quantity",
+        "expected": "4",
+        "actual": "4",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "unit_price",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "line_total",
+        "expected": "2480.00",
+        "actual": "2480.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "description",
+        "expected": "Packing tape",
+        "actual": "Packing tape",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "quantity",
+        "expected": "6",
+        "actual": "6",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "unit_price",
+        "expected": null,
+        "actual": null,
+        "status": "missing",
+        "outcome": "absent"
+      },
+      {
+        "field": "line_total",
+        "expected": "1920.00",
+        "actual": "1920.00",
+        "status": "extracted",
+        "outcome": "match"
+      }
+    ],
+    "item_count": {
+      "expected": 3,
+      "clean": 3,
+      "ocr": 3
+    }
+  },
+  {
+    "fixture": "phase6-detailed.png",
+    "ocr_success": true,
+    "ocr_errors": [],
+    "acquisition_ms": 13.8003,
+    "ocr_ms": 281.4537,
+    "end_to_end_ms": 296.2557,
+    "parse_ms": {
+      "normalization": 0.1383,
+      "candidate_generation": 0.3185,
+      "items": 0.2961,
+      "summary": 0.2004,
+      "validation": 0.024,
+      "total": 0.9773
+    },
+    "clean_parse_ms": {
+      "normalization": 0.0417,
+      "candidate_generation": 0.4738,
+      "items": 0.2553,
+      "summary": 0.2165,
+      "validation": 0.0263,
+      "total": 1.0136
+    },
+    "ocr_text": "Crescent Paper Shop\nSYNTHETIC RECEIPT\nDate: 17/11/2026\nTime: 14:35:22\nReceipt No: CP-328\nITEM PKR\nNotebook 3 x 120.00 360.00\nDrawing pad 2 x 125.00 250.00\nSubtotal 610.00\nSales Tax 5% 30.50\nDiscount 10.00\nService Charge 5.00\nGrand Total 635.50\nPaid By: Debit Card",
+    "clean": [
+      {
+        "field": "merchant",
+        "expected": "Crescent Paper Shop",
+        "actual": "Crescent Paper Shop",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "transaction_date",
+        "expected": "2026-11-17",
+        "actual": "2026-11-17",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "transaction_time",
+        "expected": "14:35:22",
+        "actual": "14:35:22",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "receipt_number",
+        "expected": "CP-328",
+        "actual": "CP-328",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "currency",
+        "expected": "PKR",
+        "actual": "PKR",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "subtotal",
+        "expected": "610.00",
+        "actual": "610.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "tax",
+        "expected": "30.50",
+        "actual": "30.50",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "discount",
+        "expected": "10.00",
+        "actual": "10.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "service_charge",
+        "expected": "5.00",
+        "actual": "5.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "grand_total",
+        "expected": "635.50",
+        "actual": "635.50",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "payment_method",
+        "expected": "Debit Card",
+        "actual": "Debit Card",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "description",
+        "expected": "Notebook",
+        "actual": "Notebook",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "quantity",
+        "expected": "3",
+        "actual": "3",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "unit_price",
+        "expected": "120.00",
+        "actual": "120.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "line_total",
+        "expected": "360.00",
+        "actual": "360.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "description",
+        "expected": "Drawing pad",
+        "actual": "Drawing pad",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "quantity",
+        "expected": "2",
+        "actual": "2",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "unit_price",
+        "expected": "125.00",
+        "actual": "125.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "line_total",
+        "expected": "250.00",
+        "actual": "250.00",
+        "status": "extracted",
+        "outcome": "match"
+      }
+    ],
+    "ocr": [
+      {
+        "field": "merchant",
+        "expected": "Crescent Paper Shop",
+        "actual": "Crescent Paper Shop",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "transaction_date",
+        "expected": "2026-11-17",
+        "actual": "2026-11-17",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "transaction_time",
+        "expected": "14:35:22",
+        "actual": "14:35:22",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "receipt_number",
+        "expected": "CP-328",
+        "actual": "CP-328",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "currency",
+        "expected": "PKR",
+        "actual": "PKR",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "subtotal",
+        "expected": "610.00",
+        "actual": "610.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "tax",
+        "expected": "30.50",
+        "actual": "30.50",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "discount",
+        "expected": "10.00",
+        "actual": "10.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "service_charge",
+        "expected": "5.00",
+        "actual": "5.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "grand_total",
+        "expected": "635.50",
+        "actual": "635.50",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "payment_method",
+        "expected": "Debit Card",
+        "actual": "Debit Card",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "description",
+        "expected": "Notebook",
+        "actual": "Notebook",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "quantity",
+        "expected": "3",
+        "actual": "3",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "unit_price",
+        "expected": "120.00",
+        "actual": "120.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "line_total",
+        "expected": "360.00",
+        "actual": "360.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "description",
+        "expected": "Drawing pad",
+        "actual": "Drawing pad",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "quantity",
+        "expected": "2",
+        "actual": "2",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "unit_price",
+        "expected": "125.00",
+        "actual": "125.00",
+        "status": "extracted",
+        "outcome": "match"
+      },
+      {
+        "field": "line_total",
+        "expected": "250.00",
+        "actual": "250.00",
+        "status": "extracted",
+        "outcome": "match"
+      }
+    ],
+    "item_count": {
+      "expected": 2,
+      "clean": 2,
+      "ocr": 2
+    }
+  }
+]

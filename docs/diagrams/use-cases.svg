@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="430" viewBox="0 0 1140 430">
+<rect width="100%" height="100%" fill="white"/>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#315981"/></marker></defs>
+<text x="26" y="54.400000000000006" font-family="Segoe UI, sans-serif" font-size="38" text-anchor="start" fill="#11324f">Local user use cases</text>
+<rect x="22" y="99" width="336" height="98" rx="12" fill="#edf5fa" stroke="#9ab8cf" stroke-width="2"/>
+<text x="190.0" y="136.2" font-family="Segoe UI, sans-serif" font-size="24" text-anchor="middle" fill="#11324f">Receipt owner</text>
+<text x="190.0" y="166.0" font-family="Segoe UI, sans-serif" font-size="15" text-anchor="middle" fill="#2c536b">Acquire, correct geometry and run OCR</text>
+<rect x="402" y="99" width="336" height="98" rx="12" fill="#edf5fa" stroke="#9ab8cf" stroke-width="2"/>
+<text x="570.0" y="136.2" font-family="Segoe UI, sans-serif" font-size="24" text-anchor="middle" fill="#11324f">Receipt reviewer</text>
+<text x="570.0" y="166.0" font-family="Segoe UI, sans-serif" font-size="15" text-anchor="middle" fill="#2c536b">Edit, assign categories and confirm a save</text>
+<rect x="782" y="99" width="336" height="98" rx="12" fill="#edf5fa" stroke="#9ab8cf" stroke-width="2"/>
+<text x="950.0" y="136.2" font-family="Segoe UI, sans-serif" font-size="24" text-anchor="middle" fill="#11324f">Ledger operator</text>
+<text x="950.0" y="166.0" font-family="Segoe UI, sans-serif" font-size="15" text-anchor="middle" fill="#2c536b">Search, edit, delete and back up records</text>
+<rect x="782" y="267" width="336" height="98" rx="12" fill="#edf5fa" stroke="#9ab8cf" stroke-width="2"/>
+<text x="950.0" y="304.2" font-family="Segoe UI, sans-serif" font-size="24" text-anchor="middle" fill="#11324f">Expense analyst</text>
+<text x="950.0" y="334.0" font-family="Segoe UI, sans-serif" font-size="15" text-anchor="middle" fill="#2c536b">Filter summaries, export and manage budgets</text>
+<rect x="402" y="267" width="336" height="98" rx="12" fill="#edf5fa" stroke="#9ab8cf" stroke-width="2"/>
+<text x="570.0" y="304.2" font-family="Segoe UI, sans-serif" font-size="24" text-anchor="middle" fill="#11324f">Student or instructor</text>
+<text x="570.0" y="334.0" font-family="Segoe UI, sans-serif" font-size="15" text-anchor="middle" fill="#2c536b">Inspect CV stages and OCR evidence</text>
+<rect x="22" y="267" width="336" height="98" rx="12" fill="#edf5fa" stroke="#9ab8cf" stroke-width="2"/>
+<text x="190.0" y="304.2" font-family="Segoe UI, sans-serif" font-size="24" text-anchor="middle" fill="#11324f">Classroom presenter</text>
+<text x="190.0" y="334.0" font-family="Segoe UI, sans-serif" font-size="15" text-anchor="middle" fill="#2c536b">Explore an isolated fictional ledger</text>
+</svg>

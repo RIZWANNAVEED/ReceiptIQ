@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="430" viewBox="0 0 1140 430">
+<rect width="100%" height="100%" fill="white"/>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#315981"/></marker></defs>
+<text x="26" y="54.400000000000006" font-family="Segoe UI, sans-serif" font-size="38" text-anchor="start" fill="#11324f">System architecture</text>
+<rect x="22" y="99" width="336" height="98" rx="12" fill="#edf5fa" stroke="#9ab8cf" stroke-width="2"/>
+<text x="190.0" y="136.2" font-family="Segoe UI, sans-serif" font-size="24" text-anchor="middle" fill="#11324f">Browser and Streamlit</text>
+<text x="190.0" y="166.0" font-family="Segoe UI, sans-serif" font-size="15" text-anchor="middle" fill="#2c536b">app.py  •  local loopback</text>
+<rect x="402" y="99" width="336" height="98" rx="12" fill="#edf5fa" stroke="#9ab8cf" stroke-width="2"/>
+<text x="570.0" y="136.2" font-family="Segoe UI, sans-serif" font-size="24" text-anchor="middle" fill="#11324f">Acquisition and geometry</text>
+<text x="570.0" y="166.0" font-family="Segoe UI, sans-serif" font-size="15" text-anchor="middle" fill="#2c536b">Image validation  •  EXIF  •  RGB</text>
+<rect x="782" y="99" width="336" height="98" rx="12" fill="#edf5fa" stroke="#9ab8cf" stroke-width="2"/>
+<text x="950.0" y="136.2" font-family="Segoe UI, sans-serif" font-size="24" text-anchor="middle" fill="#11324f">OpenCV and Tesseract</text>
+<text x="950.0" y="166.0" font-family="Segoe UI, sans-serif" font-size="15" text-anchor="middle" fill="#2c536b">Pixels, candidate OCR, word boxes</text>
+<rect x="782" y="267" width="336" height="98" rx="12" fill="#edf5fa" stroke="#9ab8cf" stroke-width="2"/>
+<text x="950.0" y="304.2" font-family="Segoe UI, sans-serif" font-size="24" text-anchor="middle" fill="#11324f">Structured review</text>
+<text x="950.0" y="334.0" font-family="Segoe UI, sans-serif" font-size="15" text-anchor="middle" fill="#2c536b">Fields  •  items  •  category suggestions</text>
+<rect x="402" y="267" width="336" height="98" rx="12" fill="#edf5fa" stroke="#9ab8cf" stroke-width="2"/>
+<text x="570.0" y="304.2" font-family="Segoe UI, sans-serif" font-size="24" text-anchor="middle" fill="#11324f">SQLite ledger</text>
+<text x="570.0" y="334.0" font-family="Segoe UI, sans-serif" font-size="15" text-anchor="middle" fill="#2c536b">Explicit confirmation before save</text>
+<rect x="22" y="267" width="336" height="98" rx="12" fill="#edf5fa" stroke="#9ab8cf" stroke-width="2"/>
+<text x="190.0" y="304.2" font-family="Segoe UI, sans-serif" font-size="24" text-anchor="middle" fill="#11324f">Expense views</text>
+<text x="190.0" y="334.0" font-family="Segoe UI, sans-serif" font-size="15" text-anchor="middle" fill="#2c536b">History  •  analytics  •  budgets</text>
+<line x1="360" y1="147" x2="396" y2="147" stroke="#315981" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="740" y1="147" x2="776" y2="147" stroke="#315981" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="950" y1="201" x2="950" y2="260" stroke="#315981" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="777" y1="316" x2="744" y2="316" stroke="#315981" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="397" y1="316" x2="364" y2="316" stroke="#315981" stroke-width="3" marker-end="url(#arrow)"/>
+</svg>

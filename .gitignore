@@ -14,6 +14,15 @@ __pycache__/
 /data/
 /datasets/
 /exports/
+*.parquet
+*.arrow
+*.part
+*cord-v2*.zip
+*[sS][rR][oO][iI][eE]*.zip
+receiptiq-*.csv
+receiptiq-*.xlsx
+receiptiq-*.json
+receiptiq-printable-report.html
 *.sqlite
 *.sqlite3
 *.db
@@ -23,3 +32,115 @@ __pycache__/
 *.sqlite3-shm
 *.db-wal
 *.db-shm
+
+# Keep private receipt images out of version control
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[pP][nN][gG]
+!/samples/receipts/grocery.png
+!/samples/receipts/restaurant.jpg
+!/samples/receipts/transportation.jpeg
+!/samples/receipts/education-stationery.png
+!/samples/receipts/business-inventory.png
+
+# Generated synthetic variations and processing comparisons
+!/samples/variations/uneven-lighting.png
+!/samples/variations/low-contrast.png
+!/samples/variations/gaussian-noise.png
+!/samples/variations/salt-and-pepper.png
+!/samples/variations/mild-blur.png
+!/samples/variations/low-resolution.png
+!/samples/variations/high-resolution.png
+!/docs/examples/phase3-clean.png
+!/docs/examples/phase3-variations.png
+
+# Explicit synthetic detection fixtures and generated comparison
+!/samples/detection/straight.png
+!/samples/detection/rotated.png
+!/samples/detection/perspective.png
+!/samples/detection/long-narrow.png
+!/samples/detection/textured.png
+!/samples/detection/uneven-lighting.png
+!/samples/detection/shadow.png
+!/samples/detection/partial.png
+!/samples/detection/weak-contrast.png
+!/samples/detection/distractors.png
+!/samples/detection/fills-frame.png
+!/samples/detection/no-receipt.png
+!/samples/detection/ambiguous.png
+!/docs/examples/phase4-detection.png
+
+# Generated synthetic OCR comparisons only
+!/docs/examples/phase5-grocery.png
+!/docs/examples/phase5-salt-and-pepper.png
+!/docs/examples/phase5-perspective.png
+!/samples/receipts/phase6-detailed.png
+!/samples/categories/grocer.png
+!/samples/categories/cafe.png
+!/samples/categories/outlet.png
+
+# Documented Phase 9 captures using only synthetic receipts
+!/docs/examples/phase9-dashboard.png
+!/docs/examples/phase9-scan.png
+!/docs/examples/phase9-ocr.png
+!/docs/examples/phase9-review.png
+!/docs/examples/phase9-history.png
+!/docs/examples/phase9-settings.png
+!/docs/examples/phase9-dashboard-390.png
+!/docs/examples/phase9-mobile-review.png
+
+# Phase 10 evidence captured with bundled synthetic receipts only
+!/docs/examples/phase10-comparisons.png
+!/docs/examples/phase10-threshold.png
+!/docs/examples/phase10-perspective.png
+!/docs/examples/phase10-ocr.png
+!/docs/examples/phase10-lab-1024.png
+!/docs/examples/phase10-lab-768.png
+!/docs/examples/phase10-lab-390.png
+
+# Phase 11 browser captures from the fictional test ledger
+!/docs/examples/phase11-overview.png
+!/docs/examples/phase11-categories.png
+!/docs/examples/phase11-comparison.png
+!/docs/examples/phase11-reports.png
+!/docs/examples/phase11-analytics-1024.png
+!/docs/examples/phase11-analytics-768.png
+!/docs/examples/phase11-analytics-390.png
+
+# Phase 13 figures contain aggregate measurements and synthetic points only
+!/docs/examples/phase13-ablation.png
+!/docs/examples/phase13-confidence.png
+!/docs/examples/phase13-geometry.png
+!/docs/examples/phase13-extraction.png
+!/docs/examples/phase13-categories.png
+!/docs/examples/phase13-robustness.png
+!/docs/examples/phase13-latency.png
+
+# Phase 14 browser captures use only fictional receipt data
+!/docs/examples/phase14-quick.png
+!/docs/examples/phase14-batch.png
+!/docs/examples/phase14-budgets.png
+!/docs/examples/phase14-budgets-390.png
+!/docs/examples/phase14-demo.png
+
+# Editable academic diagrams and verified synthetic documentation screenshots
+!/docs/diagrams/*.png
+!/docs/examples/phase15-upload.png
+!/docs/examples/phase15-geometry.png
+!/docs/examples/phase15-preprocess.png
+!/docs/examples/phase15-review.png
+!/docs/examples/phase15-assignment.png
+!/docs/examples/phase15-history.png
+!/docs/examples/phase15-overview.png
+!/docs/examples/phase15-reports.png
+!/docs/examples/phase15-lab.png
+!/docs/examples/phase15-settings-390.png
+!/docs/examples/phase15-analytics-390.png
+
+# Final release screenshots use synthetic receipt data only
+!/docs/examples/phase16-dashboard.png
+!/docs/examples/phase16-quick.png
+!/docs/examples/phase16-batch.png
+!/docs/examples/phase16-reports.png
+!/docs/examples/phase16-analytics-390.png
+!/docs/examples/phase16-budgets-390.png
